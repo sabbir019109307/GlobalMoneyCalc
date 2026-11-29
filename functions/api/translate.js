@@ -1,0 +1,104 @@
+const TARGETS = {
+  ur: "urdu", de: "german", ja: "japanese", ko: "korean", tr: "turkish",
+  vi: "vietnamese", fa: "persian", sw: "swahili", th: "thai", it: "italian"
+};
+const MODEL = "@cf/meta/m2m100-1.2b";
+const WINDOW_MS = 60_000;
+const MAX_REQUESTS_PER_IP = 30;
+const requestsByIp = new Map();
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff"
+    }
+  });
+}
+
+function rateLimited(ip) {
+  const now = Date.now();
+  const current = requestsByIp.get(ip);
+  if (!current || now - current.start >= WINDOW_MS) {
+    requestsByIp.set(ip, { start: now, count: 1 });
+    return false;
+  }
+  current.count += 1;
+  return current.count > MAX_REQUESTS_PER_IP;
+}
+
+function translatedText(result) {
+  if (typeof result === "string") return result;
+  if (!result || typeof result !== "object") return "";
+  return result.translated_text || result.translation || result.output_text || result.text || "";
+}
+
+export async function onRequestPost({ request, env }) {
+  if (!env.AI || typeof env.AI.run !== "function") {
+    return json({ error: "Translation service is not enabled. Add a Workers AI binding named AI to this Pages project." }, 503);
+  }
+
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  if (rateLimited(ip)) return json({ error: "Too many translation requests. Please try again shortly." }, 429);
+
+  let body;
+  try { body = await request.json(); }
+  catch { return json({ error: "Invalid JSON request." }, 400); }
+
+  const target = body && body.target;
+  const texts = body && body.texts;
+  if (!Object.prototype.hasOwnProperty.call(TARGETS, target)) {
+    return json({ error: "Unsupported target language." }, 400);
+  }
+  if (!Array.isArray(texts) || texts.length < 1 || texts.length > 8) {
+    return json({ error: "Send between 1 and 8 text items per request." }, 400);
+  }
+  if (texts.some(value => typeof value !== "string" || !value.trim() || value.length > 500)) {
+    return json({ error: "Each text item must be non-empty and no longer than 500 characters." }, 400);
+  }
+  const totalChars = texts.reduce((sum, value) => sum + value.length, 0);
+  if (totalChars > 2800) return json({ error: "Text batch is too large." }, 413);
+
+  const separator = "\n⟪GMCSEG⟫\n";
+  const markerTexts = texts.map((value, index) => "⟪GMC" + index + "⟫" + value);
+  const combined = markerTexts.join(separator);
+
+  try {
+    const result = await env.AI.run(MODEL, {
+      text: combined,
+      source_lang: "english",
+      target_lang: TARGETS[target]
+    });
+    const output = translatedText(result);
+    if (!output) throw new Error("The translation model returned an empty result.");
+
+    const markers = texts.map((_, index) => "⟪GMC" + index + "⟫");
+    let parts = output.split(separator).map(part => part.trim());
+    if (parts.length === texts.length && parts.every((part, index) => part.startsWith(markers[index]))) {
+      parts = parts.map((part, index) => part.slice(markers[index].length).trim());
+      if (parts.every(Boolean)) return json({ translations: parts });
+    }
+
+    // If the model changes the separators, translate each short item separately.
+    const individual = await Promise.all(texts.map(async text => {
+      const one = await env.AI.run(MODEL, {
+        text,
+        source_lang: "english",
+        target_lang: TARGETS[target]
+      });
+      return translatedText(one);
+    }));
+    if (individual.some(value => typeof value !== "string" || !value.trim())) {
+      throw new Error("The translation model could not translate every item.");
+    }
+    return json({ translations: individual.map(value => value.trim()) });
+  } catch (error) {
+    return json({ error: error && error.message ? error.message : "Translation failed." }, 502);
+  }
+}
+
+export async function onRequestGet() {
+  return json({ service: "GlobalMoneyCalc translation", languages: Object.keys(TARGETS), status: "POST text batches to this endpoint." }, 200);
+}
