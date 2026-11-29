@@ -40,6 +40,15 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Translation service is not enabled. Add a Workers AI binding named AI to this Pages project." }, 503);
   }
 
+  const requestOrigin = request.headers.get("Origin");
+  const requestSite = request.headers.get("Sec-Fetch-Site");
+  let sameOrigin = false;
+  try { sameOrigin = !!requestOrigin && new URL(requestOrigin).origin === new URL(request.url).origin; }
+  catch (_) {}
+  if (!sameOrigin || requestSite === "cross-site") {
+    return json({ error: "Translation requests must come from the GlobalMoneyCalc website." }, 403);
+  }
+
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   if (rateLimited(ip)) return json({ error: "Too many translation requests. Please try again shortly." }, 429);
 
@@ -55,11 +64,11 @@ export async function onRequestPost({ request, env }) {
   if (!Array.isArray(texts) || texts.length < 1 || texts.length > 8) {
     return json({ error: "Send between 1 and 8 text items per request." }, 400);
   }
-  if (texts.some(value => typeof value !== "string" || !value.trim() || value.length > 2500)) {
+  if (texts.some(value => typeof value !== "string" || !value.trim() || value.length > 2000)) {
     return json({ error: "Each text item must be non-empty and no longer than 500 characters." }, 400);
   }
   const totalChars = texts.reduce((sum, value) => sum + value.length, 0);
-  if (totalChars > 4500) return json({ error: "Text batch is too large." }, 413);
+  if (totalChars > 2000) return json({ error: "Text batch is too large." }, 413);
 
   const separator = "\n⟪GMCSEG⟫\n";
   const markerTexts = texts.map((value, index) => "⟪GMC" + index + "⟫" + value);
