@@ -51,6 +51,9 @@ jobs:
             'rate-method-translations.js',
             'legal-translations.js',
             'ANALYTICS-SETUP-BN.md',
+            'sitewide-translation.js',
+            'functions/api/translate.js',
+            'CLOUDFLARE-AI-TRANSLATION-SETUP-BN.md',
             'supabase/migrations/20261123123321_harden_future_public_default_privileges.sql',
             'supabase/migrations/20261123123354_fully_restrict_future_public_tables_and_sequences.sql',
             'supabase/migrations/20261125085149_add_user_saved_calculations.sql',
@@ -131,6 +134,8 @@ jobs:
           const oldHost = 'https://sabbir019109307.github.io/GlobalMoneyCalc';
           const analytics = fs.readFileSync('analytics.js', 'utf8');
           const languageSync = fs.readFileSync('language-sync.js', 'utf8');
+          const sitewideTranslator = fs.readFileSync('sitewide-translation.js', 'utf8');
+          const aiTranslationFunction = fs.readFileSync('functions/api/translate.js', 'utf8');
           const pdfScript = fs.readFileSync('download-pdf.js', 'utf8');
           for (const file of required.filter((name) => name.endsWith('.html') || name === 'sitemap.xml' || name === 'robots.txt')) {
             if (fs.existsSync(file) && fs.readFileSync(file, 'utf8').includes(oldHost)) errors.push(file + ': contains an outdated GitHub Pages URL');
@@ -191,6 +196,16 @@ jobs:
           if (!home.includes('saveCalculation:"এই হিসাব সংরক্ষণ করুন"')) errors.push('index.html: missing Bengali save-calculation translation');
           if (!languageSync.includes('window.GMCApplyHomepageLanguage') || !languageSync.includes('window.gmcSetLanguage')) errors.push('language-sync.js: must invoke both page and calculator translators');
           if (!languageSync.includes('window.addEventListener("load"')) errors.push('language-sync.js: must reapply the saved language after page scripts load');
+          const orderedLanguages = ['en','bn','ar','zh','hi','es','fr','pt','ru','ur','id','de','ja','ko','tr','vi','fa','sw','th','it'];
+          for (const code of orderedLanguages) {
+            if (!languageSync.includes('"value":"' + code + '"')) errors.push('language-sync.js: missing language option ' + code);
+          }
+          for (const file of fs.readdirSync('.').filter((name) => name.endsWith('.html'))) {
+            const html = fs.readFileSync(file, 'utf8');
+            if (!html.includes('sitewide-translation.js')) errors.push(file + ': missing site-wide translation loader');
+          }
+          try { new Function(sitewideTranslator); } catch (error) { errors.push('sitewide-translation.js: syntax error: ' + error.message); }
+          try { new Function(aiTranslationFunction.replaceAll('export async function', 'async function')); } catch (error) { errors.push('functions/api/translate.js: syntax error: ' + error.message); }
           if (!pdfScript.includes('bn:{button:"PDF ডাউনলোড"')) errors.push('download-pdf.js: missing Bengali PDF label');
           if (!home.includes('window.setInterval(loadDailyRates,RATE_REFRESH_MS+5000)')) {
             errors.push('index.html: missing periodic exchange-rate refresh');
