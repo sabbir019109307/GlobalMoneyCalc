@@ -32,6 +32,7 @@
   const translated = new Map();
   let activeLanguage = "en";
   let translating = false;
+  let failedLanguage = null;
   let pendingTimer = null;
   let cache = {};
 
@@ -166,7 +167,7 @@
   }
 
   async function translateNodes(language, root) {
-    if (translating || LOCAL_LANGUAGES.has(language)) return;
+    if (translating || LOCAL_LANGUAGES.has(language) || failedLanguage === language) return;
     translating = true;
     try {
       const nodes = new Set();
@@ -205,10 +206,24 @@
         if (node.isConnected && originals.has(node) && node.nodeValue !== value) node.nodeValue = value;
       });
 
-      for (let offset = 0; offset < items.length; offset += 8) {
+      const batches = [];
+      let currentBatch = [], currentSize = 0;
+      items.forEach(item => {
+        const length = item.value.length;
+        if (currentBatch.length >= 8 || (currentBatch.length && currentSize + length > 4300)) {
+          batches.push(currentBatch);
+          currentBatch = [];
+          currentSize = 0;
+        }
+        currentBatch.push(item);
+        currentSize += length;
+      });
+      if (currentBatch.length) batches.push(currentBatch);
+
+      for (const batch of batches) {
         if (activeLanguage !== language) break;
-        const batch = items.slice(offset, offset + 8);
         const results = await requestTranslations(language, batch);
+        if (activeLanguage !== language) break;
         if (results.length !== batch.length) throw new Error("Incomplete translation response.");
         batch.forEach((item, index) => {
           const value = item.leading + String(results[index] || item.value).trim() + item.trailing;
@@ -224,10 +239,12 @@
           }
         });
       }
+      failedLanguage = null;
       saveCache();
       const note = document.getElementById("gmc-auto-translation-note");
       if (note) note.hidden = false;
     } catch (error) {
+      failedLanguage = language;
       console.warn("GlobalMoneyCalc automatic translation:", error);
       let note = document.getElementById("gmc-auto-translation-note");
       if (!note) {
@@ -241,6 +258,9 @@
       note.hidden = false;
     } finally {
       translating = false;
+      if (activeLanguage !== language && !LOCAL_LANGUAGES.has(activeLanguage) && failedLanguage !== activeLanguage) {
+        setTimeout(() => translateNodes(activeLanguage, document.body), 50);
+      }
     }
   }
 
@@ -264,6 +284,7 @@
   }
 
   window.addEventListener("gmc:languagewillchange", () => {
+    failedLanguage = null;
     if (!LOCAL_LANGUAGES.has(activeLanguage)) restoreOriginals();
   });
 
