@@ -6,7 +6,7 @@
   data[code]={...(data[code]||{}),...words};
  });
  const select=document.getElementById("languageSelect");
- const supported=["en","bn","zh","hi","es","ar","fr","pt","ru","id"];
+ const supported=["en","bn","ar","zh","hi","es","fr","pt","ru","ur","id","de","ja","ko","tr","vi","fa","sw","th","it"];
  let lang=(()=>{try{const saved=localStorage.getItem("gmc_language");return supported.includes(saved)?saved:"en";}catch{return "en";}})();
  function apply(next,save=true){
   if(supported.includes(next))lang=next;
@@ -17,7 +17,7 @@
    const key=node.getAttribute("data-guide-word");
    if(words[key]!==undefined)node.innerHTML=words[key];
   });
-  if(select){select.value=lang;select.setAttribute("aria-label",({en:"Choose language",bn:"ভাষা নির্বাচন করুন",zh:"选择语言",hi:"भाषा चुनें",es:"Elegir idioma",ar:"اختر اللغة",fr:"Choisir la langue",pt:"Escolher idioma",ru:"Выбрать язык",id:"Pilih bahasa"})[lang]||"Choose language");}
+  if(select){select.value=lang;select.setAttribute("aria-label",({en:"English",bn:"বাংলা",ar:"العربية",zh:"中文",hi:"हिन्दी",es:"Español",fr:"Français",pt:"Português",ru:"Русский",ur:"اردو",id:"Bahasa Indonesia",de:"Deutsch",ja:"日本語",ko:"한국어",tr:"Türkçe",vi:"Tiếng Việt",fa:"فارسی",sw:"Kiswahili",th:"ไทย",it:"Italiano"})[lang]||"Choose language");}
   const titleKey=document.body.getAttribute("data-guide-title-key");
   if(titleKey&&words[titleKey])document.title=words[titleKey]+" | GlobalMoneyCalc";
   if(save){try{localStorage.setItem("gmc_language",lang);}catch{}}
