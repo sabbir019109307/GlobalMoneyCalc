@@ -37,7 +37,7 @@ bn:{title:"ব্যবহারের শর্তাবলি",updated:"সর
 for (const [language, translations] of Object.entries(((window.GMC_LEGAL_WORDS||{})["terms"])||{})) {
   copy[language]={...(copy[language]||{}),...translations};
 }
-const supportedLanguages=["en","bn","zh","hi","es","ar","fr","pt","ru","id"];
+const supportedLanguages=["en","bn","ar","zh","hi","es","fr","pt","ru","ur","id","de","ja","ko","tr","vi","fa","sw","th","it"];
 let lang=(function(){try{const saved=localStorage.getItem("gmc_language");return supportedLanguages.includes(saved)?saved:"en"}catch(e){return "en"}})();
 function setLang(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
