@@ -125,6 +125,11 @@
   window.addEventListener("load", () => {
     const language = readLanguage();
     applyDocumentLanguage(language, false);
+    // The unified translator owns non-English rendering. Do not let legacy
+    // page dictionaries overwrite Google's whole-document translation at load.
+    let globalLanguage = "en";
+    try { globalLanguage = localStorage.getItem("gmc_global_language") || "en"; } catch (_) {}
+    if (globalLanguage !== "en") return;
     applyPageLanguage(language);
   });
 
