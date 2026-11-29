@@ -133,6 +133,7 @@
   } else {
     boot();
   }
+  window.addEventListener("load", () => setTimeout(applySelectionToUi, 300));
   window.GMCSetLanguage = code => {
     if (!valid.has(code)) return false;
     selected = code;
