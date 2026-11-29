@@ -26,6 +26,8 @@ jobs:
 
           const required = [
             'index.html',
+            'about.html',
+            'contact.html',
             'account.html',
             'currency-rates.html',
             'rates.html',
@@ -69,6 +71,18 @@ jobs:
           }
           for (const file of required) {
             if (!fs.existsSync(file)) errors.push('Missing required file: ' + file);
+          }
+
+          const supportedLanguages = ['en', 'bn', 'zh', 'hi', 'es', 'ar', 'fr', 'pt', 'ru', 'id'];
+          for (const file of ['about.html', 'contact.html']) {
+            const html = fs.readFileSync(file, 'utf8');
+            const selectorLanguages = [...html.matchAll(/<option\\s+value=["']([^"']+)["']/g)].map((match) => match[1]);
+            const contentLanguages = [...html.matchAll(/data-lang-content=["']([^"']+)["']/g)].map((match) => match[1]);
+            for (const language of supportedLanguages) {
+              if (!selectorLanguages.includes(language)) errors.push(file + ': language selector is missing ' + language);
+              if (!contentLanguages.includes(language)) errors.push(file + ': translated page content is missing ' + language);
+            }
+            if (!html.includes('lang==="ar"?"rtl":"ltr"')) errors.push(file + ': missing Arabic right-to-left layout handling');
           }
 
           for (const file of required.filter((name) => name.endsWith('.html'))) {
