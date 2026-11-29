@@ -1,7 +1,7 @@
 /* Shared language switcher for the English/Bengali standalone guide pages. */
 (() => {
   "use strict";
-  const allowed = ["en", "bn"];
+  const allowed = ["en","bn","ar","zh","hi","es","fr","pt","ru","ur","id","de","ja","ko","tr","vi","fa","sw","th","it"];
   const select = document.getElementById("languageSelect");
   const readSaved = () => {
     try {
