@@ -211,7 +211,7 @@
       let currentBatch = [], currentSize = 0;
       items.forEach(item => {
         const length = item.value.length;
-        if (currentBatch.length >= 8 || (currentBatch.length && currentSize + length > 4300)) {
+        if (currentBatch.length >= 8 || (currentBatch.length && currentSize + length > 1800)) {
           batches.push(currentBatch);
           currentBatch = [];
           currentSize = 0;
