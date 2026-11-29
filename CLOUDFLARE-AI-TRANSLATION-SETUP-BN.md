@@ -8,13 +8,14 @@ The code is already in the GitHub repository. Cloudflare must be given the Worke
 
 1. Open the [Cloudflare Dashboard](https://dash.cloudflare.com/).
 2. Open **Workers & Pages** and select the **globalmoneycalc** Pages project.
-3. Open **Settings** → **Bindings**.
-4. Select **Add** → **Workers AI**.
-5. Set the variable name to exactly **AI**.
-6. Add it to the **Production** environment (Preview is optional).
-7. Save, then redeploy the Pages project.
+3. Open **Settings** for the project.
+4. Select the **Production** environment.
+5. Open **Bindings** → **Add** → **Workers AI**.
+6. Set the **Variable name** to exactly **AI**.
+7. Save, then redeploy the Pages project. You may add the same binding to **Preview** separately if you also test preview deployments.
 
-Cloudflare's setup instructions: https://developers.cloudflare.com/pages/functions/bindings/
+Cloudflare's official setup instructions: https://developers.cloudflare.com/pages/functions/bindings/
+Workers AI model details: https://developers.cloudflare.com/workers-ai/models/m2m100-1.2b/
 
 ## Languages
 
