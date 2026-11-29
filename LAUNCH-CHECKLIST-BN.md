@@ -75,18 +75,19 @@ Provider-এর বর্তমান নির্দেশিকা:
 
 ## 5. বিজ্ঞাপন ও sponsor — অ্যাকাউন্ট মালিকের কাজ বাকি
 
-- [ ] কোনো ad network এখনো সংযুক্ত নয়; placeholder-কে live বিজ্ঞাপন বলা যাবে না।
-- [ ] AdSense account, publisher ID ও Google approval প্রয়োজন। ID না পাওয়া পর্যন্ত AdSense script বা ads.txt publisher record বসানো যাবে না।
+- [x] Google AdSense loader script publisher `pub-3067558202989023`-সহ সাইটের পেজে যুক্ত; `ads.txt` publisher record-ও আছে। Google dashboard-এ সাইট Under review। কোড থাকা মানেই অনুমোদন বা বিজ্ঞাপন পরিবেশন শুরু নয়।
+- [x] AdSense account ও publisher ID সেট করা হয়েছে; সাইট Google-এর review-এ আছে। চূড়ান্ত approval Google-এর সিদ্ধান্ত।
 - [ ] AdSense sign-up URL-এ path দেওয়া যায় না; standard domain প্রয়োজন। Cloudflare Pages-এর `pages.dev` shared subdomain ব্যবহার করা হচ্ছে; বিজ্ঞাপন সেবার eligibility আলাদা করে যাচাই করতে হবে। Google-এর URL rules দেখুন: https://support.google.com/adsense/answer/2784438
 - [ ] ফ্রি Cloudflare Pages ঠিকানা একটি shared `pages.dev` subdomain। AdSense-এর বর্তমান site/domain eligibility নিয়মে এটি গ্রহণযোগ্য কি না Google-এর account থেকে যাচাই করতে হবে; অনুমোদন নিশ্চিত নয় এবং এখনো কোনো domain কেনা হয়নি।
 - [ ] Site ownership verification ও Google policy review শেষে Ready status না পাওয়া পর্যন্ত বিজ্ঞাপন দেখানো যাবে না: https://support.google.com/adsense/answer/12169212
+- [x] About Us (`about.html`) ও Contact Us (`contact.html`) পেজ তৈরি এবং হোমপেজের footer-এ লিংক যোগ করা হয়েছে।
 - [x] Sponsor যোগাযোগের জন্য `globalmoneycalc@gmail.com` এবং mailto inquiry form আছে; form ইমেইল অ্যাপ খোলে, visitor-কে Send চাপতে হয়; ওয়েবসাইটে বার্তা সংরক্ষণ হয় না। [ ] Sponsor-দের কাছে বাস্তব outreach করা বাকি।
 - [ ] বাস্তব analytics ছাড়া visitor, traffic বা earnings-এর সংখ্যা sponsor-কে জানাবেন না।
 
 ## 6. Privacy ও security
 
 - [x] Cloudflare Pages `_headers`-এ clickjacking protection, HSTS, camera/microphone/geolocation/payment restriction; account page noindex/no-store
-- [x] AdSense/ad-network script নেই; GA4 কেবল visitor consent দিলে চলে।
+- [x] AdSense loader script পেজে আছে; Google অনুমোদন না দেওয়া পর্যন্ত বিজ্ঞাপন পরিবেশন নিশ্চিত নয়। GA4 consent flow শুধু Google Analytics নিয়ন্ত্রণ করে; এটি AdSense-এর জন্য Google-certified CMP নয়।
 - [x] Public calculator input ও save করা calculation browser local storage-এ থাকে; exchange-rate API-তে টাকার পরিমাণ পাঠানো হয় না।
 - [x] অ্যাকাউন্টে ব্যবহারকারী ইচ্ছাকৃতভাবে যে profile, income/expense, debt ও budget রেকর্ড save করেন তা Supabase-এ সংরক্ষিত হয়; Privacy Policy-তে জানানো হয়েছে।
 - [x] চারটি ব্যক্তিগত টেবিলেই RLS চালু; প্রত্যেক authenticated user শুধু নিজের রেকর্ডে প্রবেশ করতে পারে।
