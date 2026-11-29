@@ -3,8 +3,8 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
 const WORDS = window.GMC_ACCOUNT_WORDS || {};
-const LANGUAGES = ["en","bn","zh","hi","es","ar","fr","pt","ru","id"];
-const LOCALES = window.GMC_LOCALES || {en:"en-US",zh:"zh-CN",hi:"hi-IN",es:"es-ES",ar:"ar",fr:"fr-FR",bn:"bn-BD",pt:"pt-BR",ru:"ru-RU",id:"id-ID"};
+const LANGUAGES = ["en","bn","ar","zh","hi","es","fr","pt","ru","ur","id","de","ja","ko","tr","vi","fa","sw","th","it"];
+const LOCALES = window.GMC_LOCALES || {en:"en-US",bn:"bn-BD",ar:"ar",zh:"zh-CN",hi:"hi-IN",es:"es-ES",fr:"fr-FR",pt:"pt-BR",ru:"ru-RU",ur:"ur-PK",id:"id-ID",de:"de-DE",ja:"ja-JP",ko:"ko-KR",tr:"tr-TR",vi:"vi-VN",fa:"fa-IR",sw:"sw-KE",th:"th-TH",it:"it-IT"};
 const CURRENCIES = ["KWD","USD","BDT","SAR","AED","EUR","GBP","INR","PKR","PHP","CNY","JPY","CAD","AUD","IDR","MYR","SGD","THB","OMR","BHD","QAR","LKR","NPR","CHF","KRW","HKD","TRY","ZAR","EGP","JOD","IQD","RUB","BRL","NGN"];
 const CATS = {
   income:[["salary","salary"],["business","business"],["other_income","otherIncome"],["gift","gift"]],
@@ -159,7 +159,7 @@ function fillSelects(){
     const select=$(id);if(!select)return;
     if(id==="profileLanguage"){
       select.innerHTML="";
-      const labels={en:"English",zh:"中文",hi:"हिन्दी",es:"Español",ar:"العربية",fr:"Français",bn:"বাংলা",pt:"Português",ru:"Русский",id:"Bahasa Indonesia"};
+      const labels={en:"English",bn:"বাংলা",ar:"العربية",zh:"中文",hi:"हिन्दी",es:"Español",fr:"Français",pt:"Português",ru:"Русский",ur:"اردو",id:"Bahasa Indonesia",de:"Deutsch",ja:"日本語",ko:"한국어",tr:"Türkçe",vi:"Tiếng Việt",fa:"فارسی",sw:"Kiswahili",th:"ไทย",it:"Italiano"};
       LANGUAGES.forEach(code=>option(select,code,labels[code]));
     }
   });
