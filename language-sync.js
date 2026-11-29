@@ -5,6 +5,16 @@
   const OPTIONS = [{"value":"en","label":"English"},{"value":"bn","label":"বাংলা"},{"value":"ar","label":"العربية"},{"value":"zh","label":"中文"},{"value":"hi","label":"हिन्दी"},{"value":"es","label":"Español"},{"value":"fr","label":"Français"},{"value":"pt","label":"Português"},{"value":"ru","label":"Русский"},{"value":"ur","label":"اردو"},{"value":"id","label":"Bahasa Indonesia"},{"value":"de","label":"Deutsch"},{"value":"ja","label":"日本語"},{"value":"ko","label":"한국어"},{"value":"tr","label":"Türkçe"},{"value":"vi","label":"Tiếng Việt"},{"value":"fa","label":"فارسی"},{"value":"sw","label":"Kiswahili"},{"value":"th","label":"ไทย"},{"value":"it","label":"Italiano"}];
   const LANGUAGES = new Set(OPTIONS.map(item => item.value));
   const RTL = new Set(["ar","ur","fa"]);
+  const localeMap = {en:"en-US",bn:"bn-BD",ar:"ar",zh:"zh-CN",hi:"hi-IN",es:"es-ES",fr:"fr-FR",pt:"pt-BR",ru:"ru-RU",ur:"ur-PK",id:"id-ID",de:"de-DE",ja:"ja-JP",ko:"ko-KR",tr:"tr-TR",vi:"vi-VN",fa:"fa-IR",sw:"sw-KE",th:"th-TH",it:"it-IT"};
+  window.GMC_LOCALES = { ...(window.GMC_LOCALES || {}), ...localeMap };
+  window.GMC_LANGUAGE_LABELS = { ...(window.GMC_LANGUAGE_LABELS || {}) };
+  OPTIONS.forEach(item => {
+    if (!window.GMC_LANGUAGE_LABELS[item.value]) {
+      window.GMC_LANGUAGE_LABELS[item.value] = { name: item.label, time: "Your local date & time", zone: "Time zone: " };
+    } else {
+      window.GMC_LANGUAGE_LABELS[item.value].name = item.label;
+    }
+  });
   const LANGUAGE_LABELS = {
     en:"Choose language",bn:"ভাষা নির্বাচন করুন",ar:"اختر اللغة",zh:"选择语言",hi:"भाषा चुनें",
     es:"Elegir idioma",fr:"Choisir la langue",pt:"Escolher idioma",ru:"Выбрать язык",ur:"زبان منتخب کریں",
