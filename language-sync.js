@@ -34,7 +34,7 @@
   };
 
   function populateSelector(selector, language) {
-    const current = isLanguage(selector.value) ? selector.value : language;
+    const current = isLanguage(language) ? language : (isLanguage(selector.value) ? selector.value : "en");
     const fragment = document.createDocumentFragment();
     OPTIONS.forEach(item => fragment.appendChild(new Option(item.label, item.value)));
     selector.replaceChildren(fragment);
