@@ -1,16 +1,16 @@
 /* One site-wide language preference shared by every GlobalMoneyCalc page. */
 (() => {
   "use strict";
-
   const STORAGE_KEY = "gmc_language";
-  const LANGUAGES = new Set(["en", "bn", "zh", "hi", "es", "ar", "fr", "pt", "ru", "id"]);
+  const OPTIONS = [{"value":"en","label":"English"},{"value":"bn","label":"বাংলা"},{"value":"ar","label":"العربية"},{"value":"zh","label":"中文"},{"value":"hi","label":"हिन्दी"},{"value":"es","label":"Español"},{"value":"fr","label":"Français"},{"value":"pt","label":"Português"},{"value":"ru","label":"Русский"},{"value":"ur","label":"اردو"},{"value":"id","label":"Bahasa Indonesia"},{"value":"de","label":"Deutsch"},{"value":"ja","label":"日本語"},{"value":"ko","label":"한국어"},{"value":"tr","label":"Türkçe"},{"value":"vi","label":"Tiếng Việt"},{"value":"fa","label":"فارسی"},{"value":"sw","label":"Kiswahili"},{"value":"th","label":"ไทย"},{"value":"it","label":"Italiano"}];
+  const LANGUAGES = new Set(OPTIONS.map(item => item.value));
+  const RTL = new Set(["ar","ur","fa"]);
   const LANGUAGE_LABELS = {
-    en: "Choose language", bn: "ভাষা নির্বাচন করুন", zh: "选择语言",
-    hi: "भाषा चुनें", es: "Elegir idioma", ar: "اختر اللغة",
-    fr: "Choisir la langue", pt: "Escolher idioma", ru: "Выбрать язык",
-    id: "Pilih bahasa"
+    en:"Choose language",bn:"ভাষা নির্বাচন করুন",ar:"اختر اللغة",zh:"选择语言",hi:"भाषा चुनें",
+    es:"Elegir idioma",fr:"Choisir la langue",pt:"Escolher idioma",ru:"Выбрать язык",ur:"زبان منتخب کریں",
+    id:"Pilih bahasa",de:"Sprache wählen",ja:"言語を選択",ko:"언어 선택",tr:"Dil seçin",
+    vi:"Chọn ngôn ngữ",fa:"انتخاب زبان",sw:"Chagua lugha",th:"เลือกภาษา",it:"Scegli la lingua"
   };
-
   const isLanguage = value => typeof value === "string" && LANGUAGES.has(value);
   const readLanguage = () => {
     try {
@@ -23,96 +23,82 @@
     return selector && isLanguage(selector.value) ? selector.value : "en";
   };
 
+  function populateSelector(selector, language) {
+    const current = isLanguage(selector.value) ? selector.value : language;
+    const fragment = document.createDocumentFragment();
+    OPTIONS.forEach(item => fragment.appendChild(new Option(item.label, item.value)));
+    selector.replaceChildren(fragment);
+    selector.value = isLanguage(current) ? current : language;
+    selector.setAttribute("aria-label", LANGUAGE_LABELS[selector.value] || LANGUAGE_LABELS.en);
+  }
+
   function persistLanguage(language) {
     try {
-      if (localStorage.getItem(STORAGE_KEY) !== language) {
-        localStorage.setItem(STORAGE_KEY, language);
-      }
+      if (localStorage.getItem(STORAGE_KEY) !== language) localStorage.setItem(STORAGE_KEY, language);
     } catch (_) {}
   }
 
-  // Call the active page's full translator directly. Updating <html lang> alone
-  // only changes locale-aware widgets such as the clock, not page copy.
+  function announceWillChange(language, source) {
+    window.dispatchEvent(new CustomEvent("gmc:languagewillchange", { detail: { language, source } }));
+  }
+
   function applyPageLanguage(language) {
     if (!isLanguage(language)) return false;
     let applied = false;
-
-    // Run both translators when present: the calculator's dynamic labels and
-    // the shared page dictionary cover different parts of the same page.
     try {
-      if (typeof window.gmcSetLanguage === "function") {
-        applied = window.gmcSetLanguage(language) !== false || applied;
-      }
-    } catch (error) {
-      console.error("GlobalMoneyCalc calculator translation failed:", error);
-    }
-
+      if (typeof window.gmcSetLanguage === "function") applied = window.gmcSetLanguage(language) !== false || applied;
+    } catch (error) { console.error("GlobalMoneyCalc calculator translation failed:", error); }
     try {
-      if (typeof window.GMCApplyHomepageLanguage === "function") {
-        applied = window.GMCApplyHomepageLanguage(language) !== false || applied;
-      }
-    } catch (error) {
-      console.error("GlobalMoneyCalc shared page translation failed:", error);
-    }
-
+      if (typeof window.GMCApplyHomepageLanguage === "function") applied = window.GMCApplyHomepageLanguage(language) !== false || applied;
+    } catch (error) { console.error("GlobalMoneyCalc shared page translation failed:", error); }
     return applied;
   }
 
-  function applyDocumentLanguage(language, dispatchChange) {
+  function applyDocumentLanguage(language) {
     if (!isLanguage(language)) return false;
-
     document.documentElement.lang = language;
-    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-
-    document.querySelectorAll("#languageSelect").forEach(selector => {
-      const changed = selector.value !== language;
-      if (changed) selector.value = language;
-      selector.setAttribute("aria-label", LANGUAGE_LABELS[language]);
-      if (dispatchChange && changed) {
-        selector.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-    });
+    document.documentElement.dir = RTL.has(language) ? "rtl" : "ltr";
+    document.querySelectorAll("#languageSelect").forEach(selector => populateSelector(selector, language));
     return true;
   }
 
-  // The page-specific translator handles its own text. This shared listener
-  // makes its selected language persistent and available to every other page.
   document.addEventListener("change", event => {
     const selector = event.target;
-    if (!selector || selector.id !== "languageSelect") return;
+    if (!selector || selector.id !== "languageSelect" || !isLanguage(selector.value)) return;
     const language = selector.value;
-    if (!isLanguage(language)) return;
+    announceWillChange(language, "language-selector");
     persistLanguage(language);
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+    applyDocumentLanguage(language);
     applyPageLanguage(language);
-    // Explicitly notify each page's own translator; the clock alone is not the translator.
     window.dispatchEvent(new CustomEvent("gmc:languagechange", {
       detail: { language, source: "language-selector" }
     }));
   }, true);
 
-  // Keep other tabs in sync when a visitor changes the language elsewhere.
   window.addEventListener("storage", event => {
     if (event.key !== STORAGE_KEY || !isLanguage(event.newValue)) return;
-    applyDocumentLanguage(event.newValue, true);
+    announceWillChange(event.newValue, "storage");
+    applyDocumentLanguage(event.newValue);
     applyPageLanguage(event.newValue);
+    window.dispatchEvent(new CustomEvent("gmc:languagechange", {
+      detail: { language: event.newValue, source: "storage" }
+    }));
   });
 
-  // Account profile language changes use this event after saving the preference.
   window.addEventListener("gmc:languagechange", event => {
     const language = event.detail && event.detail.language;
     if (!isLanguage(language)) return;
+    if (event.detail.source === "account") announceWillChange(language, "account");
     persistLanguage(language);
-    applyDocumentLanguage(language, true);
+    applyDocumentLanguage(language);
     applyPageLanguage(language);
   });
 
-  // A common API for any current or future page-specific language control.
   window.GMCSetLanguage = language => {
     if (!isLanguage(language)) return false;
+    announceWillChange(language, "global-language-control");
     persistLanguage(language);
-    applyDocumentLanguage(language, true);
+    applyDocumentLanguage(language);
     applyPageLanguage(language);
     window.dispatchEvent(new CustomEvent("gmc:languagechange", {
       detail: { language, source: "global-language-control" }
@@ -120,17 +106,12 @@
     return true;
   };
 
-  // Translators marked defer may not be available when this file first runs.
-  // Re-apply the saved language after all page scripts have finished loading.
-  window.addEventListener("load", () => {
-    const language = readLanguage();
-    applyDocumentLanguage(language, false);
-    applyPageLanguage(language);
-  });
-
-  // Translators are loaded before this file. If a stored selection differs
-  // from the page's default selector, trigger its normal change handler once.
   const initialLanguage = readLanguage();
   persistLanguage(initialLanguage);
-  applyDocumentLanguage(initialLanguage, true);
+  applyDocumentLanguage(initialLanguage);
+  window.addEventListener("load", () => {
+    const language = readLanguage();
+    applyDocumentLanguage(language);
+    applyPageLanguage(language);
+  });
 })();
