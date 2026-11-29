@@ -327,6 +327,14 @@
     }
   });
 
+  window.addEventListener("load", () => {
+    if (!LOCAL_LANGUAGES.has(activeLanguage) && Object.prototype.hasOwnProperty.call(LANGUAGES, activeLanguage)) {
+      document.documentElement.lang = activeLanguage;
+      document.documentElement.dir = LANGUAGES[activeLanguage].dir;
+      document.querySelectorAll("#languageSelect").forEach(select => { select.value = activeLanguage; });
+    }
+  });
+
   function start() {
     let language = "en";
     try {
