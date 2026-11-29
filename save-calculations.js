@@ -212,7 +212,7 @@
       exportButton.style.cssText="display:block;width:100%;margin:12px 0;padding:12px;cursor:pointer";
       exportButton.textContent=say("Download all saved as PDF","সব সংরক্ষিত হিসাব PDF ডাউনলোড");
       exportButton.addEventListener("click",exportSavedPdf);
-      const list=document.createElement("div"); list.id="gmc-saved-list";
+      const list=document.createElement("div"); list.id="gmc-saved-list"; list.setAttribute("data-no-translate","");
       section.append(h,exportButton,list);
       const anchor=$("tools");
       if(anchor) anchor.insertAdjacentElement("afterend",section); else document.body.append(section);
