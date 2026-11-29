@@ -244,6 +244,9 @@
       const note = document.getElementById("gmc-auto-translation-note");
       if (note) note.hidden = false;
     } catch (error) {
+      restoreOriginals();
+      document.documentElement.lang = "en";
+      document.documentElement.dir = "ltr";
       failedLanguage = language;
       console.warn("GlobalMoneyCalc automatic translation:", error);
       let note = document.getElementById("gmc-auto-translation-note");
