@@ -1,7 +1,7 @@
 /* Reliable homepage translator: apply the shared dictionary directly, then refresh page-specific computed text. */
 (() => {
   "use strict";
-  const LANGUAGES = new Set(["en","bn","zh","hi","es","ar","fr","pt","ru","id"]);
+  const LANGUAGES = new Set(["en","bn","ar","zh","hi","es","fr","pt","ru","ur","id","de","ja","ko","tr","vi","fa","sw","th","it"]);
   let activeLanguage = "en";
 
   function dictionaryFor(code) {
