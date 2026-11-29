@@ -15,7 +15,7 @@ html[dir="rtl"]{direction:rtl}html[dir="rtl"] body{text-align:right}
 </head>
 <body>
 <header class="top"><nav class="nav"><a href="index.html">✦ GlobalMoneyCalc</a><a href="contact.html">Contact</a><select id="languageSelect" class="lang" aria-label="Select language"><option value="en">English</option><option value="bn">বাংলা</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="pt">Português</option><option value="ru">Русский</option><option value="id">Bahasa Indonesia</option></select></nav></header>
-<main class="wrap">
+<main class="wrap"><section data-lang-content="en">
 <h1>About GlobalMoneyCalc</h1>
 <p><strong>GlobalMoneyCalc</strong> is a free, browser-based collection of practical tools designed to help people understand everyday money calculations. The website is available in English, Bengali and other language options.</p>
 <h2>What the website offers</h2>
@@ -27,11 +27,14 @@ html[dir="rtl"]{direction:rtl}html[dir="rtl"] body{text-align:right}
 <h2>Contact</h2>
 <p>Questions, corrections or suggestions are welcome. Visit our <a href="contact.html">Contact Us</a> page or email <a href="mailto:globalmoneycalc@gmail.com">globalmoneycalc@gmail.com</a>.</p>
 <p><a href="index.html">← Back to GlobalMoneyCalc</a></p>
-<hr>
-<h2>আমাদের সম্পর্কে</h2>
+</section><section data-lang-content="bn" hidden>
+<h1>GlobalMoneyCalc সম্পর্কে</h1>
 <p><strong>GlobalMoneyCalc</strong> একটি বিনামূল্যের ব্রাউজারভিত্তিক ওয়েবসাইট। এখানে মুদ্রা রূপান্তর, বেতন, মাসিক বাজেট ও সঞ্চয়ের হিসাব করার ব্যবহারিক টুল রয়েছে। বাংলা ও ইংরেজিসহ একাধিক ভাষায় সাইটটি ব্যবহার করা যায়।</p>
 <p>আমাদের লক্ষ্য হলো সহজ, মোবাইল-উপযোগী ও বোধগম্য ক্যালকুলেটর দেওয়া। ফলাফল আনুমানিক; এটি পেশাদার আর্থিক পরামর্শ নয়। প্রশ্ন বা পরামর্শের জন্য <a href="contact.html">যোগাযোগ করুন</a> অথবা globalmoneycalc@gmail.com-এ ইমেইল করুন।</p>
-</main>
+</section></main>
 <footer class="foot">© <span id="year"></span> GlobalMoneyCalc · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
 <script src="language-sync.js"></script><script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>
+(()=>{const valid=new Set(["en","bn"]);function apply(code){const lang=valid.has(code)?code:"en";document.documentElement.lang=lang;document.querySelectorAll("[data-lang-content]").forEach(n=>n.hidden=n.dataset.langContent!==lang);document.title=lang==="bn"?"আমাদের সম্পর্কে | GlobalMoneyCalc":"About Us | GlobalMoneyCalc";}function current(){try{return localStorage.getItem("gmc_language")||"en"}catch(_){return "en"}}document.addEventListener("change",e=>{if(e.target&&e.target.id==="languageSelect")apply(e.target.value)});window.addEventListener("gmc:languagechange",e=>apply(e.detail&&e.detail.language));apply(current());})();
+</script>
 </body></html>
