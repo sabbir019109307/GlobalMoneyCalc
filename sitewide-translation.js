@@ -98,8 +98,9 @@
         const value = element.getAttribute(name);
         if (!value || !isUsefulText(value)) return;
         const key = name;
-        let record = attributes.get(element);
-        if (!record) { record = {}; attributes.set(element, record); }
+        let record = attributeRecords.get(element);
+        if (!record) { record = {}; attributeRecords.set(element, record); }
+        attributes.set(element, record);
         if (record[key] && record[key].translated === value) return;
         if (!record[key]) record[key] = { original: value, translated: null };
       });
