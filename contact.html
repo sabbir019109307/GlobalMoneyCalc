@@ -14,19 +14,22 @@
 </head>
 <body>
 <header class="top"><nav class="nav"><a href="index.html">✦ GlobalMoneyCalc</a><a href="about.html">About Us</a><select id="languageSelect" class="lang" aria-label="Select language"><option value="en">English</option><option value="bn">বাংলা</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="pt">Português</option><option value="ru">Русский</option><option value="id">Bahasa Indonesia</option></select></nav></header>
-<main class="wrap">
+<main class="wrap"><section data-lang-content="en">
 <h1>Contact GlobalMoneyCalc</h1>
 <p>For questions about the calculators, reporting an error, suggesting an improvement, privacy questions or general feedback, please email us.</p>
 <p><a class="email" href="mailto:globalmoneycalc@gmail.com?subject=GlobalMoneyCalc%20inquiry">Email globalmoneycalc@gmail.com</a></p>
 <p>For advertising and sponsorship proposals, you can also visit our <a href="advertise.html">Advertise &amp; Sponsor</a> page.</p>
 <p>Please do not email passwords, bank account details, card numbers or other sensitive personal information. Calculator results are estimates; for important financial matters, verify figures with your bank or provider.</p>
 <p><a href="index.html">← Back to GlobalMoneyCalc</a></p>
-<hr>
-<h2>যোগাযোগ করুন</h2>
+</section><section data-lang-content="bn" hidden>
+<h1>GlobalMoneyCalc-এর সঙ্গে যোগাযোগ</h1>
 <p>ক্যালকুলেটর সম্পর্কে প্রশ্ন, ভুলের প্রতিবেদন, উন্নয়নের পরামর্শ, গোপনীয়তা বা সাধারণ মতামত জানাতে ইমেইল করুন:</p>
 <p><a class="email" href="mailto:globalmoneycalc@gmail.com?subject=GlobalMoneyCalc%20inquiry">globalmoneycalc@gmail.com-এ ইমেইল করুন</a></p>
 <p>বিজ্ঞাপন বা স্পনসরশিপের প্রস্তাবের জন্য <a href="advertise.html">Advertise &amp; Sponsor</a> পেজ দেখুন। ইমেইলে পাসওয়ার্ড, ব্যাংক অ্যাকাউন্ট বা কার্ডের তথ্য পাঠাবেন না।</p>
-</main>
+</section></main>
 <footer class="foot">© <span id="year"></span> GlobalMoneyCalc · <a href="about.html">About Us</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
 <script src="language-sync.js"></script><script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>
+(()=>{const valid=new Set(["en","bn"]);function apply(code){const lang=valid.has(code)?code:"en";document.documentElement.lang=lang;document.querySelectorAll("[data-lang-content]").forEach(n=>n.hidden=n.dataset.langContent!==lang);document.title=lang==="bn"?"যোগাযোগ | GlobalMoneyCalc":"Contact Us | GlobalMoneyCalc";}function current(){try{return localStorage.getItem("gmc_language")||"en"}catch(_){return "en"}}document.addEventListener("change",e=>{if(e.target&&e.target.id==="languageSelect")apply(e.target.value)});window.addEventListener("gmc:languagechange",e=>apply(e.detail&&e.detail.language));apply(current());})();
+</script>
 </body></html>
