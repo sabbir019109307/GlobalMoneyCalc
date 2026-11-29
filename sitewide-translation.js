@@ -270,7 +270,23 @@
 
   function applyLanguage(language) {
     if (!Object.prototype.hasOwnProperty.call(LANGUAGES, language)) return;
-    if (activeLanguage !== language && activeLanguage !== "en") restoreOriginals();
+
+    // The reviewed dictionaries may have rendered Bengali, Arabic, etc.
+    // Reset those page translators to their English source before sending text
+    // to the English-source M2M100 model.
+    if (LOCAL_LANGUAGES.has(activeLanguage) && !LOCAL_LANGUAGES.has(language)) {
+      window.dispatchEvent(new CustomEvent("gmc:languagechange", {
+        detail: { language: "en", source: "ai-translation-source-reset" }
+      }));
+      try { localStorage.setItem("gmc_language", language); } catch (_) {}
+      document.documentElement.lang = language;
+      document.documentElement.dir = LANGUAGES[language].dir;
+      document.querySelectorAll("#languageSelect").forEach(select => { select.value = language; });
+    }
+
+    if (activeLanguage !== language && !LOCAL_LANGUAGES.has(activeLanguage) && activeLanguage !== "en") {
+      restoreOriginals();
+    }
     activeLanguage = language;
     document.documentElement.lang = language;
     document.documentElement.dir = LANGUAGES[language].dir;
