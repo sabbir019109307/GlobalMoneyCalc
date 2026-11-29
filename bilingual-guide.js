@@ -22,7 +22,7 @@
       node.hidden = node.dataset.langSection !== language;
     });
     document.querySelectorAll("[data-lang-en][data-lang-bn]").forEach((node) => {
-      node.textContent = node.getAttribute("data-lang-" + language) || "";
+      node.textContent = node.getAttribute("data-lang-" + language) || node.getAttribute("data-lang-en") || "";
     });
 
     if (select) {
