@@ -22,4 +22,5 @@
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
  const select=document.getElementById("languageSelect");
  if(select)select.addEventListener("change",apply);
+ window.addEventListener("gmc:languagechange",apply);
 })();
