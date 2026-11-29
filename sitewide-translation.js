@@ -89,13 +89,14 @@
 
   function collectAttributes(root, attributes) {
     if (!root || root.nodeType !== 1) return;
-    const selector = "[placeholder],[title],[aria-label],[alt]";
+    const selector = "[placeholder],[title],[aria-label],[alt],meta[name='description'],meta[property='og:description'],meta[property='og:title'],meta[name='twitter:description'],meta[name='twitter:title']";
     const elements = [];
     if (root.matches && root.matches(selector)) elements.push(root);
     if (root.querySelectorAll) root.querySelectorAll(selector).forEach(el => elements.push(el));
     elements.forEach(element => {
       if (excluded(element)) return;
-      ["placeholder", "title", "aria-label", "alt"].forEach(name => {
+      const names = element.tagName === "META" ? ["content"] : ["placeholder", "title", "aria-label", "alt"];
+      names.forEach(name => {
         const value = element.getAttribute(name);
         if (!value || !isUsefulText(value)) return;
         const key = name;
@@ -171,9 +172,9 @@
     translating = true;
     try {
       const nodes = new Set();
-      addTextNodes(root || document.body, nodes);
+      addTextNodes(root || document.documentElement, nodes);
       const attributes = new Map();
-      collectAttributes(root || document.body, attributes);
+      collectAttributes(root || document.documentElement, attributes);
       const items = [];
 
       nodes.forEach(node => {
@@ -262,7 +263,7 @@
     } finally {
       translating = false;
       if (activeLanguage !== language && !LOCAL_LANGUAGES.has(activeLanguage) && failedLanguage !== activeLanguage) {
-        setTimeout(() => translateNodes(activeLanguage, document.body), 50);
+        setTimeout(() => translateNodes(activeLanguage, document.documentElement), 50);
       }
     }
   }
@@ -283,7 +284,7 @@
     }
     selectEnglishSource();
     showNotice();
-    translateNodes(language, document.body);
+    translateNodes(language, document.documentElement);
   }
 
   window.addEventListener("gmc:languagewillchange", () => {
@@ -336,10 +337,10 @@
       if (!needsWork) return;
       clearTimeout(pendingTimer);
       pendingTimer = setTimeout(() => {
-        if (!LOCAL_LANGUAGES.has(activeLanguage)) translateNodes(activeLanguage, document.body);
+        if (!LOCAL_LANGUAGES.has(activeLanguage)) translateNodes(activeLanguage, document.documentElement);
       }, 250);
     });
-    observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "title", "aria-label", "alt"] });
+    observer.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "title", "aria-label", "alt", "content"] });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observe, { once: true });
   else observe();
