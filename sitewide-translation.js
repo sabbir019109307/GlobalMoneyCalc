@@ -53,7 +53,7 @@
   };
   const excluded = element => {
     if (!element || !isVisible(element)) return true;
-    return !!element.closest("script,style,noscript,template,code,pre,textarea,input[type='password'],input[type='email'],[data-no-translate],[contenteditable='true']");
+    return !!element.closest("script,style,noscript,template,code,pre,textarea,input[type='password'],input[type='email'],select#languageSelect,select#profileLanguage,[data-no-translate],[contenteditable='true']");
   };
   const isUsefulText = value => {
     const text = value.trim();
@@ -102,6 +102,7 @@
         if (!record) { record = {}; attributeRecords.set(element, record); }
         attributes.set(element, record);
         if (record[key] && record[key].translated === value) return;
+        if (record[key] && record[key].translated !== value) { record[key].original = value; record[key].translated = null; }
         if (!record[key]) record[key] = { original: value, translated: null };
       });
     });
@@ -251,7 +252,6 @@
     document.documentElement.dir = LANGUAGES[language].dir;
     document.querySelectorAll("#languageSelect").forEach(select => {
       if (select.value !== language) select.value = language;
-      select.setAttribute("aria-label", "Choose language");
     });
     const note = document.getElementById("gmc-auto-translation-note");
     if (LOCAL_LANGUAGES.has(language)) {
