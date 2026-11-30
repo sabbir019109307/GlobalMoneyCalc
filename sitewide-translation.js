@@ -1,5 +1,4 @@
-/* Site-wide on-demand translation for the additional ten languages.
-   Existing reviewed dictionaries remain in use for the first ten languages. */
+/* Site-wide translation completion: preserve reviewed text and translate English gaps in all supported languages. */
 (() => {
   "use strict";
 
@@ -25,7 +24,7 @@
     th: { label: "ไทย", dir: "ltr" },
     it: { label: "Italiano", dir: "ltr" }
   };
-  const LOCAL_LANGUAGES = new Set(["en", "bn", "ar", "zh", "hi", "es", "fr", "pt", "ru", "id"]);
+  const DICTIONARY_LANGUAGES = new Set(["bn", "ar", "zh", "hi", "es", "fr", "pt", "ru", "id"]);
   const STORAGE_KEY = "gmc_ai_translation_cache_v2";
   const LABELS = Object.fromEntries(Object.entries(LANGUAGES).map(([code, value]) => [code, value.label]));
   const UI_GLOSSARY = {
@@ -479,6 +478,7 @@
     return match ? { leading: match[1], core: match[2], trailing: match[3] } : { leading: "", core: value, trailing: "" };
   };
   const isVisible = element => {
+    if (element.closest && element.closest("head")) return true;
     for (let node = element; node && node.nodeType === 1; node = node.parentElement) {
       if (node.hidden || node.getAttribute("aria-hidden") === "true") return false;
       if (window.getComputedStyle) {
@@ -501,6 +501,48 @@
     return true;
   };
 
+  const ENGLISH_EXACT = new Set([
+    "about", "about us", "contact", "contact us", "guides", "guide", "frequently asked questions",
+    "privacy", "privacy policy", "terms", "terms of service", "advertise", "advertise and sponsor",
+    "my account", "account", "home", "sign in", "sign up", "log in", "log out", "settings",
+    "choose language", "select language", "language", "amount", "from", "to", "currency",
+    "currency converter", "salary calculator", "monthly budget", "savings calculator",
+    "exchange rate", "exchange rates", "rate", "total", "income", "expenses", "housing",
+    "food", "transport", "other expenses", "download", "download pdf", "submit", "back",
+    "back home", "email", "message", "name", "company", "website", "convert", "calculate",
+    "calculate salary", "calculate budget", "calculate savings", "converted amount",
+    "convert amount", "result", "no account needed", "free calculators", "money tools",
+    "loading", "refresh", "refreshing", "current", "estimated", "read more", "learn more",
+    "open menu", "close menu", "menu", "search", "save", "save calculation",
+    "save this calculation", "monthly income", "working days / month", "hours / day",
+    "deductions (%)", "number of months", "annual interest / return (%)",
+    "exchange-rate source and calculation method", "important limitations"
+  ]);
+  const ENGLISH_MARKERS = new Set([
+    "the", "and", "or", "you", "your", "this", "that", "these", "those", "with", "for",
+    "from", "enter", "select", "please", "calculate", "calculated", "converted", "amount",
+    "currency", "exchange", "rate", "monthly", "salary", "budget", "savings", "expenses",
+    "income", "total", "remaining", "download", "save", "about", "contact", "guides",
+    "privacy", "terms", "advertise", "sponsor", "source", "formula", "how", "what", "where",
+    "when", "read", "back", "home", "needed", "loading", "failed", "try", "again", "current",
+    "estimated", "based", "our", "we", "is", "are", "was", "were", "can", "cannot",
+    "not", "will", "use", "used", "using", "provider", "account", "no", "free",
+    "working", "days", "hours", "deductions", "interest", "return", "results",
+    "important", "limitations", "method", "calculation", "click", "choose", "open", "close"
+  ]);
+  function isLikelyEnglish(value) {
+    const normalized = String(value || "").trim().toLowerCase()
+      .replace(/[’']/g, "'").replace(/\s+/g, " ");
+    if (!normalized) return false;
+    if (ENGLISH_EXACT.has(normalized)) return true;
+    const words = normalized.match(/[a-z]+(?:'[a-z]+)?/g) || [];
+    if (!words.length) return false;
+    const letters = (normalized.match(/[a-z]/g) || []).length;
+    const allLetters = (normalized.match(/\p{L}/gu) || []).length;
+    if (!letters || letters / Math.max(1, allLetters) < 0.85) return false;
+    return words.some(word => ENGLISH_MARKERS.has(word));
+  }
+
   function saveCache() {
     try {
       const entries = Object.entries(cache);
@@ -516,7 +558,7 @@
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
-      if (excluded(node.parentElement) || !isUsefulText(node.nodeValue || "")) continue;
+      if (excluded(node.parentElement) || !isUsefulText(node.nodeValue || "") || !isLikelyEnglish(node.nodeValue || "")) continue;
       if (translated.get(node) === node.nodeValue) continue;
       if (translated.has(node) && translated.get(node) !== node.nodeValue) {
         // A page script replaced the text while it was translated (for example,
@@ -532,16 +574,16 @@
 
   function collectAttributes(root, attributes) {
     if (!root || root.nodeType !== 1) return;
-    const selector = "[placeholder],[title],[aria-label],[alt],meta[name='description'],meta[property='og:description'],meta[property='og:title'],meta[name='twitter:description'],meta[name='twitter:title']";
+    const selector = "[placeholder],[title],[aria-label],[alt],input[type='button'][value],input[type='submit'][value],input[type='reset'][value],meta[name='description'],meta[property='og:description'],meta[property='og:title'],meta[name='twitter:description'],meta[name='twitter:title']";
     const elements = [];
     if (root.matches && root.matches(selector)) elements.push(root);
     if (root.querySelectorAll) root.querySelectorAll(selector).forEach(el => elements.push(el));
     elements.forEach(element => {
       if (excluded(element)) return;
-      const names = element.tagName === "META" ? ["content"] : ["placeholder", "title", "aria-label", "alt"];
+      const names = element.tagName === "META" ? ["content"] : (element.tagName === "INPUT" ? ["placeholder", "title", "aria-label", "alt", "value"] : ["placeholder", "title", "aria-label", "alt"]);
       names.forEach(name => {
         const value = element.getAttribute(name);
-        if (!value || !isUsefulText(value)) return;
+        if (!value || !isUsefulText(value) || !isLikelyEnglish(value)) return;
         const key = name;
         let record = attributeRecords.get(element);
         if (!record) { record = {}; attributeRecords.set(element, record); }
@@ -623,7 +665,7 @@
   }
 
   async function translateNodes(language, root) {
-    if (translating || LOCAL_LANGUAGES.has(language) || failedLanguage === language) return;
+    if (translating || language === "en" || failedLanguage === language) return;
     translating = true;
     try {
       const nodes = new Set();
@@ -738,11 +780,11 @@
       note.hidden = false;
     } finally {
       translating = false;
-      if (pendingMutation && !LOCAL_LANGUAGES.has(activeLanguage) && failedLanguage !== activeLanguage) {
+      if (pendingMutation && activeLanguage !== "en" && failedLanguage !== activeLanguage) {
         pendingMutation = false;
         clearTimeout(pendingTimer);
         pendingTimer = setTimeout(() => translateNodes(activeLanguage, document.documentElement), 80);
-      } else if (activeLanguage !== language && !LOCAL_LANGUAGES.has(activeLanguage) && failedLanguage !== activeLanguage) {
+      } else if (activeLanguage !== language && activeLanguage !== "en" && failedLanguage !== activeLanguage) {
         setTimeout(() => translateNodes(activeLanguage, document.documentElement), 50);
       }
     }
@@ -750,23 +792,7 @@
 
   function applyLanguage(language) {
     if (!Object.prototype.hasOwnProperty.call(LANGUAGES, language)) return;
-
-    // The reviewed dictionaries may have rendered Bengali, Arabic, etc.
-    // Reset those page translators to their English source before sending text
-    // to the English-source M2M100 model.
-    if (LOCAL_LANGUAGES.has(activeLanguage) && !LOCAL_LANGUAGES.has(language)) {
-      window.dispatchEvent(new CustomEvent("gmc:languagechange", {
-        detail: { language: "en", source: "ai-translation-source-reset" }
-      }));
-      try { localStorage.setItem("gmc_language", language); } catch (_) {}
-      document.documentElement.lang = language;
-      document.documentElement.dir = LANGUAGES[language].dir;
-      document.querySelectorAll("#languageSelect").forEach(select => { select.value = language; });
-    }
-
-    if (activeLanguage !== language && !LOCAL_LANGUAGES.has(activeLanguage) && activeLanguage !== "en") {
-      restoreOriginals();
-    }
+    if (activeLanguage !== language && activeLanguage !== "en") restoreOriginals();
     activeLanguage = language;
     document.documentElement.lang = language;
     document.documentElement.dir = LANGUAGES[language].dir;
@@ -774,18 +800,18 @@
       if (select.value !== language) select.value = language;
     });
     const note = document.getElementById("gmc-auto-translation-note");
-    if (LOCAL_LANGUAGES.has(language)) {
+    if (language === "en") {
       if (note) note.hidden = true;
       return;
     }
-    selectEnglishSource();
+    if (!DICTIONARY_LANGUAGES.has(language)) selectEnglishSource();
     showNotice();
     translateNodes(language, document.documentElement);
   }
 
   window.addEventListener("gmc:languagewillchange", () => {
     failedLanguage = null;
-    if (!LOCAL_LANGUAGES.has(activeLanguage)) restoreOriginals();
+    if (activeLanguage !== "en") restoreOriginals();
   });
 
   window.addEventListener("gmc:languagechange", event => {
@@ -795,7 +821,7 @@
 
   document.addEventListener("change", event => {
     const select = event.target;
-    if (!select || select.id !== "languageSelect" || LOCAL_LANGUAGES.has(select.value)) return;
+    if (!select || select.id !== "languageSelect" || select.value === "en") return;
     // Older page-level handlers only know the first ten languages.
     event.stopImmediatePropagation();
     applyLanguage(select.value);
@@ -808,7 +834,7 @@
   });
 
   window.addEventListener("load", () => {
-    if (!LOCAL_LANGUAGES.has(activeLanguage) && Object.prototype.hasOwnProperty.call(LANGUAGES, activeLanguage)) {
+    if (activeLanguage !== "en" && Object.prototype
       document.documentElement.lang = activeLanguage;
       document.documentElement.dir = LANGUAGES[activeLanguage].dir;
       document.querySelectorAll("#languageSelect").forEach(select => { select.value = activeLanguage; });
@@ -831,7 +857,7 @@
   function observe() {
     if (!window.MutationObserver || !document.body) return;
     observer = new MutationObserver(records => {
-      if (LOCAL_LANGUAGES.has(activeLanguage)) return;
+      if (activeLanguage === "en") return;
       if (translating) {
         pendingMutation = true;
         return;
@@ -845,7 +871,7 @@
       if (!needsWork) return;
       clearTimeout(pendingTimer);
       pendingTimer = setTimeout(() => {
-        if (!LOCAL_LANGUAGES.has(activeLanguage)) translateNodes(activeLanguage, document.documentElement);
+        if (activeLanguage !== "en") translateNodes(activeLanguage, document.documentElement);
       }, 250);
     });
     observer.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "title", "aria-label", "alt", "content"] });
