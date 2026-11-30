@@ -517,35 +517,98 @@
   };
 
   const ENGLISH_EXACT = new Set([
-    "about", "about us", "contact", "contact us", "guides", "guide", "frequently asked questions",
-    "privacy", "privacy policy", "terms", "terms of service", "advertise", "advertise and sponsor",
-    "my account", "account", "home", "sign in", "sign up", "log in", "log out", "settings",
-    "choose language", "select language", "language", "amount", "from", "to", "currency",
-    "currency converter", "salary calculator", "monthly budget", "savings calculator",
-    "exchange rate", "exchange rates", "rate", "total", "income", "expenses", "housing",
-    "food", "transport", "other expenses", "download", "download pdf", "submit", "back",
-    "back home", "email", "message", "name", "company", "website", "convert", "calculate",
-    "calculate salary", "calculate budget", "calculate savings", "converted amount",
-    "convert amount", "result", "no account needed", "free calculators", "money tools",
-    "loading", "refresh", "refreshing", "current", "estimated", "read more", "learn more",
-    "open menu", "close menu", "menu", "search", "save", "save calculation",
-    "save this calculation", "monthly income", "working days / month", "hours / day",
-    "deductions (%)", "number of months", "annual interest / return (%)",
-    "exchange-rate source and calculation method", "important limitations"
+    "about", "about us", "contact", "contact us", "contact us page", "guides", "guide",
+    "frequently asked questions", "privacy", "privacy policy", "terms", "terms of use",
+    "terms of service", "advertise", "advertise and sponsor", "my account", "account",
+    "home", "sign in", "sign up", "log in", "log out", "sign out", "settings",
+    "profile settings", "choose language", "select language", "language", "amount",
+    "from", "to", "currency", "currency converter", "salary calculator",
+    "monthly budget", "savings calculator", "exchange rate", "exchange rates", "rate",
+    "total", "income", "expenses", "housing", "food", "transport", "other expenses",
+    "download", "download pdf", "submit", "back", "back home", "go back", "go to homepage",
+    "email", "email address", "password", "confirm password", "full name", "new password",
+    "update password", "forgot password?", "already registered? sign in",
+    "new here? create an account", "create account", "create your account", "welcome back",
+    "refresh data", "preferred language", "report month", "transaction type", "expense",
+    "category", "date", "description / note", "cancel", "direction", "i owe someone",
+    "someone owes me", "person's name", "due date (optional)", "note (optional)",
+    "add debt record", "transaction history", "page not found", "this page could not be found.",
+    "the address may be incorrect, or the page may have moved. use the home page to continue.",
+    "skip to content", "calculators", "rates", "faq", "dashboard", "your money dashboard",
+    "saved calculations", "saved calculator results", "loading saved calculations…",
+    "search all currencies", "api documentation", "advertising space", "partnership options",
+    "display sponsorship:", "calculator sponsorship:", "educational collaboration:",
+    "mobile friendly", "available in twenty languages", "money tools", "quick and simple",
+    "made for everyone", "no sign-up", "no account needed", "free calculators",
+    "currency converter guide", "salary calculator guide", "monthly budget guide",
+    "savings calculator guide", "are exchange rates live?",
+    "how is a currency conversion calculated?", "are my calculator entries uploaded?",
+    "can i use these results as financial advice?", "monthly income", "working days / month",
+    "hours / day", "deductions (%)", "number of months", "annual interest / return (%)",
+    "calculate salary", "calculate budget", "calculate savings", "save this calculation",
+    "converted amount", "rate used", "net monthly salary", "daily estimate",
+    "hourly estimate", "remaining", "total expenses", "estimated savings total",
+    "total amount saved", "estimated growth", "of income spent", "read more", "learn more",
+    "open menu", "close menu", "menu", "search", "clear", "update", "edit", "delete",
+    "save", "save calculation", "refresh", "loading", "current", "estimated",
+    "all rights reserved.", "rates by exchangerate.dev", "globalmoneycalc."
   ]);
   const ENGLISH_MARKERS = new Set([
     "the", "and", "or", "you", "your", "this", "that", "these", "those", "with", "for",
-    "from", "enter", "select", "please", "calculate", "calculated", "converted", "amount",
-    "currency", "exchange", "rate", "monthly", "salary", "budget", "savings", "expenses",
-    "income", "total", "remaining", "download", "save", "about", "contact", "guides",
-    "privacy", "terms", "advertise", "sponsor", "source", "formula", "how", "what", "where",
-    "when", "read", "back", "home", "needed", "loading", "failed", "try", "again", "current",
-    "estimated", "based", "our", "we", "is", "are", "was", "were", "can", "cannot",
-    "not", "will", "use", "used", "using", "provider", "account", "no", "free",
-    "working", "days", "hours", "deductions", "interest", "return", "results",
-    "important", "limitations", "method", "calculation", "click", "choose", "open", "close"
+    "from", "enter", "select", "please", "calculate", "calculated", "converted", "currency",
+    "exchange", "monthly", "salary", "budget", "savings", "expenses", "income", "remaining",
+    "download", "about", "contact", "guides", "privacy", "terms", "advertise", "sponsor",
+    "source", "formula", "how", "what", "where", "when", "read", "back", "home", "needed",
+    "loading", "failed", "try", "again", "current", "estimated", "based", "our", "we",
+    "is", "are", "was", "were", "can", "cannot", "will", "use", "used", "using",
+    "provider", "account", "working", "days", "hours", "deductions", "interest", "return",
+    "results", "important", "limitations", "method", "calculation", "click", "choose",
+    "open", "close", "please", "your", "their", "there", "they", "them", "have", "has",
+    "had", "been", "being", "more", "less", "each", "every", "all", "any", "only",
+    "before", "after", "between", "through", "across", "into", "over", "under", "without",
+    "including", "includes", "include", "allows", "allow", "helps", "help", "people",
+    "money", "financial", "finance", "tool", "tools", "free", "simple", "easy", "quick",
+    "start", "started", "get", "give", "view", "see", "find", "type", "name", "date",
+    "month", "year", "day", "hour", "saved", "saving", "record", "records", "history",
+    "expense", "spent", "paid", "received", "payment", "total", "person", "note",
+    "description", "optional", "required", "address", "page", "website", "visit",
+    "details", "information", "privacy", "policy", "support", "service", "services",
+    "bank", "rate", "rates", "amount", "pair", "target", "source", "data", "market",
+    "delayed", "live", "cash", "exchange", "quote", "browser", "device", "account",
+    "sign", "login", "password", "email", "profile", "dashboard", "settings", "create",
+    "update", "delete", "cancel", "submit", "refresh", "select", "choose", "language",
+    "available", "international", "popular", "world", "everyday", "practical", "clear",
+    "understand", "understanding", "compare", "comparison", "plan", "planning", "project",
+    "projection", "estimate", "estimates", "estimated", "calculate", "calculator",
+    "calculators", "convert", "converter", "conversion", "converted", "results",
+    "information", "content", "published", "updated", "latest", "important", "read",
+    "review", "reviewed", "check", "checking", "before", "transaction", "transactions",
+    "tax", "taxes", "fee", "fees", "charges", "provider", "providers", "currency",
+    "currencies", "salary", "salaries", "income", "incomes", "expense", "expenses",
+    "budget", "budgets", "savings", "saving", "interest", "return", "returns", "growth",
+    "monthly", "annual", "yearly", "daily", "hourly", "weekly", "working", "days",
+    "hours", "deduction", "deductions", "remaining", "spent", "spending", "housing",
+    "food", "transport", "other", "category", "categories", "loan", "loans", "debt",
+    "debts", "owed", "outstanding", "settled", "settlement", "due", "person", "someone",
+    "already", "registered", "welcome", "back", "here", "new", "full", "confirm",
+    "forgot", "reset", "forgotten", "sign", "signing", "out", "in", "logged", "logging",
+    "all", "rights", "reserved", "skip", "content", "search", "documentation", "guide",
+    "guides", "frequently", "asked", "questions", "advertising", "space", "partnership",
+    "options", "display", "sponsorship", "educational", "collaboration", "mobile",
+    "friendly", "available", "languages", "money", "tools", "quick", "simple", "made",
+    "everyone", "account", "needed", "homepage", "incorrect", "moved", "continue",
+    "address", "page", "could", "not", "found", "may", "be", "an", "a", "to"
   ]);
-  function isLikelyEnglish(value) {
+  const NON_LATIN_TARGETS = new Set(["bn", "ar", "zh", "hi", "ru", "ur", "fa", "ja", "ko", "th"]);
+  const STRONG_ENGLISH_MARKERS = new Set([
+    "the", "and", "you", "your", "this", "that", "these", "those", "with", "from",
+    "please", "your", "their", "there", "they", "them", "have", "has", "had", "been",
+    "being", "before", "after", "between", "through", "across", "without", "including",
+    "includes", "allows", "helps", "people", "everyday", "understand", "compare",
+    "planning", "projection", "provider", "browser", "device", "working", "deductions",
+    "outstanding", "registered", "welcome", "forgot", "confirm", "incorrect", "continue"
+  ]);
+  function isLikelyEnglish(value, language) {
     const normalized = String(value || "").trim().toLowerCase()
       .replace(/[’']/g, "'").replace(/\s+/g, " ");
     if (!normalized) return false;
@@ -554,9 +617,13 @@
     if (!words.length) return false;
     const letters = (normalized.match(/[a-z]/g) || []).length;
     const allLetters = (normalized.match(/\p{L}/gu) || []).length;
-    if (!letters || letters / Math.max(1, allLetters) < 0.85) return false;
-    return words.some(word => ENGLISH_MARKERS.has(word));
+    if (!letters || letters / Math.max(1, allLetters) < 0.82) return false;
+    if (NON_LATIN_TARGETS.has(language)) return true;
+    const hits = words.filter(word => ENGLISH_MARKERS.has(word)).length;
+    if (words.some(word => STRONG_ENGLISH_MARKERS.has(word))) return true;
+    return hits >= 2;
   }
+
 
   function saveCache() {
     try {
@@ -566,14 +633,14 @@
     } catch (_) {}
   }
 
-  function addTextNodes(root, nodes) {
+  function addTextNodes(root, nodes, language) {
     if (!root) return;
     const start = root.nodeType === 3 ? root.parentElement : root;
     if (!start || excluded(start)) return;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
-      if (excluded(node.parentElement) || !isUsefulText(node.nodeValue || "") || !isLikelyEnglish(node.nodeValue || "")) continue;
+      if (excluded(node.parentElement) || !isUsefulText(node.nodeValue || "") || !isLikelyEnglish(node.nodeValue || "", language)) continue;
       if (translated.get(node) === node.nodeValue) continue;
       if (translated.has(node) && translated.get(node) !== node.nodeValue) {
         // A page script replaced the text while it was translated (for example,
@@ -587,7 +654,7 @@
     }
   }
 
-  function collectAttributes(root, attributes) {
+  function collectAttributes(root, attributes, language) {
     if (!root || root.nodeType !== 1) return;
     const selector = "[placeholder],[title],[aria-label],[alt],input[type='button'][value],input[type='submit'][value],input[type='reset'][value],meta[name='description'],meta[property='og:description'],meta[property='og:title'],meta[name='twitter:description'],meta[name='twitter:title']";
     const elements = [];
@@ -598,7 +665,7 @@
       const names = element.tagName === "META" ? ["content"] : (element.tagName === "INPUT" ? ["placeholder", "title", "aria-label", "alt", ...(["button", "submit", "reset"].includes((element.type || "").toLowerCase()) ? ["value"] : [])] : ["placeholder", "title", "aria-label", "alt"]);
       names.forEach(name => {
         const value = element.getAttribute(name);
-        if (!value || !isUsefulText(value) || !isLikelyEnglish(value)) return;
+        if (!value || !isUsefulText(value) || !isLikelyEnglish(value, language)) return;
         const key = name;
         let record = attributeRecords.get(element);
         if (!record) { record = {}; attributeRecords.set(element, record); }
@@ -684,9 +751,9 @@
     translating = true;
     try {
       const nodes = new Set();
-      addTextNodes(root || document.documentElement, nodes);
+      addTextNodes(root || document.documentElement, nodes, language);
       const attributes = new Map();
-      collectAttributes(root || document.documentElement, attributes);
+      collectAttributes(root || document.documentElement, attributes, language);
       const items = [];
 
       nodes.forEach(node => {
