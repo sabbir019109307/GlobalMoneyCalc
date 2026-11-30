@@ -31,9 +31,22 @@ const showStatus = (message,kind="ok") => {
 };
 const clearStatus = () => { if($("statusMessage")) $("statusMessage").hidden=true; };
 const make = (tag,cls,text) => { const node=document.createElement(tag); if(cls)node.className=cls; if(text!==undefined)node.textContent=text; return node; };
+const privateText = (value,tag="span") => { const node=document.createElement(tag); node.setAttribute("data-no-translate",""); node.textContent=value==null?"":String(value); return node; };
 const option = (select,value,label) => select.add(new Option(label,value));
 
 const selectedLanguage = () => lang;
+const EXTRA_SAVED_LABELS = {
+  ur:["ماہانہ خالص تنخواہ","روزانہ تخمینہ","فی گھنٹہ تخمینہ","کٹوتیاں","تبدیل شدہ رقم","استعمال شدہ شرح","باقی رقم","کل اخراجات","تخمینی کل بچت","کل جمع شدہ رقم","تخمینی اضافہ","آمدنی کا خرچ شدہ حصہ"],
+  de:["Nettomonatsgehalt","Tägliche Schätzung","Stündliche Schätzung","Abzüge","Umgerechneter Betrag","Verwendeter Wechselkurs","Verbleibend","Gesamtausgaben","Geschätztes Sparguthaben","Gesamter Sparbetrag","Geschätzter Zuwachs","Anteil des ausgegebenen Einkommens"],
+  ja:["月額手取り給与","1日あたりの推定額","1時間あたりの推定額","控除額","換算額","使用した為替レート","残額","支出合計","推定貯蓄総額","貯蓄総額","推定増加額","収入に対する支出の割合"],
+  ko:["월 순급여","일일 예상액","시간당 예상액","공제액","환산 금액","적용 환율","잔액","총지출","예상 총저축액","총 저축액","예상 증가액","소득 중 지출 비율"],
+  tr:["Net aylık maaş","Günlük tahmin","Saatlik tahmin","Kesintiler","Dönüştürülen tutar","Kullanılan kur","Kalan","Toplam giderler","Tahmini toplam birikim","Toplam biriktirilen tutar","Tahmini artış","Harcanan gelir oranı"],
+  vi:["Lương ròng hằng tháng","Ước tính hằng ngày","Ước tính theo giờ","Các khoản khấu trừ","Số tiền đã chuyển đổi","Tỷ giá đã sử dụng","Còn lại","Tổng chi phí","Tổng tiết kiệm ước tính","Tổng số tiền đã tiết kiệm","Mức tăng ước tính","Tỷ lệ thu nhập đã chi tiêu"],
+  fa:["حقوق خالص ماهانه","برآورد روزانه","برآورد ساعتی","کسورات","مبلغ تبدیل‌شده","نرخ استفاده‌شده","مانده","کل هزینه‌ها","مجموع پس‌انداز تخمینی","کل مبلغ پس‌اندازشده","رشد تخمینی","سهم درآمد هزینه‌شده"],
+  sw:["Mshahara halisi wa mwezi","Makadirio ya kila siku","Makadirio ya kila saa","Makato","Kiasi kilichobadilishwa","Kiwango kilichotumika","Salio","Jumla ya matumizi","Jumla ya akiba inayokadiriwa","Jumla ya fedha zilizowekwa akiba","Ukuaji unaokadiriwa","Sehemu ya mapato iliyotumika"],
+  th:["เงินเดือนสุทธิรายเดือน","ประมาณการรายวัน","ประมาณการรายชั่วโมง","รายการหัก","จำนวนเงินที่แปลงแล้ว","อัตราที่ใช้","ยอดคงเหลือ","ค่าใช้จ่ายทั้งหมด","ยอดเงินออมรวมโดยประมาณ","ยอดเงินที่ออมทั้งหมด","การเติบโตโดยประมาณ","สัดส่วนรายได้ที่ใช้จ่าย"],
+  it:["Stipendio netto mensile","Stima giornaliera","Stima oraria","Trattenute","Importo convertito","Tasso utilizzato","Rimanente","Spese totali","Risparmio totale stimato","Importo totale risparmiato","Crescita stimata","Quota di reddito spesa"]
+};
 function localizeSavedCalculationResult(value){
   let result=String(value||"");
   const keys=[
@@ -44,16 +57,17 @@ function localizeSavedCalculationResult(value){
     ["Estimated savings total","savedEstimatedSavings"],["Total amount saved","savedDeposited"],
     ["Estimated growth","savedGrowth"],["of income spent","savedSpent"]
   ];
-  keys.forEach(([english,key])=>{
-    const translated=t(key);
+  keys.forEach(([english,key],index)=>{
+    const translated=(WORDS[lang]&&WORDS[lang][key]) || (EXTRA_SAVED_LABELS[lang]&&EXTRA_SAVED_LABELS[lang][index]) || key;
     if(translated && translated!==key) result=result.split(english).join(translated);
   });
   return result;
 }
 
+
 function applyLanguage(){
   document.documentElement.lang=lang;
-  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.documentElement.dir=["ar","ur","fa"].includes(lang)?"rtl":"ltr";
   document.querySelectorAll("[data-i18n]").forEach(node=>{
     const key=node.dataset.i18n, value=(WORDS[lang]&&WORDS[lang][key])||(WORDS.en&&WORDS.en[key]);
     if(value!==undefined) node.textContent=value;
@@ -208,8 +222,8 @@ function displayAmounts(sums){
 function addStat(label,amounts){
   const card=make("div","stat");
   card.append(make("small","",label));
-  const main=make("strong","",Object.keys(amounts).length?Object.entries(amounts).map(([c,v])=>money(v,c)).join(" · "):"—");
-  card.append(main);return card;
+  card.append(privateText(Object.keys(amounts).length?Object.entries(amounts).map(([c,v])=>money(v,c)).join(" · "):"—","strong"));
+  return card;
 }
 function renderDashboard(){
   if(!currentUser)return;
@@ -235,11 +249,12 @@ function renderSavedCalculations(){
     const card=make("div","record"),main=make("div","recordMain");
     const typeNames={currency:t("typeCurrency"),salary:t("typeSalary"),budget:t("typeBudget"),savings:t("typeSavings")};
     main.append(make("strong","",typeNames[row.calculation_type]||row.calculation_type));
-    main.append(make("small","",localizeSavedCalculationResult(row.result||"")));
+    main.append(privateText(localizeSavedCalculationResult(row.result||""),"small"));
     main.append(make("small","",row.saved_at?new Date(row.saved_at).toLocaleString(LOCALES[lang]||"en-US"):""));
     card.append(main);box.append(card);
   });
 }
+
 function renderTransactionList(){
   const box=$("transactionList");if(!box)return;box.replaceChildren();
   if(!currentUser){box.append(make("p","empty",t("loginRequired")));return;}
@@ -251,8 +266,8 @@ function renderTransactionList(){
     const label=row.transaction_type==="income"?t("income"):t("expense");
     const catLabel=t(row.category)||row.category||"";
     main.append(make("strong","",label+" · "+catLabel));
-    main.append(make("small","",(row.description||"")+" · "+(row.transaction_date||"")));
-    const amount=make("div","recordAmount",money(row.amount,row.currency));
+    main.append(privateText((row.description||"")+" · "+(row.transaction_date||""),"small"));
+    const amount=privateText(money(row.amount,row.currency),"div");amount.className="recordAmount";
     amount.style.color=row.transaction_type==="income"?"#087e66":"#a43b45";
     const actions=make("div","recordActions");
     const edit=make("button","",t("edit"));edit.type="button";edit.addEventListener("click",()=>editTransaction(row));
@@ -260,6 +275,7 @@ function renderTransactionList(){
     actions.append(edit,del);main.append(actions);wrap.append(main,amount);box.append(wrap);
   });
 }
+
 function renderDebtList(){
   const box=$("debtList");if(!box)return;box.replaceChildren();
   if(!currentUser)return;
@@ -267,19 +283,25 @@ function renderDebtList(){
   debts.forEach(row=>{
     const wrap=make("div","record"),main=make("div","recordMain");
     const direction=row.direction==="owed_to_me"?t("owedDirection"):t("iOweDirection");
-    main.append(make("strong","",direction+" · "+row.person_name));
+    const heading=make("strong");heading.append(document.createTextNode(direction+" · "),privateText(row.person_name||""));main.append(heading);
     const remaining=Math.max(0,Number(row.amount)-Number(row.settled_amount||0));
-    main.append(make("small","",t("totalAmount")+": "+money(row.amount,row.currency)+" · "+t("outstanding")+": "+money(remaining,row.currency)+(row.due_date?" · "+row.due_date:"")));
-    if(row.note)main.append(make("small","",row.note));
-    const actions=make("div","recordActions");
-    const input=make("input","settleInput");input.type="number";input.min="0";input.max=String(row.amount);input.step="any";input.value=String(row.settled_amount||0);input.setAttribute("aria-label",t("settledAmount"));
+    const details=make("small");details.append(
+      document.createTextNode(t("totalAmount")+": "),privateText(money(row.amount,row.currency)),
+      document.createTextNode(" · "+t("outstanding")+": "),privateText(money(remaining,row.currency))
+    );
+    if(row.due_date)details.append(document.createTextNode(" · "),privateText(row.due_date));
+    main.append(details);
+    if(row.note)main.append(privateText(row.note,"small"));
+    const actions=make("div","recordActions"),input=make("input","settleInput");
+    input.type="number";input.min="0";input.max=String(row.amount);input.step="any";input.value=String(row.settled_amount||0);input.setAttribute("aria-label",t("settledAmount"));input.setAttribute("data-no-translate","");
     const update=make("button","",t("updateSettlement"));update.type="button";update.addEventListener("click",()=>updateDebtSettlement(row,input.value));
     const del=make("button","danger",t("delete"));del.type="button";del.addEventListener("click",()=>deleteDebt(row.id));
     actions.append(input,update,del);main.append(actions);
-    const amount=make("div","recordAmount",money(remaining,row.currency));
+    const amount=privateText(money(remaining,row.currency),"div");amount.className="recordAmount";
     wrap.append(main,amount);box.append(wrap);
   });
 }
+
 function renderBudgetList(){
   const box=$("budgetList");if(!box)return;box.replaceChildren();
   if(!currentUser)return;
@@ -289,13 +311,17 @@ function renderBudgetList(){
     const spent=transactions.filter(x=>x.transaction_type==="expense"&&x.currency===row.currency&&x.transaction_date>=monthStart(activeMonth)&&x.transaction_date<nextMonth(activeMonth)&&(row.category==="all_expenses"||x.category===row.category)).reduce((s,x)=>s+Number(x.amount||0),0);
     const left=Number(row.amount)-spent,ratio=Math.max(0,Math.min(100,spent/Number(row.amount)*100));
     const categoryLabel=row.category==="all_expenses"?t("allExpenses"):t(row.category)||row.category;
-    main.append(make("strong","",categoryLabel+" · "+money(row.amount,row.currency)));
-    main.append(make("small","",t("spent")+": "+money(spent,row.currency)+" · "+t("remaining")+": "+money(left,row.currency)));
+    const heading=make("strong");heading.append(document.createTextNode(categoryLabel+" · "),privateText(money(row.amount,row.currency)));main.append(heading);
+    const details=make("small");details.append(
+      document.createTextNode(t("spent")+": "),privateText(money(spent,row.currency)),
+      document.createTextNode(" · "+t("remaining")+": "),privateText(money(left,row.currency))
+    );main.append(details);
     const progress=make("div","progress"),bar=make("i");bar.style.width=ratio+"%";progress.append(bar);main.append(progress);
     const actions=make("div","recordActions"),del=make("button","danger",t("delete"));del.type="button";del.addEventListener("click",()=>deleteBudget(row.id));actions.append(del);main.append(actions);
-    wrap.append(main,make("div","recordAmount",money(left,row.currency)));box.append(wrap);
+    wrap.append(main,privateText(money(left,row.currency),"div"));wrap.lastChild.className="recordAmount";box.append(wrap);
   });
 }
+
 async function loadDashboard(){
   if(!currentUser||isLoading)return;
   isLoading=true;showStatus(t("loading"));
