@@ -25,9 +25,19 @@ const nextMonth = (month) => { const [y,m]=month.split("-").map(Number); const d
 const number = (value) => Number(String(value ?? "").trim());
 const money = (value,currency) => new Intl.NumberFormat(LOCALES[lang]||"en-US",{maximumFractionDigits:2}).format(Number(value)||0)+" "+currency;
 const safeText = (node,value) => { node.textContent = value == null ? "" : String(value); };
+const SAFE_STATUS_MESSAGES = new Set([
+  ...Object.values(WORDS).flatMap(dictionary => Object.values(dictionary || {})),
+  "Unable to create account.","Unable to sign in.","Unable to send reset email.",
+  "Unable to update password.","Unable to save profile.","Unable to save transaction.",
+  "Unable to save debt.","Unable to update debt.","Unable to save budget.","Delete failed.",
+  "Supabase client could not load. Check the network connection and public configuration.",
+  "An unexpected error occurred. Please try again."
+]);
 const showStatus = (message,kind="ok") => {
   const box=$("statusMessage"); if(!box)return;
-  box.textContent=message||""; box.classList.toggle("error",kind==="error"); box.hidden=!message;
+  const raw=message==null?"":String(message);
+  const safe=SAFE_STATUS_MESSAGES.has(raw)?raw:(raw?"An unexpected error occurred. Please try again.":"");
+  box.textContent=safe; box.classList.toggle("error",kind==="error"); box.hidden=!safe;
 };
 const clearStatus = () => { if($("statusMessage")) $("statusMessage").hidden=true; };
 const make = (tag,cls,text) => { const node=document.createElement(tag); if(cls)node.className=cls; if(text!==undefined)node.textContent=text; return node; };
