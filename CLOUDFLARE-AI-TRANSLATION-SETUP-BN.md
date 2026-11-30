@@ -1,6 +1,6 @@
 # GlobalMoneyCalc: Cloudflare AI Translation Setup
 
-GlobalMoneyCalc now has a 20-language selector. The first ten languages use the site's existing language dictionaries. The additional ten languages use Meta's M2M100 translation model through a Cloudflare Pages Function.
+GlobalMoneyCalc now has a 20-language selector. The existing reviewed dictionaries cover English, Bengali, Arabic, Chinese, Hindi, Spanish, French, Portuguese, Russian and Indonesian. Urdu, German, Japanese, Korean, Turkish, Vietnamese, Persian, Swahili, Thai and Italian use Meta's M2M100 translation model through a Cloudflare Pages Function.
 
 ## One-time Cloudflare setup
 
@@ -29,7 +29,7 @@ Cloudflare Workers AI includes 10,000 Neurons per day on the Free plan. The dail
 
 Pricing details: https://developers.cloudflare.com/workers-ai/platform/pricing/
 
-The additional ten languages are machine-translated on demand and cached in each visitor's browser. This is not a substitute for professional review. The page displays an English-version notice for those languages, especially for financial, privacy, and legal information. If a translation request fails, the translator restores the whole page to English rather than leaving a half-translated page.
+The ten AI languages (Urdu, German, Japanese, Korean, Turkish, Vietnamese, Persian, Swahili, Thai and Italian) are machine-translated on demand and cached in each visitor's browser. This is not a substitute for professional review. The page displays an English-version notice for those languages, especially for financial, privacy, and legal information. If a translation request fails, the translator restores the whole page to English rather than leaving a half-translated page.
 
 ## Endpoint
 
