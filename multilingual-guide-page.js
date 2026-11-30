@@ -1,4 +1,4 @@
-/* Ten-language rendering for detailed calculator guides. */
+/* Page-keyed guide translations with the site-wide translation fallback. */
 (() => {
  "use strict";
  const data={...(window.GMC_GUIDE_BASE_WORDS||{})};
@@ -12,7 +12,7 @@
   if(supported.includes(next))lang=next;
   const words=data[lang]||data.en||{};
   document.documentElement.lang=lang;
-  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.documentElement.dir=["ar","ur","fa"].includes(lang)?"rtl":"ltr";
   document.querySelectorAll("[data-guide-word]").forEach(node=>{
    const key=node.getAttribute("data-guide-word");
    if(words[key]!==undefined)node.innerHTML=words[key];
