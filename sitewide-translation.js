@@ -83,7 +83,14 @@
     while ((node = walker.nextNode())) {
       if (excluded(node.parentElement) || !isUsefulText(node.nodeValue || "")) continue;
       if (translated.get(node) === node.nodeValue) continue;
-      if (!originals.has(node)) originals.set(node, node.nodeValue);
+      if (translated.has(node) && translated.get(node) !== node.nodeValue) {
+        // A page script replaced the text while it was translated (for example,
+        // a fresh rate status). Treat the new value as the English source.
+        originals.set(node, node.nodeValue);
+        translated.delete(node);
+      } else if (!originals.has(node)) {
+        originals.set(node, node.nodeValue);
+      }
       nodes.add(node);
     }
   }
@@ -212,7 +219,7 @@
       let currentBatch = [], currentSize = 0;
       items.forEach(item => {
         const length = item.value.length;
-        if (currentBatch.length >= 8 || (currentBatch.length && currentSize + length > 1800)) {
+        if (currentBatch.length >= 20 || (currentBatch.length && currentSize + length > 1800)) {
           batches.push(currentBatch);
           currentBatch = [];
           currentSize = 0;
@@ -247,9 +254,14 @@
       if (note) note.hidden = false;
     } catch (error) {
       restoreOriginals();
+      failedLanguage = language;
+      try { localStorage.setItem("gmc_language", "en"); } catch (_) {}
+      window.dispatchEvent(new CustomEvent("gmc:languagechange", {
+        detail: { language: "en", source: "translation-fallback" }
+      }));
       document.documentElement.lang = "en";
       document.documentElement.dir = "ltr";
-      failedLanguage = language;
+      document.querySelectorAll("#languageSelect").forEach(select => { select.value = "en"; });
       console.warn("GlobalMoneyCalc automatic translation:", error);
       let note = document.getElementById("gmc-auto-translation-note");
       if (!note) {
