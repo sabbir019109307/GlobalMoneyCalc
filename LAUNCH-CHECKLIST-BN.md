@@ -4,7 +4,10 @@
 
 ## 1. রিপোজিটরিতে সম্পন্ন
 
-- [x] ১০টি ভাষার ইন্টারফেস; আরবি ভাষায় RTL লেআউট
+- [x] ২০টি ভাষার selector; English প্রথমে, বাংলা দ্বিতীয়তে; Arabic, Urdu ও Persian-এ RTL layout
+- [x] ১৬টি public/account পেজে একই ভাষা পছন্দ সংরক্ষণ ও selector sync
+- [x] নতুন ১০টি ভাষার জন্য Cloudflare Workers AI on-demand translation code, browser cache, privacy exclusions ও full-page English fallback যুক্ত
+- [ ] Cloudflare Pages Production environment-এ Workers AI binding `AI` যোগ করে redeploy করতে হবে; এটি ছাড়া অতিরিক্ত ১০টি ভাষা AI অনুবাদ দেখাবে না
 - [x] মুদ্রা কনভার্টার, বেতন, বাজেট ও সঞ্চয় ক্যালকুলেটর
 - [x] হোমপেজ কনভার্টারে ৫৮টি বাছাই করা মুদ্রা
 - [x] ExchangeRate.dev-এর USD-ভিত্তিক ইন্ডিকেটিভ রেট; ফ্রি/keyless feed ১৫ মিনিট বিলম্বিত
@@ -17,7 +20,7 @@
 - [x] হোমপেজ ও চার্ট একই browser cache ভাগ করে, তাই পেজ বদলালে অপ্রয়োজনীয় duplicate API call কমে
 - [x] রেট পর্যবেক্ষণের সময়, market session এবং provider attribution link
 - [x] Rate methodology, Guides, Privacy Policy, Terms, Advertise এবং ১০ ভাষার 404 পেজ
-- [x] সব public page-এ ১০ ভাষার selector, পছন্দ সংরক্ষণ ও Arabic RTL
+- [x] সব public page-এ ২০ ভাষার selector, পছন্দ সংরক্ষণ ও RTL support
 - [x] account.html-এ Supabase email Auth এবং cloud personal finance dashboard
 - [x] প্রতিটি পেজের একেবারে উপরে চলমান স্থানীয় তারিখ/সময়; নিচে SABBIR AHMED TAHIR credit
 - [x] robots.txt, sitemap.xml (currency-rates page-সহ), favicon
@@ -58,9 +61,12 @@ Provider-এর বর্তমান নির্দেশিকা:
 - Pricing: https://exchangerate.dev/pricing
 - Terms: https://exchangerate.dev/terms
 
-## 4. আপনার ফোনে এখনো যে পরীক্ষা দরকার
+## 4. ফোনে পরীক্ষা ও Cloudflare AI binding এখনো বাকি
 
-- [ ] দশটি ভাষার selector সব পেজে ব্যবহার করে দেখুন; আরবিতে RTL layout যাচাই করুন।
+Cloudflare Dashboard → Workers & Pages → GlobalMoneyCalc → Settings → Production → Bindings → Add → Workers AI নির্বাচন করুন। Variable name ঠিক `AI` দিন, Save করুন এবং Pages project Redeploy করুন। Preview environment ব্যবহার করলে সেখানে আলাদা করে binding যোগ করুন। বিস্তারিত: [Cloudflare AI অনুবাদ সেটআপ গাইড](CLOUDFLARE-AI-TRANSLATION-SETUP-BN.md)।
+
+
+- [ ] ২০টি ভাষার selector সব পেজে ব্যবহার করে দেখুন; Arabic, Urdu ও Persian-এ RTL layout যাচাই করুন। Cloudflare AI binding চালুর পর নতুন ১০টি ভাষার সম্পূর্ণ অনুবাদ পরীক্ষা করুন।
 - [ ] KWD→BDT, USD→BDT, USD→EUR এবং USD→INR রূপান্তর পরীক্ষা করুন।
 - [ ] Manual provider rate দিয়ে conversion পরীক্ষা করুন।
 - [ ] চার্টে KWD, USD, EUR ও BDT base বেছে দেখুন; search-এ BDT, Euro, Rupee লিখে দেখুন।
