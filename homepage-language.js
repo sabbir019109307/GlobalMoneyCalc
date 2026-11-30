@@ -43,7 +43,7 @@
     const words = dictionaryFor(code);
     if (words) {
       document.documentElement.lang = code;
-      document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+      document.documentElement.dir = ["ar", "ur", "fa"].includes(code) ? "rtl" : "ltr";
       translateNode(document.body, words);
     }
 
