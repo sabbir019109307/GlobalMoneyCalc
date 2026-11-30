@@ -568,8 +568,18 @@
     "all saved calculations", "calculation type", "input details", "date unavailable",
     "save as pdf / print", "download all saved as pdf", "no saved calculations yet.",
     "calculate first, then save.", "saved on this device.", "allow pop-ups for this site, then try again.",
-    "created with ❤️ by", "globalmoneycalc", "rates by exchangerate.dev"
-  ]);
+    "created with ❤️ by", "globalmoneycalc", "rates by exchangerate.dev",
+    "small steps. clearer decisions.", "make more sense.", "quick and simple",
+    "calculation summary", "salary estimate", "currency code", "currency name",
+    "change password", "account email", "get in touch", "message us", "send us an email",
+    "send message", "send", "email", "name", "company / brand", "website",
+    "business inquiries", "advertising inquiries", "become a partner", "next",
+    "previous", "reset", "print", "today", "show more", "show less", "status",
+    "pending", "more info", "compare", "key assumptions", "step-by-step", "example",
+    "note", "tips", "need help?", "kwd to bdt converter", "kwd to bdt converter:",
+    "calculator data", "external links", "effective date", "privacy matters",
+    "information we collect", "third-party services", "read the privacy policy",
+    "read our terms", "contact us for help", "welcome to globalmoneycalc"
   const ENGLISH_MARKERS = new Set([
     "the", "and", "or", "you", "your", "this", "that", "these", "those", "with", "for",
     "from", "enter", "select", "please", "calculate", "calculated", "converted", "currency",
