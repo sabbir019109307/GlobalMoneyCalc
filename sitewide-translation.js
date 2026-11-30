@@ -446,17 +446,28 @@
   });
 
   const TRANSLATION_NOTICES = {
-    ur:"یہ سہولت کے لیے خودکار ترجمہ ہے۔ اہم مالی یا قانونی معاملات کے لیے انگریزی ورژن دیکھیں۔",
-    de:"Automatisch übersetzt. Prüfen Sie bei wichtigen finanziellen oder rechtlichen Fragen bitte die englische Version.",
-    ja:"利便性のための機械翻訳です。重要な金融・法律上の事項については英語版をご確認ください。",
-    ko:"편의를 위한 자동 번역입니다. 중요한 금융 또는 법률 문제는 영어 버전을 확인하세요.",
-    tr:"Bu metin kolaylık sağlamak için otomatik çevrilmiştir. Önemli mali veya hukuki konularda İngilizce sürümü kontrol edin.",
-    vi:"Nội dung được dịch tự động để thuận tiện. Với vấn đề tài chính hoặc pháp lý quan trọng, hãy xem bản tiếng Anh.",
-    fa:"این متن برای سهولت به‌صورت خودکار ترجمه شده است. برای مسائل مهم مالی یا حقوقی، نسخه انگلیسی را بررسی کنید.",
-    sw:"Hii ni tafsiri ya mashine kwa urahisi. Kwa masuala muhimu ya kifedha au kisheria, angalia toleo la Kiingereza.",
-    th:"ข้อความนี้แปลด้วยระบบอัตโนมัติเพื่อความสะดวก สำหรับเรื่องการเงินหรือกฎหมายที่สำคัญ โปรดตรวจสอบฉบับภาษาอังกฤษ",
-    it:"Traduzione automatica per comodità. Per questioni finanziarie o legali importanti, consulta la versione inglese."
+    bn:"কিছু লেখা সুবিধার জন্য স্বয়ংক্রিয়ভাবে অনুবাদ করা হয়েছে। গুরুত্বপূর্ণ আর্থিক বা আইনি বিষয়ে ইংরেজি সংস্করণ যাচাই করুন।",
+    ar:"تُرجمت بعض النصوص آليًا لتسهيل الاستخدام. يُرجى مراجعة النسخة الإنجليزية في المسائل المالية أو القانونية المهمة.",
+    zh:"部分内容为方便阅读而由机器翻译。涉及重要财务或法律事项时，请核对英文版本。",
+    hi:"कुछ सामग्री सुविधा के लिए मशीन से अनुवादित है। महत्वपूर्ण वित्तीय या कानूनी मामलों में अंग्रेज़ी संस्करण जाँचें।",
+    es:"Parte del contenido se traduce automáticamente. Para asuntos financieros o legales importantes, consulta la versión en inglés.",
+    fr:"Certains textes sont traduits automatiquement. Pour les questions financières ou juridiques importantes, consultez la version anglaise.",
+    pt:"Parte do conteúdo é traduzida automaticamente. Para assuntos financeiros ou jurídicos importantes, consulte a versão em inglês.",
+    ru:"Часть текста переведена автоматически. По важным финансовым или юридическим вопросам сверяйтесь с английской версией.",
+    ur:"کچھ متن سہولت کے لیے خودکار طور پر ترجمہ کیا گیا ہے۔ اہم مالی یا قانونی معاملات میں انگریزی ورژن دیکھیں۔",
+    id:"Sebagian teks diterjemahkan otomatis. Untuk hal keuangan atau hukum yang penting, periksa versi bahasa Inggris.",
+    de:"Einige Texte werden automatisch übersetzt. Prüfen Sie bei wichtigen finanziellen oder rechtlichen Fragen bitte die englische Version.",
+    ja:"一部の文章は利便性のために自動翻訳されています。重要な金融・法律上の事項については英語版をご確認ください。",
+    ko:"일부 문구는 편의를 위해 자동 번역됩니다. 중요한 금융 또는 법률 문제는 영어 버전을 확인하세요.",
+    tr:"Bazı metinler kolaylık sağlamak için otomatik çevrilir. Önemli mali veya hukuki konularda İngilizce sürümü kontrol edin.",
+    vi:"Một số nội dung được dịch tự động để thuận tiện. Với vấn đề tài chính hoặc pháp lý quan trọng, hãy xem bản tiếng Anh.",
+    fa:"برخی متن‌ها برای سهولت به‌صورت خودکار ترجمه می‌شوند. برای مسائل مهم مالی یا حقوقی، نسخه انگلیسی را بررسی کنید.",
+    sw:"Baadhi ya maandishi hutafsiriwa kiotomatiki kwa urahisi. Kwa masuala muhimu ya kifedha au kisheria, angalia toleo la Kiingereza.",
+    th:"ข้อความบางส่วนแปลโดยอัตโนมัติเพื่อความสะดวก สำหรับเรื่องการเงินหรือกฎหมายที่สำคัญ โปรดตรวจสอบฉบับภาษาอังกฤษ",
+    it:"Alcuni testi sono tradotti automaticamente. Per questioni finanziarie o legali importanti, consulta la versione inglese."
   };
+
+
 
   const originals = new Map();
   const translated = new Map();
@@ -765,17 +776,27 @@
         (document.querySelector("main") || document.body).prepend(note);
       }
       const partialNotices = {
-        ur:"کچھ متن کا ترجمہ نہیں ہو سکا؛ ناکام حصے انگریزی میں رہ سکتے ہیں۔ دوبارہ کوشش کرنے کے لیے زبان بدل کر واپس منتخب کریں۔",
-        de:"Ein Teil des Textes konnte nicht übersetzt werden; diese Stellen bleiben auf Englisch. Wählen Sie die Sprache erneut aus, um es noch einmal zu versuchen.",
-        ja:"一部のテキストを翻訳できませんでした。該当箇所は英語のままです。言語を切り替えて再選択すると再試行できます。",
-        ko:"일부 텍스트를 번역하지 못했습니다. 해당 부분은 영어로 표시됩니다. 언어를 변경한 뒤 다시 선택하면 재시도할 수 있습니다.",
-        tr:"Bazı metinler çevrilemedi; bu bölümler İngilizce kalabilir. Yeniden denemek için dili değiştirip tekrar seçin.",
+        bn:"แ কিছু লেখা অনুবাদ করা যায়নি; সেগুলো ইংরেজিতে থাকতে পারে। আবার চেষ্টা করতে ভাষা পরিবর্তন করে পুনরায় নির্বাচন করুন।",
+        ar:"تعذرت ترجمة بعض النصوص وقد تبقى باللغة الإنجليزية. غيّر اللغة ثم اخترها مرة أخرى لإعادة المحاولة.",
+        zh:"部分文字未能翻译，可能仍显示为英文。请切换语言后重新选择以重试。",
+        hi:"कुछ पाठ का अनुवाद नहीं हो सका और वह अंग्रेज़ी में रह सकता है। फिर प्रयास करने के लिए भाषा बदलकर दोबारा चुनें।",
+        es:"No se pudo traducir parte del texto y puede seguir en inglés. Cambia el idioma y selecciónalo de nuevo para intentarlo.",
+        fr:"Certains textes n’ont pas pu être traduits et peuvent rester en anglais. Changez de langue puis sélectionnez-la à nouveau pour réessayer.",
+        pt:"Não foi possível traduzir parte do texto, que pode continuar em inglês. Altere o idioma e selecione-o novamente para tentar outra vez.",
+        ru:"Не удалось перевести часть текста, поэтому она может остаться на английском. Смените язык и выберите его снова, чтобы повторить попытку.",
+        ur:"کچھ متن کا ترجمہ نہیں ہو سکا اور وہ انگریزی میں رہ سکتا ہے۔ دوبارہ کوشش کے لیے زبان بدل کر اسے دوبارہ منتخب کریں۔",
+        id:"Sebagian teks tidak dapat diterjemahkan dan mungkin tetap dalam bahasa Inggris. Ganti bahasa lalu pilih kembali untuk mencoba lagi.",
+        de:"Einige Texte konnten nicht übersetzt werden und bleiben möglicherweise auf Englisch. Wählen Sie die Sprache erneut aus, um es noch einmal zu versuchen.",
+        ja:"一部のテキストを翻訳できず、英語のままの場合があります。言語を切り替えて再選択すると再試行できます。",
+        ko:"일부 텍스트를 번역하지 못해 영어로 남을 수 있습니다. 언어를 변경한 뒤 다시 선택하면 재시도할 수 있습니다.",
+        tr:"Bazı metinler çevrilemedi ve İngilizce kalabilir. Yeniden denemek için dili değiştirip tekrar seçin.",
         vi:"Một số nội dung chưa được dịch và có thể vẫn hiển thị bằng tiếng Anh. Hãy đổi ngôn ngữ rồi chọn lại để thử lại.",
-        fa:"ترجمه برخی متن‌ها انجام نشد و آن بخش‌ها ممکن است انگلیسی بمانند. برای تلاش دوباره، زبان را تغییر دهید و دوباره انتخاب کنید.",
+        fa:"ترجمه برخی متن‌ها انجام نشد و ممکن است انگلیسی بمانند. برای تلاش دوباره، زبان را تغییر دهید و دوباره انتخاب کنید.",
         sw:"Baadhi ya maandishi hayakutafsiriwa na yanaweza kubaki kwa Kiingereza. Badilisha lugha kisha uichague tena ili ujaribu upya.",
-        th:"ไม่สามารถแปลข้อความบางส่วนได้ ส่วนดังกล่าวอาจยังเป็นภาษาอังกฤษ เปลี่ยนภาษาแล้วเลือกอีกครั้งเพื่อลองใหม่",
+        th:"ไม่สามารถแปลข้อความบางส่วนได้และอาจยังเป็นภาษาอังกฤษ เปลี่ยนภาษาแล้วเลือกอีกครั้งเพื่อลองใหม่",
         it:"Alcuni testi non sono stati tradotti e potrebbero restare in inglese. Cambia lingua e selezionala di nuovo per riprovare."
       };
+
       note.textContent = partialNotices[language] || "Some text could not be translated and remains in English. Change the language and select it again to retry.";
       note.hidden = false;
     } finally {
@@ -821,8 +842,8 @@
 
   document.addEventListener("change", event => {
     const select = event.target;
-    if (!select || select.id !== "languageSelect" || select.value === "en") return;
-    // Older page-level handlers only know the first ten languages.
+    if (!select || select.id !== "languageSelect" || select.value === "en" || DICTIONARY_LANGUAGES.has(select.value)) return;
+    // Intercept only languages that do not have page-specific reviewed dictionaries.
     event.stopImmediatePropagation();
     applyLanguage(select.value);
   }, true);
