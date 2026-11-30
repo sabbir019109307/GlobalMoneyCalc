@@ -274,11 +274,12 @@
         const payload = await response.json().catch(() => ({}));
         if (response.ok && Array.isArray(payload.translations)) return payload.translations;
         const error = new Error(payload.error || "Translation service unavailable.");
+        error.status = response.status;
         if (![429, 500, 502, 503, 504].includes(response.status) || attempt === 2) throw error;
         lastError = error;
       } catch (error) {
         lastError = error;
-        if (attempt === 2) break;
+        if ((error.status && ![429, 500, 502, 503, 504].includes(error.status)) || attempt === 2) break;
       }
       await new Promise(resolve => setTimeout(resolve, 700 * (attempt + 1)));
     }
