@@ -26,8 +26,103 @@
     it: { label: "Italiano", dir: "ltr" }
   };
   const LOCAL_LANGUAGES = new Set(["en", "bn", "ar", "zh", "hi", "es", "fr", "pt", "ru", "id"]);
-  const STORAGE_KEY = "gmc_ai_translation_cache_v1";
+  const STORAGE_KEY = "gmc_ai_translation_cache_v2";
   const LABELS = Object.fromEntries(Object.entries(LANGUAGES).map(([code, value]) => [code, value.label]));
+  const UI_GLOSSARY = {
+    ur: {
+      "Currency converter":"کرنسی کنورٹر","Salary calculator":"تنخواہ کیلکولیٹر","Monthly budget":"ماہانہ بجٹ","Savings calculator":"بچت کیلکولیٹر",
+      "Amount":"رقم","From":"سے","To":"تک","Currency":"کرنسی","Mobile friendly":"موبائل کے لیے موزوں","No account needed":"اکاؤنٹ کی ضرورت نہیں",
+      "Login to save your records":"اپنے ریکارڈ محفوظ کرنے کے لیے لاگ اِن کریں","Free calculators":"مفت کیلکولیٹر","Money tools":"مالی ٹولز",
+      "Your money overview":"آپ کا مالی جائزہ","Plan with confidence":"اعتماد کے ساتھ منصوبہ بنائیں","Small steps. Clearer decisions.":"چھوٹے قدم، واضح فیصلے۔",
+      "Save this calculation":"یہ حساب محفوظ کریں","Download PDF":"PDF ڈاؤن لوڈ کریں","Loading exchange rates…":"شرح تبادلہ لوڈ ہو رہی ہے…",
+      "Convert amount":"رقم تبدیل کریں","Enter your provider's exchange rate, then convert.":"اپنے فراہم کنندہ کی شرح درج کریں، پھر تبدیل کریں۔"
+    },
+    de: {
+      "Currency converter":"Währungsumrechner","Salary calculator":"Gehaltsrechner","Monthly budget":"Monatsbudget","Savings calculator":"Sparrechner",
+      "Amount":"Betrag","From":"Von","To":"Nach","Currency":"Währung","Mobile friendly":"Für Mobilgeräte geeignet","No account needed":"Kein Konto erforderlich",
+      "Login to save your records":"Melden Sie sich an, um Ihre Einträge zu speichern","Free calculators":"Kostenlose Rechner","Money tools":"Finanztools",
+      "Your money overview":"Ihr Finanzüberblick","Plan with confidence":"Mit Zuversicht planen","Small steps. Clearer decisions.":"Kleine Schritte. Klarere Entscheidungen.",
+      "Save this calculation":"Diese Berechnung speichern","Download PDF":"PDF herunterladen","Loading exchange rates…":"Wechselkurse werden geladen …",
+      "Convert amount":"Betrag umrechnen","Enter your provider's exchange rate, then convert.":"Geben Sie den Wechselkurs Ihres Anbieters ein und starten Sie die Umrechnung."
+    },
+    ja: {
+      "Currency converter":"通貨換算","Salary calculator":"給与計算","Monthly budget":"月間予算","Savings calculator":"貯蓄計算",
+      "Amount":"金額","From":"換算元","To":"換算先","Currency":"通貨","Mobile friendly":"モバイル対応","No account needed":"アカウント不要",
+      "Login to save your records":"記録を保存するにはログインしてください","Free calculators":"無料計算ツール","Money tools":"お金の計算ツール",
+      "Your money overview":"お金の概要","Plan with confidence":"安心して計画","Small steps. Clearer decisions.":"小さな一歩で、より明確な判断を。",
+      "Save this calculation":"この計算を保存","Download PDF":"PDFをダウンロード","Loading exchange rates…":"為替レートを読み込み中…",
+      "Convert amount":"金額を換算","Enter your provider's exchange rate, then convert.":"利用する銀行や両替業者の為替レートを入力して換算してください。"
+    },
+    ko: {
+      "Currency converter":"환율 계산기","Salary calculator":"급여 계산기","Monthly budget":"월간 예산","Savings calculator":"저축 계산기",
+      "Amount":"금액","From":"보내는 통화","To":"받는 통화","Currency":"통화","Mobile friendly":"모바일에 최적화","No account needed":"계정이 필요하지 않습니다",
+      "Login to save your records":"기록을 저장하려면 로그인하세요","Free calculators":"무료 계산기","Money tools":"금융 도구",
+      "Your money overview":"내 금융 요약","Plan with confidence":"자신 있게 계획하세요","Small steps. Clearer decisions.":"작은 실천으로 더 명확한 결정을 하세요.",
+      "Save this calculation":"이 계산 저장","Download PDF":"PDF 다운로드","Loading exchange rates…":"환율을 불러오는 중…",
+      "Convert amount":"금액 변환","Enter your provider's exchange rate, then convert.":"은행 또는 환전 업체의 환율을 입력한 다음 변환하세요."
+    },
+    tr: {
+      "Currency converter":"Döviz çevirici","Salary calculator":"Maaş hesaplayıcı","Monthly budget":"Aylık bütçe","Savings calculator":"Birikim hesaplayıcı",
+      "Amount":"Tutar","From":"Kaynak","To":"Hedef","Currency":"Para birimi","Mobile friendly":"Mobil cihazlarla uyumlu","No account needed":"Hesap gerekmez",
+      "Login to save your records":"Kayıtlarınızı kaydetmek için giriş yapın","Free calculators":"Ücretsiz hesaplayıcılar","Money tools":"Para araçları",
+      "Your money overview":"Finansal özetiniz","Plan with confidence":"Güvenle plan yapın","Small steps. Clearer decisions.":"Küçük adımlar, daha net kararlar.",
+      "Save this calculation":"Bu hesaplamayı kaydet","Download PDF":"PDF indir","Loading exchange rates…":"Döviz kurları yükleniyor…",
+      "Convert amount":"Tutarı dönüştür","Enter your provider's exchange rate, then convert.":"Bankanızın veya döviz sağlayıcınızın kurunu girip dönüştürün."
+    },
+    vi: {
+      "Currency converter":"Công cụ chuyển đổi tiền tệ","Salary calculator":"Công cụ tính lương","Monthly budget":"Ngân sách hằng tháng","Savings calculator":"Công cụ tính tiết kiệm",
+      "Amount":"Số tiền","From":"Từ","To":"Đến","Currency":"Tiền tệ","Mobile friendly":"Thân thiện với thiết bị di động","No account needed":"Không cần tài khoản",
+      "Login to save your records":"Đăng nhập để lưu các bản ghi","Free calculators":"Công cụ tính miễn phí","Money tools":"Công cụ tài chính",
+      "Your money overview":"Tổng quan tài chính của bạn","Plan with confidence":"Lập kế hoạch tự tin","Small steps. Clearer decisions.":"Bước nhỏ, quyết định rõ ràng hơn.",
+      "Save this calculation":"Lưu phép tính này","Download PDF":"Tải PDF","Loading exchange rates…":"Đang tải tỷ giá…",
+      "Convert amount":"Chuyển đổi số tiền","Enter your provider's exchange rate, then convert.":"Nhập tỷ giá của ngân hàng hoặc nhà cung cấp rồi thực hiện chuyển đổi."
+    },
+    fa: {
+      "Currency converter":"مبدل ارز","Salary calculator":"ماشین‌حساب حقوق","Monthly budget":"بودجه ماهانه","Savings calculator":"ماشین‌حساب پس‌انداز",
+      "Amount":"مبلغ","From":"از","To":"به","Currency":"واحد پول","Mobile friendly":"مناسب برای تلفن همراه","No account needed":"نیازی به حساب کاربری نیست",
+      "Login to save your records":"برای ذخیره سوابق وارد شوید","Free calculators":"ماشین‌حساب‌های رایگان","Money tools":"ابزارهای مالی",
+      "Your money overview":"نمای کلی امور مالی شما","Plan with confidence":"با اطمینان برنامه‌ریزی کنید","Small steps. Clearer decisions.":"گام‌های کوچک، تصمیم‌های روشن‌تر.",
+      "Save this calculation":"ذخیره این محاسبه","Download PDF":"دریافت PDF","Loading exchange rates…":"در حال بارگذاری نرخ ارز…",
+      "Convert amount":"تبدیل مبلغ","Enter your provider's exchange rate, then convert.":"نرخ ارائه‌شده از سوی بانک یا صرافی خود را وارد کنید و سپس تبدیل کنید."
+    },
+    sw: {
+      "Currency converter":"Kibadilisha sarafu","Salary calculator":"Kikokotoo cha mshahara","Monthly budget":"Bajeti ya mwezi","Savings calculator":"Kikokotoo cha akiba",
+      "Amount":"Kiasi","From":"Kutoka","To":"Kwenda","Currency":"Sarafu","Mobile friendly":"Rahisi kutumia kwenye simu","No account needed":"Hakuna akaunti inayohitajika",
+      "Login to save your records":"Ingia ili kuhifadhi rekodi zako","Free calculators":"Vikokotoo vya bure","Money tools":"Zana za fedha",
+      "Your money overview":"Muhtasari wa fedha zako","Plan with confidence":"Panga kwa uhakika","Small steps. Clearer decisions.":"Hatua ndogo, maamuzi yaliyo wazi zaidi.",
+      "Save this calculation":"Hifadhi hesabu hii","Download PDF":"Pakua PDF","Loading exchange rates…":"Inapakia viwango vya ubadilishaji…",
+      "Convert amount":"Badilisha kiasi","Enter your provider's exchange rate, then convert.":"Weka kiwango cha ubadilishaji cha benki au mtoa huduma wako, kisha ubadilishe."
+    },
+    th: {
+      "Currency converter":"เครื่องมือแปลงสกุลเงิน","Salary calculator":"เครื่องคำนวณเงินเดือน","Monthly budget":"งบประมาณรายเดือน","Savings calculator":"เครื่องคำนวณเงินออม",
+      "Amount":"จำนวนเงิน","From":"จาก","To":"เป็น","Currency":"สกุลเงิน","Mobile friendly":"ใช้งานสะดวกบนมือถือ","No account needed":"ไม่ต้องมีบัญชี",
+      "Login to save your records":"เข้าสู่ระบบเพื่อบันทึกข้อมูล","Free calculators":"เครื่องคำนวณฟรี","Money tools":"เครื่องมือการเงิน",
+      "Your money overview":"ภาพรวมการเงินของคุณ","Plan with confidence":"วางแผนอย่างมั่นใจ","Small steps. Clearer decisions.":"ก้าวเล็ก ๆ เพื่อการตัดสินใจที่ชัดเจนขึ้น",
+      "Save this calculation":"บันทึกการคำนวณนี้","Download PDF":"ดาวน์โหลด PDF","Loading exchange rates…":"กำลังโหลดอัตราแลกเปลี่ยน…",
+      "Convert amount":"แปลงจำนวนเงิน","Enter your provider's exchange rate, then convert.":"กรอกอัตราแลกเปลี่ยนจากธนาคารหรือผู้ให้บริการของคุณ แล้วจึงแปลงค่า"
+    },
+    it: {
+      "Currency converter":"Convertitore di valuta","Salary calculator":"Calcolatore dello stipendio","Monthly budget":"Budget mensile","Savings calculator":"Calcolatore dei risparmi",
+      "Amount":"Importo","From":"Da","To":"A","Currency":"Valuta","Mobile friendly":"Ottimizzato per dispositivi mobili","No account needed":"Non è necessario un account",
+      "Login to save your records":"Accedi per salvare i tuoi dati","Free calculators":"Calcolatori gratuiti","Money tools":"Strumenti finanziari",
+      "Your money overview":"Panoramica delle tue finanze","Plan with confidence":"Pianifica con sicurezza","Small steps. Clearer decisions.":"Piccoli passi, decisioni più chiare.",
+      "Save this calculation":"Salva questo calcolo","Download PDF":"Scarica PDF","Loading exchange rates…":"Caricamento dei tassi di cambio…",
+      "Convert amount":"Converti importo","Enter your provider's exchange rate, then convert.":"Inserisci il tasso di cambio della tua banca o del tuo fornitore, quindi converti."
+    }
+  };
+  const TRANSLATION_NOTICES = {
+    ur:"یہ سہولت کے لیے خودکار ترجمہ ہے۔ اہم مالی یا قانونی معاملات کے لیے انگریزی ورژن دیکھیں۔",
+    de:"Automatisch übersetzt. Prüfen Sie bei wichtigen finanziellen oder rechtlichen Fragen bitte die englische Version.",
+    ja:"利便性のための機械翻訳です。重要な金融・法律上の事項については英語版をご確認ください。",
+    ko:"편의를 위한 자동 번역입니다. 중요한 금융 또는 법률 문제는 영어 버전을 확인하세요.",
+    tr:"Bu metin kolaylık sağlamak için otomatik çevrilmiştir. Önemli mali veya hukuki konularda İngilizce sürümü kontrol edin.",
+    vi:"Nội dung được dịch tự động để thuận tiện. Với vấn đề tài chính hoặc pháp lý quan trọng, hãy xem bản tiếng Anh.",
+    fa:"این متن برای سهولت به‌صورت خودکار ترجمه شده است. برای مسائل مهم مالی یا حقوقی، نسخه انگلیسی را بررسی کنید.",
+    sw:"Hii ni tafsiri ya mashine kwa urahisi. Kwa masuala muhimu ya kifedha au kisheria, angalia toleo la Kiingereza.",
+    th:"ข้อความนี้แปลด้วยระบบอัตโนมัติเพื่อความสะดวก สำหรับเรื่องการเงินหรือกฎหมายที่สำคัญ โปรดตรวจสอบฉบับภาษาอังกฤษ",
+    it:"Traduzione automatica per comodità. Per questioni finanziarie o legali importanti, consulta la versione inglese."
+  };
+
   const originals = new Map();
   const translated = new Map();
   let activeLanguage = "en";
@@ -158,7 +253,7 @@
       const main = document.querySelector("main") || document.body;
       main.prepend(note);
     }
-    note.textContent = "Machine-translated for convenience. For important financial or legal matters, check the English version.";
+    note.textContent = TRANSLATION_NOTICES[activeLanguage] || "Machine-translated for convenience. For important financial or legal matters, check the English version.";
     note.hidden = false;
   }
 
@@ -190,7 +285,11 @@
         if (!source) return;
         const parts = trimParts(source);
         const key = cacheKey(language, parts.core);
-        if (cache[key]) {
+        const preferred = UI_GLOSSARY[language] && UI_GLOSSARY[language][parts.core];
+        if (preferred) {
+          cache[key] = preferred;
+          translated.set(node, parts.leading + preferred + parts.trailing);
+        } else if (cache[key]) {
           translated.set(node, parts.leading + cache[key] + parts.trailing);
         } else {
           items.push({ type: "text", node, source: parts.core, leading: parts.leading, trailing: parts.trailing, value: parts.core, key });
@@ -201,7 +300,12 @@
         Object.entries(record).forEach(([name, item]) => {
           const parts = trimParts(item.original);
           const key = cacheKey(language, parts.core);
-          if (cache[key]) {
+          const preferred = UI_GLOSSARY[language] && UI_GLOSSARY[language][parts.core];
+          if (preferred) {
+            cache[key] = preferred;
+            item.translated = parts.leading + preferred + parts.trailing;
+            element.setAttribute(name, item.translated);
+          } else if (cache[key]) {
             item.translated = parts.leading + cache[key] + parts.trailing;
             element.setAttribute(name, item.translated);
           } else {
