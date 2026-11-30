@@ -1,14 +1,16 @@
 # GlobalMoneyCalc
 
-Free, mobile-friendly money calculators and currency tools in 10 languages: English, Chinese, Hindi, Spanish, Arabic, Bengali, French, Portuguese, Russian and Indonesian.
+Free, mobile-friendly money calculators and currency tools with an ordered 20-language selector: English, Bengali, Arabic, Chinese, Hindi, Spanish, French, Portuguese, Russian, Urdu, Indonesian, German, Japanese, Korean, Turkish, Vietnamese, Persian, Swahili, Thai and Italian. The first ten languages use reviewed site dictionaries; the other ten use on-demand machine translation through Cloudflare Workers AI after the one-time `AI` binding is enabled.
 
 ## Included
-- Ten-language selector shared across the website: English, 中文, हिन्दी, Español, العربية, বাংলা, Français, Português, Русский and Bahasa Indonesia
+- Ordered 20-language selector shared across all 16 public pages and account screens; English appears first and Bengali second
 - Optional Supabase account page with email sign-up, sign-in, sign-out and password recovery
 - Cloud personal dashboard for profiles, income/expense transactions, debt tracking with partial settlement, and monthly spending budgets
 - Supabase Row Level Security limits each signed-in account to its own profile and financial records; the browser uses only a publishable key
 - Language choice is saved in the visitor's browser and reused across pages
-- Arabic pages use right-to-left layout
+- Arabic, Urdu and Persian use right-to-left layout
+- Additional ten languages use Cloudflare Workers AI machine translation, cached in each visitor's browser; private financial records and calculator result values are excluded
+- One-time setup guide: [CLOUDFLARE-AI-TRANSLATION-SETUP-BN.md](CLOUDFLARE-AI-TRANSLATION-SETUP-BN.md). The Production Workers AI binding must be named `AI`; without it, additional-language requests safely fall back to English
 - Currency converter with indicative market rates from ExchangeRate.dev and manual provider-rate entry
 - A visual currency-rate chart page with a searchable list of the provider's supported currencies
 - Currency chart selector that can use any base currency returned by the API
