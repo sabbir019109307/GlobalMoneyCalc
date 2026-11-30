@@ -34,6 +34,7 @@
   let translating = false;
   let failedLanguage = null;
   let pendingTimer = null;
+  let pendingMutation = false;
   let cache = {};
 
   try {
@@ -262,7 +263,11 @@
       note.hidden = false;
     } finally {
       translating = false;
-      if (activeLanguage !== language && !LOCAL_LANGUAGES.has(activeLanguage) && failedLanguage !== activeLanguage) {
+      if (pendingMutation && !LOCAL_LANGUAGES.has(activeLanguage) && failedLanguage !== activeLanguage) {
+        pendingMutation = false;
+        clearTimeout(pendingTimer);
+        pendingTimer = setTimeout(() => translateNodes(activeLanguage, document.documentElement), 80);
+      } else if (activeLanguage !== language && !LOCAL_LANGUAGES.has(activeLanguage) && failedLanguage !== activeLanguage) {
         setTimeout(() => translateNodes(activeLanguage, document.documentElement), 50);
       }
     }
@@ -351,7 +356,11 @@
   function observe() {
     if (!window.MutationObserver || !document.body) return;
     observer = new MutationObserver(records => {
-      if (translating || LOCAL_LANGUAGES.has(activeLanguage)) return;
+      if (LOCAL_LANGUAGES.has(activeLanguage)) return;
+      if (translating) {
+        pendingMutation = true;
+        return;
+      }
       let needsWork = false;
       records.forEach(record => {
         if (record.type === "characterData") needsWork = true;
