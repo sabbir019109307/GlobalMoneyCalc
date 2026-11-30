@@ -129,7 +129,7 @@
       card.style.cssText="padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:10px";
       const title=document.createElement("strong");
       title.textContent=item.type==="salary"?say("Salary calculation","বেতনের হিসাব"):item.type;
-      const result=document.createElement("p"); result.textContent=item.result;
+      const result=document.createElement("p"); result.textContent=item.result; result.setAttribute("data-no-translate","");
       const date=document.createElement("small");
       const parsedDate=savedDate(item);
       date.textContent=parsedDate?parsedDate.toLocaleString():say("Date not recorded","তারিখ সংরক্ষিত ছিল না");
@@ -212,7 +212,7 @@
       exportButton.style.cssText="display:block;width:100%;margin:12px 0;padding:12px;cursor:pointer";
       exportButton.textContent=say("Download all saved as PDF","সব সংরক্ষিত হিসাব PDF ডাউনলোড");
       exportButton.addEventListener("click",exportSavedPdf);
-      const list=document.createElement("div"); list.id="gmc-saved-list"; list.setAttribute("data-no-translate","");
+      const list=document.createElement("div"); list.id="gmc-saved-list";
       section.append(h,exportButton,list);
       const anchor=$("tools");
       if(anchor) anchor.insertAdjacentElement("afterend",section); else document.body.append(section);
