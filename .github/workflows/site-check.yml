@@ -57,7 +57,8 @@ jobs:
             'supabase/migrations/20261123123321_harden_future_public_default_privileges.sql',
             'supabase/migrations/20261123123354_fully_restrict_future_public_tables_and_sequences.sql',
             'supabase/migrations/20261125085149_add_user_saved_calculations.sql',
-            'supabase/migrations/20261125090031_index_saved_calculations_by_user_and_saved_time.sql'
+            'supabase/migrations/20261125090031_index_saved_calculations_by_user_and_saved_time.sql',
+            'supabase/migrations/20261130054623_expand_profile_language_check_to_20_languages.sql'
           ];
 
           const errors = [];
@@ -152,6 +153,13 @@ jobs:
           if (!savedMigration.includes('unique (user_id, local_id)')) errors.push('Saved calculations migration: missing per-user local record uniqueness');
           const savedIndexMigration = fs.readFileSync('supabase/migrations/20261125090031_index_saved_calculations_by_user_and_saved_time.sql', 'utf8');
           if (!savedIndexMigration.includes('(user_id, saved_at desc)')) errors.push('Saved calculations migration: missing user-scoped date index');
+          const profileLanguageMigration = fs.readFileSync('supabase/migrations/20261130054623_expand_profile_language_check_to_20_languages.sql', 'utf8');
+          for (const code of ['en','bn','ar','zh','hi','es','fr','pt','ru','ur','id','de','ja','ko','tr','vi','fa','sw','th','it']) {
+            if (!profileLanguageMigration.includes("'" + code + "'")) errors.push('Profile language migration: missing allowed language ' + code);
+          }
+          if (!profileLanguageMigration.includes('VALIDATE CONSTRAINT profiles_preferred_language_check')) {
+            errors.push('Profile language migration: check constraint must be validated');
+          }
           if (!savedCalculations.includes('gmc_saved_calculations_owner_v1') || !savedCalculations.includes('owner!==cloudUserId')) errors.push('Saved calculations: missing local account isolation guard');
           if (!savedCalculations.includes('gmc_saved_calculations_user_v1_') || !savedCalculations.includes('readUserCache')) errors.push('Saved calculations: missing per-account local cache');
           if (!savedCalculations.includes('from("saved_calculations")')) errors.push('Saved calculations: missing Supabase cloud storage');
