@@ -14,12 +14,36 @@
     } else {
       window.GMC_LANGUAGE_LABELS[item.value].name = item.label;
     }
+    window.GMC_LANGUAGE_LABELS[item.value].time = TIME_LABELS[item.value].time;
+    window.GMC_LANGUAGE_LABELS[item.value].zone = TIME_LABELS[item.value].zone;
   });
   const LANGUAGE_LABELS = {
     en:"Choose language",bn:"ভাষা নির্বাচন করুন",ar:"اختر اللغة",zh:"选择语言",hi:"भाषा चुनें",
     es:"Elegir idioma",fr:"Choisir la langue",pt:"Escolher idioma",ru:"Выбрать язык",ur:"زبان منتخب کریں",
     id:"Pilih bahasa",de:"Sprache wählen",ja:"言語を選択",ko:"언어 선택",tr:"Dil seçin",
     vi:"Chọn ngôn ngữ",fa:"انتخاب زبان",sw:"Chagua lugha",th:"เลือกภาษา",it:"Scegli la lingua"
+  };
+  const TIME_LABELS = {
+    en:{time:"Your local date & time",zone:"Time zone: "},
+    bn:{time:"আপনার স্থানীয় তারিখ ও সময়",zone:"সময় অঞ্চল: "},
+    ar:{time:"التاريخ والوقت المحليان",zone:"المنطقة الزمنية: "},
+    zh:{time:"您的当地日期和时间",zone:"时区："},
+    hi:{time:"आपकी स्थानीय तारीख और समय",zone:"समय क्षेत्र: "},
+    es:{time:"Fecha y hora locales",zone:"Zona horaria: "},
+    fr:{time:"Date et heure locales",zone:"Fuseau horaire : "},
+    pt:{time:"Data e hora locais",zone:"Fuso horário: "},
+    ru:{time:"Местные дата и время",zone:"Часовой пояс: "},
+    ur:{time:"آپ کی مقامی تاریخ اور وقت",zone:"ٹائم زون: "},
+    id:{time:"Tanggal dan waktu lokal Anda",zone:"Zona waktu: "},
+    de:{time:"Ihre lokale Uhrzeit und das Datum",zone:"Zeitzone: "},
+    ja:{time:"現地の日付と時刻",zone:"タイムゾーン："},
+    ko:{time:"현지 날짜 및 시간",zone:"시간대: "},
+    tr:{time:"Yerel tarih ve saat",zone:"Saat dilimi: "},
+    vi:{time:"Ngày và giờ địa phương",zone:"Múi giờ: "},
+    fa:{time:"تاریخ و ساعت محلی شما",zone:"منطقه زمانی: "},
+    sw:{time:"Tarehe na saa za eneo lako",zone:"Saa za eneo: "},
+    th:{time:"วันที่และเวลาท้องถิ่นของคุณ",zone:"เขตเวลา: "},
+    it:{time:"Data e ora locali",zone:"Fuso orario: "}
   };
   const isLanguage = value => typeof value === "string" && LANGUAGES.has(value);
   const readLanguage = () => {
