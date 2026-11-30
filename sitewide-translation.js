@@ -503,6 +503,10 @@
     if (!element || !isVisible(element)) return true;
     return !!element.closest("script,style,noscript,template,code,pre,textarea,input[type='password'],input[type='email'],select#languageSelect,select#profileLanguage,#signedInAs,[data-no-translate],[contenteditable='true']");
   };
+  const excludedAttribute = element => {
+    if (!element || !isVisible(element)) return true;
+    return !!element.closest("script,style,noscript,template,code,pre,select#languageSelect,select#profileLanguage,#signedInAs,[data-no-translate],[contenteditable='true']");
+  };
   const isUsefulText = value => {
     const text = value.trim();
     if (text.length < 2) return false;
@@ -590,8 +594,8 @@
     if (root.matches && root.matches(selector)) elements.push(root);
     if (root.querySelectorAll) root.querySelectorAll(selector).forEach(el => elements.push(el));
     elements.forEach(element => {
-      if (excluded(element)) return;
-      const names = element.tagName === "META" ? ["content"] : (element.tagName === "INPUT" ? ["placeholder", "title", "aria-label", "alt", "value"] : ["placeholder", "title", "aria-label", "alt"]);
+      if (excludedAttribute(element)) return;
+      const names = element.tagName === "META" ? ["content"] : (element.tagName === "INPUT" ? ["placeholder", "title", "aria-label", "alt", ...(["button", "submit", "reset"].includes((element.type || "").toLowerCase()) ? ["value"] : [])] : ["placeholder", "title", "aria-label", "alt"]);
       names.forEach(name => {
         const value = element.getAttribute(name);
         if (!value || !isUsefulText(value) || !isLikelyEnglish(value)) return;
