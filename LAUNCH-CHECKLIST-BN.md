@@ -6,6 +6,7 @@
 
 - [x] ২০টি ভাষার selector; English প্রথমে, বাংলা দ্বিতীয়তে; Arabic, Urdu ও Persian-এ RTL layout
 - [x] ১৬টি public/account পেজে একই ভাষা পছন্দ সংরক্ষণ ও selector sync
+- [x] Supabase `profiles.preferred_language`-এর check constraint ২০টি ভাষা গ্রহণ করে; পুরোনো ভাষার মান অক্ষত রাখা হয়েছে
 - [x] নতুন ১০টি ভাষার জন্য Cloudflare Workers AI on-demand translation code, browser cache, privacy exclusions ও full-page English fallback যুক্ত
 - [ ] Cloudflare Pages Production environment-এ Workers AI binding `AI` যোগ করে redeploy করতে হবে; এটি ছাড়া অতিরিক্ত ১০টি ভাষা AI অনুবাদ দেখাবে না
 - [x] মুদ্রা কনভার্টার, বেতন, বাজেট ও সঞ্চয় ক্যালকুলেটর
