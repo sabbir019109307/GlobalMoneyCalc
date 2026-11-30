@@ -551,7 +551,22 @@
     "total amount saved", "estimated growth", "of income spent", "read more", "learn more",
     "open menu", "close menu", "menu", "search", "clear", "update", "edit", "delete",
     "save", "save calculation", "refresh", "loading", "current", "estimated",
-    "all rights reserved.", "rates by exchangerate.dev", "globalmoneycalc."
+        "rates", "calculators", "housing", "food", "transport", "expense", "category",
+    "date", "description", "direction", "cancel", "skip to content", "search all currencies",
+    "api documentation", "estimates only", "calculator data", "hosting", "external links",
+    "last updated", "number of months", "all rights reserved.", "type", "person",
+    "no transactions recorded for this month.", "no debt records yet.",
+    "no budgets saved for this month.", "please sign in to use your private money dashboard.",
+    "sign in to view your saved calculations.", "no saved calculator results yet.",
+    "loading your account…", "saved successfully.", "update payment progress",
+    "amount already paid / received", "add income or expense", "transaction history",
+    "debt and loan records", "monthly spending budgets", "save transaction",
+    "save profile", "preferred currency", "budget category", "monthly budget limit",
+    "save budget", "money owed to me", "i owe", "income this month", "expenses this month",
+    "all saved calculations", "calculation type", "input details", "date unavailable",
+    "save as pdf / print", "download all saved as pdf", "no saved calculations yet.",
+    "calculate first, then save.", "saved on this device.", "allow pop-ups for this site, then try again.",
+    "created with ❤️ by", "globalmoneycalc", "rates by exchangerate.dev"
   ]);
   const ENGLISH_MARKERS = new Set([
     "the", "and", "or", "you", "your", "this", "that", "these", "those", "with", "for",
@@ -599,6 +614,12 @@
     "everyone", "account", "needed", "homepage", "incorrect", "moved", "continue",
     "address", "page", "could", "not", "found", "may", "be", "an", "a", "to"
   ]);
+  const KEEP_AS_IS = new Set([
+    "english", "globalmoneycalc", "sabbir ahmed tahir", "exchangerate.dev",
+    "rates by exchangerate.dev", "pdf", "api", "html", "css", "javascript",
+    "kwd", "bdt", "usd", "eur", "sar", "aed", "gbp", "inr", "jpy", "pkr", "php",
+    "cad", "aud", "chf", "cny", "sgd", "nzd", "myr", "qar", "bhd", "omr"
+  ]);
   const NON_LATIN_TARGETS = new Set(["bn", "ar", "zh", "hi", "ru", "ur", "fa", "ja", "ko", "th"]);
   const STRONG_ENGLISH_MARKERS = new Set([
     "the", "and", "you", "your", "this", "that", "these", "those", "with", "from",
@@ -611,7 +632,7 @@
   function isLikelyEnglish(value, language) {
     const normalized = String(value || "").trim().toLowerCase()
       .replace(/[’']/g, "'").replace(/\s+/g, " ");
-    if (!normalized) return false;
+    if (!normalized || KEEP_AS_IS.has(normalized)) return false;
     if (ENGLISH_EXACT.has(normalized)) return true;
     const words = normalized.match(/[a-z]+(?:'[a-z]+)?/g) || [];
     if (!words.length) return false;
