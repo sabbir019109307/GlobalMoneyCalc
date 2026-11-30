@@ -8,15 +8,7 @@
   const localeMap = {en:"en-US",bn:"bn-BD",ar:"ar",zh:"zh-CN",hi:"hi-IN",es:"es-ES",fr:"fr-FR",pt:"pt-BR",ru:"ru-RU",ur:"ur-PK",id:"id-ID",de:"de-DE",ja:"ja-JP",ko:"ko-KR",tr:"tr-TR",vi:"vi-VN",fa:"fa-IR",sw:"sw-KE",th:"th-TH",it:"it-IT"};
   window.GMC_LOCALES = { ...(window.GMC_LOCALES || {}), ...localeMap };
   window.GMC_LANGUAGE_LABELS = { ...(window.GMC_LANGUAGE_LABELS || {}) };
-  OPTIONS.forEach(item => {
-    if (!window.GMC_LANGUAGE_LABELS[item.value]) {
-      window.GMC_LANGUAGE_LABELS[item.value] = { name: item.label, time: "Your local date & time", zone: "Time zone: " };
-    } else {
-      window.GMC_LANGUAGE_LABELS[item.value].name = item.label;
-    }
-    window.GMC_LANGUAGE_LABELS[item.value].time = TIME_LABELS[item.value].time;
-    window.GMC_LANGUAGE_LABELS[item.value].zone = TIME_LABELS[item.value].zone;
-  });
+
   const LANGUAGE_LABELS = {
     en:"Choose language",bn:"ভাষা নির্বাচন করুন",ar:"اختر اللغة",zh:"选择语言",hi:"भाषा चुनें",
     es:"Elegir idioma",fr:"Choisir la langue",pt:"Escolher idioma",ru:"Выбрать язык",ur:"زبان منتخب کریں",
@@ -45,6 +37,16 @@
     th:{time:"วันที่และเวลาท้องถิ่นของคุณ",zone:"เขตเวลา: "},
     it:{time:"Data e ora locali",zone:"Fuso orario: "}
   };
+  OPTIONS.forEach(item => {
+    if (!window.GMC_LANGUAGE_LABELS[item.value]) {
+      window.GMC_LANGUAGE_LABELS[item.value] = { name: item.label, time: "Your local date & time", zone: "Time zone: " };
+    } else {
+      window.GMC_LANGUAGE_LABELS[item.value].name = item.label;
+    }
+    window.GMC_LANGUAGE_LABELS[item.value].time = TIME_LABELS[item.value].time;
+    window.GMC_LANGUAGE_LABELS[item.value].zone = TIME_LABELS[item.value].zone;
+  });
+
   const isLanguage = value => typeof value === "string" && LANGUAGES.has(value);
   const readLanguage = () => {
     try {
