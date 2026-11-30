@@ -145,12 +145,16 @@
   const isVisible = element => {
     for (let node = element; node && node.nodeType === 1; node = node.parentElement) {
       if (node.hidden || node.getAttribute("aria-hidden") === "true") return false;
+      if (window.getComputedStyle) {
+        const style = window.getComputedStyle(node);
+        if (style.display === "none" || style.visibility === "hidden" || style.contentVisibility === "hidden") return false;
+      }
     }
     return true;
   };
   const excluded = element => {
     if (!element || !isVisible(element)) return true;
-    return !!element.closest("script,style,noscript,template,code,pre,textarea,input[type='password'],input[type='email'],select#languageSelect,select#profileLanguage,[data-no-translate],[contenteditable='true']");
+    return !!element.closest("script,style,noscript,template,code,pre,textarea,input[type='password'],input[type='email'],select#languageSelect,select#profileLanguage,#signedInAs,[data-no-translate],[contenteditable='true']");
   };
   const isUsefulText = value => {
     const text = value.trim();
@@ -258,16 +262,27 @@
   }
 
   async function requestTranslations(language, items) {
-    const response = await fetch("/api/translate", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ target: language, texts: items.map(item => item.value) })
-    });
-    const payload = await response.json().catch(() => ({}));
-    if (!response.ok || !Array.isArray(payload.translations)) {
-      throw new Error(payload.error || "Translation service unavailable.");
+    const body = JSON.stringify({ target: language, texts: items.map(item => item.value) });
+    let lastError;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        const response = await fetch("/api/translate", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (response.ok && Array.isArray(payload.translations)) return payload.translations;
+        const error = new Error(payload.error || "Translation service unavailable.");
+        if (![429, 500, 502, 503, 504].includes(response.status) || attempt === 2) throw error;
+        lastError = error;
+      } catch (error) {
+        lastError = error;
+        if (attempt === 2) break;
+      }
+      await new Promise(resolve => setTimeout(resolve, 700 * (attempt + 1)));
     }
-    return payload.translations;
+    throw lastError || new Error("Translation service unavailable.");
   }
 
   async function translateNodes(language, root) {
@@ -357,16 +372,11 @@
       const note = document.getElementById("gmc-auto-translation-note");
       if (note) note.hidden = false;
     } catch (error) {
-      restoreOriginals();
+      // Keep successfully translated batches and the selected language. Only
+      // the failed batch remains in English; do not reset the entire page.
       failedLanguage = language;
-      try { localStorage.setItem("gmc_language", "en"); } catch (_) {}
-      window.dispatchEvent(new CustomEvent("gmc:languagechange", {
-        detail: { language: "en", source: "translation-fallback" }
-      }));
-      document.documentElement.lang = "en";
-      document.documentElement.dir = "ltr";
-      document.querySelectorAll("#languageSelect").forEach(select => { select.value = "en"; });
-      console.warn("GlobalMoneyCalc automatic translation:", error);
+      saveCache();
+      console.warn("GlobalMoneyCalc automatic translation was incomplete:", error);
       let note = document.getElementById("gmc-auto-translation-note");
       if (!note) {
         note = document.createElement("p");
@@ -375,7 +385,19 @@
         note.style.cssText = "margin:8px auto;padding:6px 10px;max-width:1100px;text-align:center;font-size:12px;line-height:1.5;color:inherit;opacity:.76";
         (document.querySelector("main") || document.body).prepend(note);
       }
-      note.textContent = "Automatic translation is temporarily unavailable. This page is shown in English; please try again later.";
+      const partialNotices = {
+        ur:"کچھ متن کا ترجمہ نہیں ہو سکا؛ ناکام حصے انگریزی میں رہ سکتے ہیں۔ دوبارہ کوشش کرنے کے لیے زبان بدل کر واپس منتخب کریں۔",
+        de:"Ein Teil des Textes konnte nicht übersetzt werden; diese Stellen bleiben auf Englisch. Wählen Sie die Sprache erneut aus, um es noch einmal zu versuchen.",
+        ja:"一部のテキストを翻訳できませんでした。該当箇所は英語のままです。言語を切り替えて再選択すると再試行できます。",
+        ko:"일부 텍스트를 번역하지 못했습니다. 해당 부분은 영어로 표시됩니다. 언어를 변경한 뒤 다시 선택하면 재시도할 수 있습니다.",
+        tr:"Bazı metinler çevrilemedi; bu bölümler İngilizce kalabilir. Yeniden denemek için dili değiştirip tekrar seçin.",
+        vi:"Một số nội dung chưa được dịch và có thể vẫn hiển thị bằng tiếng Anh. Hãy đổi ngôn ngữ rồi chọn lại để thử lại.",
+        fa:"ترجمه برخی متن‌ها انجام نشد و آن بخش‌ها ممکن است انگلیسی بمانند. برای تلاش دوباره، زبان را تغییر دهید و دوباره انتخاب کنید.",
+        sw:"Baadhi ya maandishi hayakutafsiriwa na yanaweza kubaki kwa Kiingereza. Badilisha lugha kisha uichague tena ili ujaribu upya.",
+        th:"ไม่สามารถแปลข้อความบางส่วนได้ ส่วนดังกล่าวอาจยังเป็นภาษาอังกฤษ เปลี่ยนภาษาแล้วเลือกอีกครั้งเพื่อลองใหม่",
+        it:"Alcuni testi non sono stati tradotti e potrebbero restare in inglese. Cambia lingua e selezionala di nuovo per riprovare."
+      };
+      note.textContent = partialNotices[language] || "Some text could not be translated and remains in English. Change the language and select it again to retry.";
       note.hidden = false;
     } finally {
       translating = false;
