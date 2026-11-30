@@ -74,14 +74,14 @@ export async function onRequestPost({ request, env }) {
   if (!Object.prototype.hasOwnProperty.call(TARGETS, target)) {
     return json({ error: "Unsupported target language." }, 400);
   }
-  if (!Array.isArray(texts) || texts.length < 1 || texts.length > 8) {
-    return json({ error: "Send between 1 and 8 text items per request." }, 400);
+  if (!Array.isArray(texts) || texts.length < 1 || texts.length > 20) {
+    return json({ error: "Send between 1 and 20 text items per request." }, 400);
   }
   if (texts.some(value => typeof value !== "string" || !value.trim() || value.length > 2000)) {
     return json({ error: "Each text item must be non-empty and no longer than 2000 characters." }, 400);
   }
   const totalChars = texts.reduce((sum, value) => sum + value.length, 0);
-  if (totalChars > 2000) return json({ error: "Text batch is too large." }, 413);
+  if (totalChars > 1800) return json({ error: "Text batch is too large." }, 413);
 
   const separator = "\n⟪GMCSEG⟫\n";
   const markerTexts = texts.map((value, index) => "⟪GMC" + index + "⟫" + value);
