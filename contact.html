@@ -102,5 +102,5 @@
 <script>
 (()=>{const valid=new Set(["en","bn","ar","zh","hi","es","fr","pt","ru","ur","id","de","ja","ko","tr","vi","fa","sw","th","it"]);const titles={"en":"Contact Us | GlobalMoneyCalc","bn":"যোগাযোগ | GlobalMoneyCalc","zh":"联系 | GlobalMoneyCalc","hi":"संपर्क करें | GlobalMoneyCalc","es":"Contacto | GlobalMoneyCalc","ar":"اتصل بنا | GlobalMoneyCalc","fr":"Contact | GlobalMoneyCalc","pt":"Contacto | GlobalMoneyCalc","ru":"Контакты | GlobalMoneyCalc","id":"Kontak | GlobalMoneyCalc"};function apply(code){const lang=valid.has(code)?code:"en";document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";const selector=document.getElementById("languageSelect");if(selector)selector.value=lang;document.querySelectorAll("[data-lang-content]").forEach(n=>n.hidden=n.dataset.langContent!==lang);document.title=titles[lang]||titles.en;}function current(){try{return localStorage.getItem("gmc_language")||"en"}catch(_){return "en"}}document.addEventListener("change",e=>{if(e.target&&e.target.id==="languageSelect")apply(e.target.value)});window.addEventListener("gmc:languagechange",e=>apply(e.detail&&e.detail.language));apply(current());})();
 </script>
-<script src="sitewide-translation.js?v=8" defer></script>
+<script src="sitewide-translation.js?v=9" defer></script>
 </body></html>
