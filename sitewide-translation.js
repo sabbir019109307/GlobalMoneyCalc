@@ -580,6 +580,7 @@
     "calculator data", "external links", "effective date", "privacy matters",
     "information we collect", "third-party services", "read the privacy policy",
     "read our terms", "contact us for help", "welcome to globalmoneycalc"
+  ]);
   const ENGLISH_MARKERS = new Set([
     "the", "and", "or", "you", "your", "this", "that", "these", "those", "with", "for",
     "from", "enter", "select", "please", "calculate", "calculated", "converted", "currency",
@@ -624,7 +625,7 @@
     "options", "display", "sponsorship", "educational", "collaboration", "mobile",
     "friendly", "available", "languages", "money", "tools", "quick", "simple", "made",
     "everyone", "account", "needed", "homepage", "incorrect", "moved", "continue",
-    "address", "page", "could", "not", "found", "may", "be", "an", "a", "to"
+    "address", "page", "could", "not", "found", "may", "be", "an"
   ]);
   const KEEP_AS_IS = new Set([
     "english", "globalmoneycalc", "sabbir ahmed tahir", "exchangerate.dev",
