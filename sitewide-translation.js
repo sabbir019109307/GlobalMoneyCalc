@@ -855,7 +855,7 @@
   });
 
   window.addEventListener("load", () => {
-    if (activeLanguage !== "en" && Object.prototype
+    if (activeLanguage !== "en" && Object.prototype.hasOwnProperty.call(LANGUAGES, activeLanguage)) {
       document.documentElement.lang = activeLanguage;
       document.documentElement.dir = LANGUAGES[activeLanguage].dir;
       document.querySelectorAll("#languageSelect").forEach(select => { select.value = activeLanguage; });
