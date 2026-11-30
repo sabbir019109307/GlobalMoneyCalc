@@ -293,7 +293,7 @@ function renderDebtList(){
     main.append(details);
     if(row.note)main.append(privateText(row.note,"small"));
     const actions=make("div","recordActions"),input=make("input","settleInput");
-    input.type="number";input.min="0";input.max=String(row.amount);input.step="any";input.value=String(row.settled_amount||0);input.setAttribute("aria-label",t("settledAmount"));input.setAttribute("data-no-translate","");
+    input.type="number";input.min="0";input.max=String(row.amount);input.step="any";input.value=String(row.settled_amount||0);input.setAttribute("aria-label",t("settledAmount"));
     const update=make("button","",t("updateSettlement"));update.type="button";update.addEventListener("click",()=>updateDebtSettlement(row,input.value));
     const del=make("button","danger",t("delete"));del.type="button";del.addEventListener("click",()=>deleteDebt(row.id));
     actions.append(input,update,del);main.append(actions);
