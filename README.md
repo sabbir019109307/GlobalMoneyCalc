@@ -1,9 +1,9 @@
 # GlobalMoneyCalc
 
-Free, mobile-friendly money calculators and currency tools with an ordered 20-language selector: English, Bengali, Arabic, Chinese, Hindi, Spanish, French, Portuguese, Russian, Urdu, Indonesian, German, Japanese, Korean, Turkish, Vietnamese, Persian, Swahili, Thai and Italian. The first ten languages use reviewed site dictionaries; the other ten use on-demand machine translation through Cloudflare Workers AI after the one-time `AI` binding is enabled.
+Free, mobile-friendly money calculators and currency tools with an ordered 20-language selector: English, Bengali, Arabic, Chinese, Hindi, Spanish, French, Portuguese, Russian, Urdu, Indonesian, German, Japanese, Korean, Turkish, Vietnamese, Persian, Swahili, Thai and Italian. The built-in reviewed dictionaries cover English, Bengali, Arabic, Chinese, Hindi, Spanish, French, Portuguese, Russian and Indonesian. Urdu, German, Japanese, Korean, Turkish, Vietnamese, Persian, Swahili, Thai and Italian use on-demand machine translation through Cloudflare Workers AI after the one-time `AI` binding is enabled.
 
 ## Included
-- Ordered 20-language selector shared across all 16 public pages and account screens; English appears first and Bengali second
+- Ordered 20-language selector shared across all 16 site pages, including the account page; English appears first and Bengali second
 - Optional Supabase account page with email sign-up, sign-in, sign-out and password recovery
 - Cloud personal dashboard for profiles, income/expense transactions, debt tracking with partial settlement, and monthly spending budgets
 - Supabase Row Level Security limits each signed-in account to its own profile and financial records; the browser uses only a publishable key
