@@ -1,6 +1,8 @@
 const TARGETS = {
-  ur: "urdu", de: "german", ja: "japanese", ko: "korean", tr: "turkish",
-  vi: "vietnamese", fa: "persian", sw: "swahili", th: "thai", it: "italian"
+  bn: "bengali", ar: "arabic", zh: "chinese", hi: "hindi", es: "spanish",
+  fr: "french", pt: "portuguese", ru: "russian", ur: "urdu", id: "indonesian",
+  de: "german", ja: "japanese", ko: "korean", tr: "turkish", vi: "vietnamese",
+  fa: "persian", sw: "swahili", th: "thai", it: "italian"
 };
 const MODEL = "@cf/meta/m2m100-1.2b";
 const WINDOW_MS = 60_000;
