@@ -20,6 +20,16 @@ function json(data, status = 200) {
 
 function rateLimited(ip) {
   const now = Date.now();
+  if (requestsByIp.size > 2000) {
+    for (const [key, value] of requestsByIp) {
+      if (now - value.start >= WINDOW_MS) requestsByIp.delete(key);
+    }
+    while (requestsByIp.size > 5000) {
+      const oldest = requestsByIp.keys().next().value;
+      if (oldest === undefined) break;
+      requestsByIp.delete(oldest);
+    }
+  }
   const current = requestsByIp.get(ip);
   if (!current || now - current.start >= WINDOW_MS) {
     requestsByIp.set(ip, { start: now, count: 1 });
@@ -39,6 +49,9 @@ export async function onRequestPost({ request, env }) {
   if (!env.AI || typeof env.AI.run !== "function") {
     return json({ error: "Translation service is not enabled. Add a Workers AI binding named AI to this Pages project." }, 503);
   }
+
+  const declaredLength = Number(request.headers.get("Content-Length") || 0);
+  if (declaredLength > 16_000) return json({ error: "Translation request is too large." }, 413);
 
   const requestOrigin = request.headers.get("Origin");
   const requestSite = request.headers.get("Sec-Fetch-Site");
@@ -65,7 +78,7 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Send between 1 and 8 text items per request." }, 400);
   }
   if (texts.some(value => typeof value !== "string" || !value.trim() || value.length > 2000)) {
-    return json({ error: "Each text item must be non-empty and no longer than 500 characters." }, 400);
+    return json({ error: "Each text item must be non-empty and no longer than 2000 characters." }, 400);
   }
   const totalChars = texts.reduce((sum, value) => sum + value.length, 0);
   if (totalChars > 2000) return json({ error: "Text batch is too large." }, 413);
