@@ -475,6 +475,8 @@
   let translating = false;
   let failedLanguage = null;
   let pendingTimer = null;
+  let retryTimer = null;
+  let retryAttempts = 0;
   let pendingMutation = false;
   let cache = {};
 
@@ -820,7 +822,7 @@
       let currentBatch = [], currentSize = 0;
       items.forEach(item => {
         const length = item.value.length;
-        if (currentBatch.length >= 20 || (currentBatch.length && currentSize + length > 1800)) {
+        if (currentBatch.length >= 30 || (currentBatch.length && currentSize + length > 2400)) {
           batches.push(currentBatch);
           currentBatch = [];
           currentSize = 0;
@@ -834,7 +836,7 @@
         if (activeLanguage !== language) break;
         const results = await requestTranslations(language, batch);
         if (activeLanguage !== language) break;
-        if (results.length !== batch.length) throw new Error("Incomplete translation response.");
+        if (results.length !== batch.length || !results.every(value => typeof value === "string" && value.trim())) throw new Error("The translation service returned incomplete text.");
         batch.forEach((item, index) => {
           const value = item.leading + String(results[index] || item.value).trim() + item.trailing;
           cache[item.key] = String(results[index] || item.value).trim();
@@ -850,13 +852,28 @@
         });
       }
       failedLanguage = null;
+      retryAttempts = 0;
+      if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
       saveCache();
       const note = document.getElementById("gmc-auto-translation-note");
       if (note) note.hidden = false;
     } catch (error) {
       // Keep successfully translated batches and the selected language. Only
       // the failed batch remains in English; do not reset the entire page.
+      const retryable = !error.status || [429, 500, 502, 503, 504].includes(error.status);
+      const retryDelays = [5000, 15000, 45000];
       failedLanguage = language;
+      if (retryable && retryAttempts < retryDelays.length) {
+        const delay = retryDelays[retryAttempts++];
+        if (retryTimer) clearTimeout(retryTimer);
+        retryTimer = setTimeout(() => {
+          retryTimer = null;
+          if (activeLanguage === language) {
+            failedLanguage = null;
+            translateNodes(language, document.documentElement);
+          }
+        }, delay);
+      }
       saveCache();
       console.warn("GlobalMoneyCalc automatic translation was incomplete:", error);
       let note = document.getElementById("gmc-auto-translation-note");
@@ -905,7 +922,12 @@
 
   function applyLanguage(language) {
     if (!Object.prototype.hasOwnProperty.call(LANGUAGES, language)) return;
-    if (activeLanguage !== language && activeLanguage !== "en") restoreOriginals();
+    if (activeLanguage !== language) {
+      if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+      retryAttempts = 0;
+      failedLanguage = null;
+      if (activeLanguage !== "en") restoreOriginals();
+    }
     activeLanguage = language;
     document.documentElement.lang = language;
     document.documentElement.dir = LANGUAGES[language].dir;
