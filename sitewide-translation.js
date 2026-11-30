@@ -25,7 +25,7 @@
     it: { label: "Italiano", dir: "ltr" }
   };
   const DICTIONARY_LANGUAGES = new Set(["bn", "ar", "zh", "hi", "es", "fr", "pt", "ru", "id"]);
-  const STORAGE_KEY = "gmc_ai_translation_cache_v2";
+  const STORAGE_KEY = "gmc_ai_translation_cache_v3";
   const LABELS = Object.fromEntries(Object.entries(LANGUAGES).map(([code, value]) => [code, value.label]));
   const UI_GLOSSARY = {
     ur: {
