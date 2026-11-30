@@ -921,9 +921,11 @@
 
       note.textContent = partialNotices[language] || "Some text could not be translated and remains in English. Change the language and select it again to retry.";
       note.hidden = false;
-      window.dispatchEvent(new CustomEvent("gmc:translationcomplete", {
-        detail: { language, complete: false }
-      }));
+      if (!retryTimer) {
+        window.dispatchEvent(new CustomEvent("gmc:translationcomplete", {
+          detail: { language, complete: false }
+        }));
+      }
     } finally {
       translating = false;
       if (pendingMutation && activeLanguage !== "en" && failedLanguage !== activeLanguage) {
