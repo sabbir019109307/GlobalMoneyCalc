@@ -896,6 +896,9 @@
       // A visitor changing languages cancels the old requests without showing
       // an error or scheduling a retry for the language they just left.
       if (controller.signal.aborted || error.name === "AbortError") return;
+      // Stop sibling requests as soon as one batch fails; a fresh retry will
+      // start with a new controller and only the still-missing text.
+      controller.abort();
       // Keep successfully translated batches and the selected language. Only
       // the failed batch remains in English; do not reset the entire page.
       const retryable = !error.status || [429, 500, 502, 503, 504].includes(error.status);
