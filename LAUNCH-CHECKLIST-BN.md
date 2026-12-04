@@ -6,6 +6,7 @@
 
 - [x] ২০টি ভাষার selector; English প্রথমে, বাংলা দ্বিতীয়তে; Arabic, Urdu ও Persian-এ RTL layout
 - [x] AI-ভিত্তিক অনুবাদে সর্বোচ্চ ৩টি batch একসঙ্গে চলে; ভাষা বদলালে আগের অনুরোধ বাতিল হয় এবং browser cache পুনরায় ব্যবহৃত হয়
+- [x] সব ১৬টি HTML পেজে একই নতুন translation script cache version v15 ব্যবহার করা হয়
 - [x] ১৬টি public/account পেজে একই ভাষা পছন্দ সংরক্ষণ ও selector sync
 - [x] Supabase `profiles.preferred_language`-এর check constraint ২০টি ভাষা গ্রহণ করে; পুরোনো ভাষার মান অক্ষত রাখা হয়েছে
 - [x] নতুন ১০টি ভাষার জন্য Cloudflare Workers AI on-demand translation code, browser cache, privacy exclusions ও full-page English fallback যুক্ত
@@ -26,7 +27,7 @@
 - [x] account.html-এ Supabase email Auth এবং cloud personal finance dashboard
 - [x] প্রতিটি পেজের একেবারে উপরে চলমান স্থানীয় তারিখ/সময়; নিচে SABBIR AHMED TAHIR credit
 - [x] robots.txt, sitemap.xml (currency-rates page-সহ), favicon
-- [x] সব পেজে ঐচ্ছিক GA4 integration প্রস্তুত; আসল Measurement ID না দেওয়া পর্যন্ত সম্পূর্ণ বন্ধ
+- [x] GA4 Measurement ID সেট করা আছে; visitor অনুমতি দিলে তবেই Analytics লোড হয়
 - [x] GA4 চালু হলে Allow/Reject consent banner; Reject করলে Google tag লোড হয় না
 - [x] Privacy Policy পেজে analytics preference পরিবর্তনের ব্যবস্থা
 - [x] GitHub Actions-এ প্রয়োজনীয় পেজ, local links, metadata, JavaScript syntax ও sitemap validation
@@ -68,14 +69,14 @@ Provider-এর বর্তমান নির্দেশিকা:
 Production Workers AI binding `AI` ইতিমধ্যে যুক্ত এবং সর্বশেষ Production deployment সফল। Preview environment-এ আলাদা test চালালে সেখানেও `AI` binding যোগ করতে হবে। সেটআপের বিস্তারিত: [Cloudflare AI অনুবাদ সেটআপ গাইড](CLOUDFLARE-AI-TRANSLATION-SETUP-BN.md)।
 
 
-- [ ] ২০টি ভাষার selector সব পেজে ব্যবহার করে দেখুন; Arabic, Urdu ও Persian-এ RTL layout যাচাই করুন। Cloudflare AI binding চালুর পর নতুন ১০টি ভাষার সম্পূর্ণ অনুবাদ পরীক্ষা করুন।
+- [ ] ২০টি ভাষার selector সব পেজে ব্যবহার করে দেখুন; Arabic, Urdu ও Persian-এ RTL layout যাচাই করুন। নতুন ১০টি ভাষার AI অনুবাদে গুরুত্বপূর্ণ page content পরীক্ষা করুন।
 - [ ] KWD→BDT, USD→BDT, USD→EUR এবং USD→INR রূপান্তর পরীক্ষা করুন।
 - [ ] Manual provider rate দিয়ে conversion পরীক্ষা করুন।
 - [ ] চার্টে KWD, USD, EUR ও BDT base বেছে দেখুন; search-এ BDT, Euro, Rupee লিখে দেখুন।
 - [ ] Salary, budget ও savings calculator-এ খালি, শূন্য ও অস্বাভাবিক input দিয়ে পরীক্ষা করুন।
 - [ ] 360px-প্রস্থ ফোনে লেখা কাটা বা অপ্রয়োজনীয় horizontal scroll হচ্ছে কি না দেখুন।
 - [ ] Privacy, Terms, Guides, Rates, Currency Rates, Advertise ও My Account পেজ খুলে দেখুন।
-- [ ] Supabase Dashboard → Authentication → URL Configuration-এ Site URL `https://globalmoneycalc.pages.dev/` সেট করুন। Redirect URLs-এ এই দুইটি exact URL যোগ করুন: `https://globalmoneycalc.pages.dev/account.html` এবং `https://globalmoneycalc.pages.dev/account.html?reset=1`।
+- [x] Supabase Auth Site URL এবং দুইটি Redirect URL (`account.html` ও `account.html?reset=1`) আগেই configured; এখন email confirmation ও password reset end-to-end test বাকি।
 - [ ] নিজের একটি পরীক্ষামূলক ইমেইল দিয়ে account তৈরি করুন; confirmation email খুলে verify করে login করুন।
 - [ ] Profile name, currency ও language পরিবর্তন করে Save করুন; refresh ও অন্য পেজে গিয়ে language পছন্দ থাকে কি না দেখুন।
 - [ ] একটি income, একটি expense, একটি debt (partial payment-সহ) ও একটি monthly budget যোগ/সম্পাদনা/মুছে পরীক্ষা করুন।
@@ -105,19 +106,19 @@ Production Workers AI binding `AI` ইতিমধ্যে যুক্ত এ�
 - [x] Supabase Auth password পরিচালনা করে; public source-এ service_role/secret key নেই।
 - [x] API key বা private secret public JavaScript-এ রাখা হয়নি।
 - [ ] Supabase Auth-এর leaked-password protection চালু করুন; Security Advisor-এ এটি এখনো disabled warning হিসেবে আছে: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection
-- [x] GA4 consent flow ও Privacy Policy disclosure প্রস্তুত; Measurement ID না থাকায় analytics এখনো বন্ধ।
-- [ ] Google Analytics-এ নিজের Property/Web stream তৈরি করে G-... Measurement ID যোগ করতে হবে।
-- [ ] Search Console-এ URL-prefix property verify করে sitemap.xml জমা দিতে হবে।
-- [ ] Supabase URL/Redirect URL configuration এবং email confirmation flow নিজের Supabase Dashboard-এ একবার পরীক্ষা করতে হবে।
+- [x] GA4 consent flow ও Privacy Policy disclosure প্রস্তুত; Measurement ID configured এবং visitor consent ছাড়া Analytics চালু হয় না।
+- [x] Google Analytics Property/Web stream তৈরি এবং Measurement ID `G-EG7C8SGNNW` যুক্ত আছে; Realtime test বাকি।
+- [x] Google Search Console ownership verified এবং `sitemap.xml` জমা দেওয়া হয়েছে; নতুন guide page indexing request বাকি।
+- [x] Supabase Site URL এবং Redirect URL configuration করা আছে; email confirmation/password reset-এর বাস্তব পরীক্ষা এখনো বাকি।
 - [ ] ভবিষ্যতে rate provider API key লাগলে browser JavaScript-এ নয়—server-side proxy/secret manager দরকার।
 
 ## 7. মালিকের সিদ্ধান্ত ছাড়া করা হয়নি
 
-- Domain কেনা বা DNS পরিবর্তন
-- AdSense account খোলা, publisher ID বসানো বা paid plan নেওয়া
-- Supabase Authentication → URL Configuration-এ Site URL ও Redirect URLs যাচাই/সেট করা এবং নিজের ইমেইলে end-to-end sign-up, confirmation ও reset পরীক্ষা
+- Custom domain কেনা বা DNS পরিবর্তন (মালিকের সিদ্ধান্ত)
+- AdSense approval/Ready status Google-এর সিদ্ধান্ত; account ও publisher code ইতিমধ্যে configured
+- নিজের ইমেইলে end-to-end sign-up, confirmation, password reset এবং custom SMTP test
 - Sponsor outreach শুরু করা এবং প্রস্তাবিত বিজ্ঞাপনের মূল্য/সময় নির্ধারণ
-- GA4 Measurement ID তৈরি/যোগ করা ও Search Console verification token আনা
+- GA4 Realtime test করা এবং প্রয়োজনীয় নতুন guide পেজের indexing request করা
 
 এসবের জন্য আপনার নিজের account, অনুমোদন বা সিদ্ধান্ত প্রয়োজন।
 
@@ -128,16 +129,9 @@ Production Workers AI binding `AI` ইতিমধ্যে যুক্ত এ�
 
 ## 9. Supabase Account — শেষ owner setup
 
-কোড ও ডাটাবেসের সংযোগ তৈরি করা হয়েছে। Saved calculations cloud sync, account dashboard display এবং per-user RLS policy যোগ করা হয়েছে। তবে email confirmation/password recovery-এর redirect চালাতে Supabase Auth-এ সাইটের URL allowlist এবং SMTP সেটআপ/পরীক্ষা বাকি।
+কোড ও ডাটাবেসের সংযোগ তৈরি করা হয়েছে। Saved calculations cloud sync, account dashboard display এবং per-user RLS policy যোগ করা হয়েছে। Supabase Auth-এর Site URL ও Redirect URL ইতিমধ্যে configured; এখন custom SMTP এবং email confirmation/password recovery-এর end-to-end পরীক্ষা বাকি.
 
-1. Supabase Dashboard খুলে **GlobalMoneyCalc** project নির্বাচন করুন।
-2. **Authentication → URL Configuration** খুলুন: [সরাসরি Supabase সেটিংস খুলুন](https://supabase.com/dashboard/project/zppdlookfubyhezgwrjf/auth/url-configuration)।
-3. **Site URL** হিসেবে দিন:
-   `https://globalmoneycalc.pages.dev/`
-4. **Redirect URLs**-এ এই দুটি URL যোগ করুন:
-   `https://globalmoneycalc.pages.dev/account.html`
-   `https://globalmoneycalc.pages.dev/account.html?reset=1`
-5. Save করুন।
+Site URL হিসেবে `https://globalmoneycalc.pages.dev/` এবং Redirect URLs হিসেবে `https://globalmoneycalc.pages.dev/account.html` ও `https://globalmoneycalc.pages.dev/account.html?reset=1` আগেই যোগ করা হয়েছে। [Supabase URL Configuration খুলুন](https://supabase.com/dashboard/project/zppdlookfubyhezgwrjf/auth/url-configuration) — প্রয়োজন হলে বর্তমান মান দেখে নিন.
 
 তারপর ওয়েবসাইটের **My account** পেজে গিয়ে নিজের ইমেইল দিয়ে account তৈরি করুন। Confirmation email এলে সেটি খুলে verify করুন, তারপর login করুন। প্রথমবার login হলে আপনার profile তৈরি হবে।
 

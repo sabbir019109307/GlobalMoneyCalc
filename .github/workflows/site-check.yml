@@ -213,9 +213,20 @@ jobs:
           for (const code of orderedLanguages) {
             if (!languageSync.includes('"value":"' + code + '"')) errors.push('language-sync.js: missing language option ' + code);
           }
+          const translationVersions = new Set();
           for (const file of fs.readdirSync('.').filter((name) => name.endsWith('.html'))) {
             const html = fs.readFileSync(file, 'utf8');
             if (!html.includes('sitewide-translation.js')) errors.push(file + ': missing site-wide translation loader');
+            const version = html.match(/sitewide-translation\.js\?v=(\d+)/);
+            if (!version) errors.push(file + ': missing versioned site-wide translation loader');
+            else translationVersions.add(version[1]);
+          }
+          if (translationVersions.size > 1) errors.push('HTML pages use different site-wide translation cache versions');
+          if (!sitewideTranslator.includes('const workerCount = Math.min(3, queue.length)')) {
+            errors.push('sitewide-translation.js: expected bounded parallel translation workers');
+          }
+          if (!sitewideTranslator.includes('new AbortController()') || !sitewideTranslator.includes('activeTranslationController.abort()')) {
+            errors.push('sitewide-translation.js: expected cancellation of stale requests after language changes');
           }
           try { new Function(sitewideTranslator); } catch (error) { errors.push('sitewide-translation.js: syntax error: ' + error.message); }
           try { new Function(aiTranslationFunction.replaceAll('export async function', 'async function')); } catch (error) { errors.push('functions/api/translate.js: syntax error: ' + error.message); }
