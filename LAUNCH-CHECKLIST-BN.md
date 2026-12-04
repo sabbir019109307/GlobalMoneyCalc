@@ -8,7 +8,7 @@
 - [x] ১৬টি public/account পেজে একই ভাষা পছন্দ সংরক্ষণ ও selector sync
 - [x] Supabase `profiles.preferred_language`-এর check constraint ২০টি ভাষা গ্রহণ করে; পুরোনো ভাষার মান অক্ষত রাখা হয়েছে
 - [x] নতুন ১০টি ভাষার জন্য Cloudflare Workers AI on-demand translation code, browser cache, privacy exclusions ও full-page English fallback যুক্ত
-- [ ] Cloudflare Pages Production environment-এ Workers AI binding `AI` যোগ করে redeploy করতে হবে; এটি ছাড়া অতিরিক্ত ১০টি ভাষা AI অনুবাদ দেখাবে না
+- [x] Cloudflare Pages Production environment-এ Workers AI binding `AI` যুক্ত; সর্বশেষ `main` commit-এর পর Pages deployment সফল। অতিরিক্ত ১০টি ভাষার AI অনুবাদ চালু আছে; এখন ২০টি ভাষা হাতে পরীক্ষা বাকি
 - [x] মুদ্রা কনভার্টার, বেতন, বাজেট ও সঞ্চয় ক্যালকুলেটর
 - [x] হোমপেজ কনভার্টারে ৫৮টি বাছাই করা মুদ্রা
 - [x] ExchangeRate.dev-এর USD-ভিত্তিক ইন্ডিকেটিভ রেট; ফ্রি/keyless feed ১৫ মিনিট বিলম্বিত
@@ -62,9 +62,9 @@ Provider-এর বর্তমান নির্দেশিকা:
 - Pricing: https://exchangerate.dev/pricing
 - Terms: https://exchangerate.dev/terms
 
-## 4. ফোনে পরীক্ষা ও Cloudflare AI binding এখনো বাকি
+## 4. ফোনে end-to-end পরীক্ষা বাকি
 
-Cloudflare Dashboard → Workers & Pages → GlobalMoneyCalc → Settings → Production → Bindings → Add → Workers AI নির্বাচন করুন। Variable name ঠিক `AI` দিন, Save করুন এবং Pages project Redeploy করুন। Preview environment ব্যবহার করলে সেখানে আলাদা করে binding যোগ করুন। বিস্তারিত: [Cloudflare AI অনুবাদ সেটআপ গাইড](CLOUDFLARE-AI-TRANSLATION-SETUP-BN.md)।
+Production Workers AI binding `AI` ইতিমধ্যে যুক্ত এবং সর্বশেষ Production deployment সফল। Preview environment-এ আলাদা test চালালে সেখানেও `AI` binding যোগ করতে হবে। সেটআপের বিস্তারিত: [Cloudflare AI অনুবাদ সেটআপ গাইড](CLOUDFLARE-AI-TRANSLATION-SETUP-BN.md)।
 
 
 - [ ] ২০টি ভাষার selector সব পেজে ব্যবহার করে দেখুন; Arabic, Urdu ও Persian-এ RTL layout যাচাই করুন। Cloudflare AI binding চালুর পর নতুন ১০টি ভাষার সম্পূর্ণ অনুবাদ পরীক্ষা করুন।
