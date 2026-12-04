@@ -1,36 +1,59 @@
-# GlobalMoneyCalc: Cloudflare AI Translation Setup
+# GlobalMoneyCalc: Cloudflare AI অনুবাদ চালু করার নিয়ম
 
-GlobalMoneyCalc now has a 20-language selector. The existing reviewed dictionaries cover English, Bengali, Arabic, Chinese, Hindi, Spanish, French, Portuguese, Russian and Indonesian. Urdu, German, Japanese, Korean, Turkish, Vietnamese, Persian, Swahili, Thai and Italian use Meta's M2M100 translation model through a Cloudflare Pages Function.
+GlobalMoneyCalc-এ ২০টি ভাষার মেনু আছে। ১০টি ভাষার অনুবাদ আগে থেকেই যাচাই করা লেখা দিয়ে চলে। বাকি ১০টি ভাষা—উর্দু, জার্মান, জাপানি, কোরিয়ান, তুর্কি, ভিয়েতনামি, ফারসি, সোয়াহিলি, থাই ও ইতালীয়—চালু করতে Cloudflare-এর Workers AI সংযোগ একবার সেট করতে হবে।
 
-## One-time Cloudflare setup
+## ফোন থেকে একবার সেটআপ
 
-The code is already in the GitHub repository. Cloudflare must be given the Workers AI binding before the extra ten languages can translate.
+১. এই লিংকে যাও: https://dash.cloudflare.com/
 
-1. Open the [Cloudflare Dashboard](https://dash.cloudflare.com/).
-2. Open **Workers & Pages** and select the **globalmoneycalc** Pages project.
-3. Open **Settings** for the project.
-4. Select the **Production** environment.
-5. Open **Bindings** → **Add** → **Workers AI**.
-6. Set the **Variable name** to exactly **AI**.
-7. Save, then redeploy the Pages project. You may add the same binding to **Preview** separately if you also test preview deployments.
+২. তোমার Cloudflare অ্যাকাউন্টে লগইন করো।
 
-Cloudflare's official setup instructions: https://developers.cloudflare.com/pages/functions/bindings/
-Workers AI model details: https://developers.cloudflare.com/workers-ai/models/m2m100-1.2b/
+৩. **Workers & Pages** খুলে **globalmoneycalc** নামের Pages প্রজেক্টে ঢোকো।
 
-## Languages
+৪. **Settings** চাপো।
 
-English, Bengali, Arabic, Chinese, Hindi, Spanish, French, Portuguese, Russian, Urdu, Indonesian, German, Japanese, Korean, Turkish, Vietnamese, Persian, Swahili, Thai, and Italian.
+৫. **Production** পরিবেশ নির্বাচন করো।
 
-The order in the language menu begins with English, then Bengali.
+৬. **Bindings** অংশে গিয়ে **Add** চাপো, তারপর **Workers AI** নির্বাচন করো।
 
-## Free-use limit and translation note
+৭. **Variable name** ঘরে ঠিক এই নামটি লিখবে: `AI`
 
-Cloudflare Workers AI includes 10,000 Neurons per day on the Free plan. The daily allowance resets at 00:00 UTC. When the free limit is exceeded, further translation requests can fail until the allowance resets. This project does not add a paid API key or billing secret.
+৮. Save করো।
 
-Pricing details: https://developers.cloudflare.com/workers-ai/platform/pricing/
+৯. তারপর প্রজেক্টের নতুন deployment করো। Binding যোগ করার পর redeploy না করলে Function সেটি পাবে না।
 
-The ten AI languages (Urdu, German, Japanese, Korean, Turkish, Vietnamese, Persian, Swahili, Thai and Italian) are machine-translated on demand and cached in each visitor's browser. This is not a substitute for professional review. The page displays an English-version notice for those languages, especially for financial, privacy, and legal information. If a translation request fails, the translator restores the whole page to English rather than leaving a half-translated page.
+**সতর্কতা:** Preview environment-এও পরীক্ষা করতে চাইলে আলাদা করে Preview-তে একই binding যোগ করতে হবে। এখন আমাদের মূল ওয়েবসাইটের জন্য Production-এ যোগ করাই যথেষ্ট।
 
-## Endpoint
+## চালু হয়েছে কি না পরীক্ষা
 
-The Pages Function is at `functions/api/translate.js` and is called at `/api/translate`. The browser integration is `sitewide-translation.js`.
+Redeploy শেষ হলে এই ঠিকানাটি খোলো:
+
+https://globalmoneycalc.pages.dev/api/translate
+
+সফল হলে JSON ফলাফলে নিচের মতো দেখা যাবে:
+
+`"aiBindingReady": true`
+
+যদি `false` দেখায়, তাহলে Production-এর binding-এর নাম `AI` ঠিক আছে কি না এবং নতুন deployment হয়েছে কি না যাচাই করতে হবে।
+
+এরপর ওয়েবসাইটে গিয়ে ভাষা থেকে German বা Urdu নির্বাচন করে পরীক্ষা করা যাবে।
+
+## খরচ সম্পর্কে
+
+Cloudflare Workers AI Free প্ল্যানে প্রতিদিন ১০,০০০ Neurons পর্যন্ত বিনামূল্যে ব্যবহার করা যায়। সীমা অতিক্রম করলে Free প্ল্যানে অনুবাদের অনুরোধ ব্যর্থ হতে পারে। এই প্রকল্পে কোনো API key বা গোপন পেমেন্ট তথ্য যোগ করতে হয় না।
+
+**এখনই Workers Paid প্ল্যানে আপগ্রেড করবে না।** আগে বিনামূল্যের সীমায় পরীক্ষা করব। Paid প্ল্যান চালু করলে বিনামূল্যের দৈনিক সীমার বেশি ব্যবহারে চার্জ হতে পারে। দৈনিক সীমা UTC সময় ০০:০০-তে পুনরায় শুরু হয়।
+
+মূল্য ও সীমা: https://developers.cloudflare.com/workers-ai/platform/pricing/
+
+## ভাষা ও অনুবাদ সম্পর্কে
+
+ইংরেজি, বাংলা, আরবি, চীনা, হিন্দি, স্প্যানিশ, ফরাসি, পর্তুগিজ, রুশ ও ইন্দোনেশীয় ভাষায় সাইটের যাচাই করা অনুবাদ আছে। বাকি দশটি ভাষায় Cloudflare-এর Meta M2M100 মডেল দিয়ে লেখা অন-ডিমান্ড অনুবাদ হবে। মেশিন অনুবাদে ভুল থাকতে পারে; গুরুত্বপূর্ণ আর্থিক, গোপনীয়তা বা আইনি তথ্যের জন্য ইংরেজি সংস্করণ মিলিয়ে দেখবে।
+
+মডেল: https://developers.cloudflare.com/workers-ai/models/m2m100-1.2b/
+
+## কোড কোথায় আছে
+
+- অনুবাদের সার্ভার ফাংশন: `functions/api/translate.js`
+- ওয়েবসাইটের অনুবাদ নিয়ন্ত্রণ: `sitewide-translation.js`
+- অনুবাদ পরীক্ষা করার ঠিকানা: `/api/translate`
