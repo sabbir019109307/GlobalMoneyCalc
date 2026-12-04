@@ -5,6 +5,7 @@
 ## 1. রিপোজিটরিতে সম্পন্ন
 
 - [x] ২০টি ভাষার selector; English প্রথমে, বাংলা দ্বিতীয়তে; Arabic, Urdu ও Persian-এ RTL layout
+- [x] AI-ভিত্তিক অনুবাদে সর্বোচ্চ ৩টি batch একসঙ্গে চলে; ভাষা বদলালে আগের অনুরোধ বাতিল হয় এবং browser cache পুনরায় ব্যবহৃত হয়
 - [x] ১৬টি public/account পেজে একই ভাষা পছন্দ সংরক্ষণ ও selector sync
 - [x] Supabase `profiles.preferred_language`-এর check constraint ২০টি ভাষা গ্রহণ করে; পুরোনো ভাষার মান অক্ষত রাখা হয়েছে
 - [x] নতুন ১০টি ভাষার জন্য Cloudflare Workers AI on-demand translation code, browser cache, privacy exclusions ও full-page English fallback যুক্ত
