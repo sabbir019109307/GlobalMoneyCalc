@@ -32,6 +32,11 @@ jobs:
             'currency-rates.html',
             'rates.html',
             'guides.html',
+            'currency-converter-guide.html',
+            'kwd-to-bdt.html',
+            'monthly-budget-guide.html',
+            'salary-calculator-guide.html',
+            'savings-calculator-guide.html',
             'advertise.html',
             'privacy.html',
             'terms.html',
@@ -240,6 +245,32 @@ jobs:
             if (fs.existsSync(file) && !fs.readFileSync(file, 'utf8').includes('SABBIR AHMED TAHIR')) {
               errors.push(file + ': missing footer author credit');
             }
+          }
+
+          // AdSense is limited to public utility and editorial pages; keep it off private, legal, contact and error screens.
+          const adLoader = 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
+          const noAdPages = ['about.html', 'contact.html', 'privacy.html', 'terms.html', 'account.html', 'advertise.html', '404.html'];
+          for (const file of noAdPages) {
+            const html = fs.readFileSync(file, 'utf8');
+            if (html.includes(adLoader)) errors.push(file + ': AdSense loader must not appear on this non-monetized or private page');
+          }
+          if (!home.includes(adLoader) || !home.includes('ca-pub-3067558202989023')) {
+            errors.push('index.html: missing the configured AdSense publisher loader');
+          }
+          if (!fs.readFileSync('ads.txt', 'utf8').includes('google.com, pub-3067558202989023, DIRECT, f08c47fec0942fa0')) {
+            errors.push('ads.txt: missing the configured AdSense publisher record');
+          }
+          if (!fs.readFileSync('privacy.html', 'utf8').includes('Google AdSense code is installed on some pages')) {
+            errors.push('privacy.html: missing the accurate AdSense disclosure in the static fallback');
+          }
+          const detailedGuides = ['currency-converter-guide.html', 'kwd-to-bdt.html', 'monthly-budget-guide.html', 'salary-calculator-guide.html', 'savings-calculator-guide.html'];
+          for (const file of detailedGuides) {
+            const html = fs.readFileSync(file, 'utf8');
+            const body = (html.match(/<body[^>]*>([\s\S]*?)<\/body>/i) || [])[1] || '';
+            const visible = body.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+            const wordCount = visible ? visible.split(' ').filter(Boolean).length : 0;
+            if (wordCount < 120) errors.push(file + ': static HTML fallback content is too short (' + wordCount + ' words)');
+            if (/data-guide-word=["'][^"']+["']>\s*</i.test(body)) errors.push(file + ': one or more guide text placeholders have no static fallback');
           }
 
           if (errors.length) {
