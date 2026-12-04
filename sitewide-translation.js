@@ -478,6 +478,7 @@
   let retryTimer = null;
   let retryAttempts = 0;
   let pendingMutation = false;
+  let activeTranslationController = null;
   let cache = {};
 
   try {
@@ -755,15 +756,21 @@
     note.hidden = false;
   }
 
-  async function requestTranslations(language, items) {
+  async function requestTranslations(language, items, signal) {
     const body = JSON.stringify({ target: language, texts: items.map(item => item.value) });
     let lastError;
     for (let attempt = 0; attempt < 3; attempt += 1) {
+      if (signal && signal.aborted) {
+        const cancelled = new Error("Translation cancelled.");
+        cancelled.name = "AbortError";
+        throw cancelled;
+      }
       try {
         const response = await fetch("/api/translate", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body
+          body,
+          signal
         });
         const payload = await response.json().catch(() => ({}));
         if (response.ok && Array.isArray(payload.translations)) return payload.translations;
@@ -772,6 +779,7 @@
         if (![429, 500, 502, 503, 504].includes(response.status) || attempt === 2) throw error;
         lastError = error;
       } catch (error) {
+        if ((signal && signal.aborted) || error.name === "AbortError") throw error;
         lastError = error;
         if ((error.status && ![429, 500, 502, 503, 504].includes(error.status)) || attempt === 2) break;
       }
@@ -783,6 +791,8 @@
   async function translateNodes(language, root) {
     if (translating || language === "en" || failedLanguage === language) return;
     translating = true;
+    const controller = new AbortController();
+    activeTranslationController = controller;
     try {
       const nodes = new Set();
       addTextNodes(root || document.documentElement, nodes, language);
@@ -843,25 +853,36 @@
       });
       if (currentBatch.length) batches.push(currentBatch);
 
-      for (const batch of batches) {
-        if (activeLanguage !== language) break;
-        const results = await requestTranslations(language, batch);
-        if (activeLanguage !== language) break;
-        if (results.length !== batch.length || !results.every(value => typeof value === "string" && value.trim())) throw new Error("The translation service returned incomplete text.");
-        batch.forEach((item, index) => {
-          const value = item.leading + String(results[index] || item.value).trim() + item.trailing;
-          cache[item.key] = String(results[index] || item.value).trim();
-          if (item.type === "text") {
-            if (item.node.isConnected) {
-              item.node.nodeValue = value;
-              translated.set(item.node, value);
-            }
-          } else {
-            item.item.translated = value;
-            if (item.element.isConnected) item.element.setAttribute(item.name, value);
+      // Translate a few independent batches at once. This avoids making the
+      // visitor wait for every AI request to finish one after another.
+      const queue = batches.slice();
+      const workerCount = Math.min(3, queue.length);
+      const workers = Array.from({ length: workerCount }, async () => {
+        while (queue.length && !controller.signal.aborted && activeLanguage === language) {
+          const batch = queue.shift();
+          const results = await requestTranslations(language, batch, controller.signal);
+          if (controller.signal.aborted || activeLanguage !== language) return;
+          if (results.length !== batch.length || !results.every(value => typeof value === "string" && value.trim())) {
+            throw new Error("The translation service returned incomplete text.");
           }
-        });
-      }
+          batch.forEach((item, index) => {
+            const translatedText = String(results[index] || item.value).trim();
+            const value = item.leading + translatedText + item.trailing;
+            cache[item.key] = translatedText;
+            if (item.type === "text") {
+              if (item.node.isConnected) {
+                item.node.nodeValue = value;
+                translated.set(item.node, value);
+              }
+            } else {
+              item.item.translated = value;
+              if (item.element.isConnected) item.element.setAttribute(item.name, value);
+            }
+          });
+        }
+      });
+      await Promise.all(workers);
+      if (controller.signal.aborted || activeLanguage !== language) return;
       failedLanguage = null;
       retryAttempts = 0;
       if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
@@ -872,6 +893,12 @@
         detail: { language, complete: true }
       }));
     } catch (error) {
+      // A visitor changing languages cancels the old requests without showing
+      // an error or scheduling a retry for the language they just left.
+      if (controller.signal.aborted || error.name === "AbortError") return;
+      // Stop sibling requests as soon as one batch fails; a fresh retry will
+      // start with a new controller and only the still-missing text.
+      controller.abort();
       // Keep successfully translated batches and the selected language. Only
       // the failed batch remains in English; do not reset the entire page.
       const retryable = !error.status || [429, 500, 502, 503, 504].includes(error.status);
@@ -928,6 +955,7 @@
         }));
       }
     } finally {
+      if (activeTranslationController === controller) activeTranslationController = null;
       translating = false;
       if (pendingMutation && activeLanguage !== "en" && failedLanguage !== activeLanguage) {
         pendingMutation = false;
@@ -942,6 +970,7 @@
   function applyLanguage(language) {
     if (!Object.prototype.hasOwnProperty.call(LANGUAGES, language)) return;
     if (activeLanguage !== language) {
+      if (activeTranslationController) activeTranslationController.abort();
       if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
       retryAttempts = 0;
       failedLanguage = null;
@@ -964,6 +993,7 @@
   }
 
   window.addEventListener("gmc:languagewillchange", () => {
+    if (activeTranslationController) activeTranslationController.abort();
     failedLanguage = null;
     if (activeLanguage !== "en") restoreOriginals();
   });
