@@ -123,6 +123,12 @@ export async function onRequestPost({ request, env }) {
   }
 }
 
-export async function onRequestGet() {
-  return json({ service: "GlobalMoneyCalc translation", languages: Object.keys(TARGETS), status: "POST text batches to this endpoint." }, 200);
+export async function onRequestGet({ env }) {
+  const bindingReady = !!(env && env.AI && typeof env.AI.run === "function");
+  return json({
+    service: "GlobalMoneyCalc translation",
+    languages: Object.keys(TARGETS),
+    aiBindingReady: bindingReady,
+    status: bindingReady ? "Workers AI is connected." : "Add a Workers AI binding named AI in the Production environment."
+  }, 200);
 }
