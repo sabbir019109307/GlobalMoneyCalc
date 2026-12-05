@@ -10,7 +10,7 @@
 - [x] ১৬টি public/account পেজে একই ভাষা পছন্দ সংরক্ষণ ও selector sync
 - [x] Supabase `profiles.preferred_language`-এর check constraint ২০টি ভাষা গ্রহণ করে; পুরোনো ভাষার মান অক্ষত রাখা হয়েছে
 - [x] নতুন ১০টি ভাষার জন্য Cloudflare Workers AI on-demand translation code, browser cache, privacy exclusions ও full-page English fallback যুক্ত
-- [x] Cloudflare Pages Production environment-এ Workers AI binding `AI` যুক্ত; সর্বশেষ `main` commit-এর পর Pages deployment সফল। অতিরিক্ত ১০টি ভাষার AI অনুবাদ চালু আছে; এখন ২০টি ভাষা হাতে পরীক্ষা বাকি
+- [x] Cloudflare Pages Production environment-এ Workers AI binding `AI` যুক্ত; translation endpoint আগে `aiBindingReady:true` দিয়ে binding নিশ্চিত করেছে। অতিরিক্ত ১০টি ভাষার AI অনুবাদ কোড আছে; ২০টি ভাষা হাতে পরীক্ষা বাকি। সর্বশেষ GitHub checks/build সফল, তবে GitHub Pages job Cloudflare Pages-এর Production deployment নয়—সর্বশেষ `pages.dev` release Cloudflare Dashboard-এ আলাদা করে নিশ্চিত করতে হবে।
 - [x] মুদ্রা কনভার্টার, বেতন, বাজেট ও সঞ্চয় ক্যালকুলেটর
 - [x] হোমপেজ কনভার্টারে ৫৮টি বাছাই করা মুদ্রা
 - [x] ExchangeRate.dev-এর USD-ভিত্তিক ইন্ডিকেটিভ রেট; ফ্রি/keyless feed ১৫ মিনিট বিলম্বিত
