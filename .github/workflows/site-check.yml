@@ -60,6 +60,7 @@ jobs:
             'sitewide-translation.js',
             'functions/api/translate.js',
             'functions/_middleware.js',
+            'functions/seo-translations.js',
             'functions/[lang]/index.js',
             'functions/[lang]/[[path]].js',
             'CLOUDFLARE-AI-TRANSLATION-SETUP-BN.md',
@@ -95,7 +96,7 @@ jobs:
               if (!selectorLanguages.includes(language)) errors.push(file + ': language selector is missing ' + language);
               if (!contentLanguages.includes(language)) errors.push(file + ': translated page content is missing ' + language);
             }
-            if (!html.includes('lang==="ar"?"rtl":"ltr"')) errors.push(file + ': missing Arabic right-to-left layout handling');
+            if (!html.includes('["ar","ur","fa"].includes(lang)?"rtl":"ltr"')) errors.push(file + ': missing Arabic, Urdu and Persian right-to-left layout handling');
           }
 
           for (const file of required.filter((name) => name.endsWith('.html'))) {
@@ -310,7 +311,49 @@ jobs:
           const localeMiddleware = fs.readFileSync('functions/_middleware.js', 'utf8');
           const localeIndexRoute = fs.readFileSync('functions/[lang]/index.js', 'utf8');
           const localePathRoute = fs.readFileSync('functions/[lang]/[[path]].js', 'utf8');
-          try { new Function(localeMiddleware.replaceAll('export async function', 'async function')); } catch (error) { errors.push('functions/_middleware.js: syntax error: ' + error.message); }
+          try { new Function(localeMiddleware.replace('import { HOME_WORDS } from "./seo-translations.js";', '').replaceAll('export async function', 'async function')); } catch (error) { errors.push('functions/_middleware.js: syntax error: ' + error.message); }
+          const homepageDictionaryMergeAt = home.indexOf('const extraWords=window.GMC_EXTRA_WORDS||{};');
+          const firstHomepageLocalePatchAt = home.indexOf('Object.assign(words.zh');
+          const homepageDictionaryExportAt = home.indexOf('window.GMC_TRANSLATIONS = words;');
+          if (homepageDictionaryMergeAt < 0 || firstHomepageLocalePatchAt < 0 ||
+              !(homepageDictionaryMergeAt < firstHomepageLocalePatchAt && firstHomepageLocalePatchAt < homepageDictionaryExportAt)) {
+            errors.push('index.html: merge extra locale dictionaries before applying their language-specific homepage labels');
+          }
+          const seoTranslations = fs.readFileSync('functions/seo-translations.js', 'utf8');
+          const seoTranslationsSource = seoTranslations.replace('export const HOME_WORDS =', 'const HOME_WORDS =');
+          try { new Function(seoTranslationsSource); } catch (error) { errors.push('functions/seo-translations.js: syntax error: ' + error.message); }
+          const dictionaryPrefix = 'export const HOME_WORDS = ';
+          const dictionaryStart = seoTranslations.indexOf(dictionaryPrefix);
+          const dictionaryRaw = dictionaryStart >= 0
+            ? seoTranslations.slice(dictionaryStart + dictionaryPrefix.length).trim()
+            : '';
+          const dictionaryJson = dictionaryRaw.endsWith(';') ? dictionaryRaw.slice(0, -1) : dictionaryRaw || null;
+          if (!dictionaryJson) errors.push('functions/seo-translations.js: missing HOME_WORDS export');
+          else {
+            try {
+              const homeWords = JSON.parse(dictionaryJson);
+              for (const code of ['en','bn','zh','hi','es','ar','fr','pt','ru','id']) {
+                if (!homeWords[code] || Object.keys(homeWords[code]).length < 120) {
+                  errors.push('functions/seo-translations.js: incomplete homepage dictionary for ' + code);
+                }
+              }
+            } catch (error) { errors.push('functions/seo-translations.js: invalid dictionary JSON: ' + error.message); }
+          }
+          if (!home.includes('if(!window.GMC_ROUTE_PAGE_TITLE)document.title=')) {
+            errors.push('index.html: preserve the localized route title after calculator language initialization');
+          }
+          for (const file of ['about.html', 'contact.html']) {
+            const html = fs.readFileSync(file, 'utf8');
+            if (!html.includes('const contentLanguage=document.querySelector')) {
+              errors.push(file + ': missing English fallback when the requested language has no reviewed static section');
+            }
+            if (!html.includes('document.title=window.GMC_ROUTE_PAGE_TITLE')) {
+              errors.push(file + ': do not overwrite the localized title supplied by Pages middleware');
+            }
+          }
+          if (!localeMiddleware.includes('.on("[data-i18n]"') || !localeMiddleware.includes('HOME_WORDS[contentLanguage]')) {
+            errors.push('functions/_middleware.js: missing server-rendered homepage localization');
+          }
           try { new Function(localeIndexRoute.replaceAll('export async function', 'async function')); } catch (error) { errors.push('functions/[lang]/index.js: syntax error: ' + error.message); }
           try { new Function(localePathRoute.replaceAll('export async function', 'async function')); } catch (error) { errors.push('functions/[lang]/[[path]].js: syntax error: ' + error.message); }
           for (const [name, source] of [['locale index', localeIndexRoute], ['locale path', localePathRoute]]) {
