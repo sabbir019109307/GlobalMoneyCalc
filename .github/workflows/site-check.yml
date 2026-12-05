@@ -171,6 +171,16 @@ jobs:
           if (!accountScript.includes('from("saved_calculations")') || !accountScript.includes('function renderSavedCalculations')) errors.push('Account dashboard: missing cloud saved calculation list');
           if (!fs.readFileSync('account.html', 'utf8').includes('id="savedCalculationsList"')) errors.push('account.html: missing saved calculation list');
           if (!accountTranslations.includes('savedCalculations')) errors.push('account translations: missing saved calculations label');
+          const accountHtml = fs.readFileSync('account.html', 'utf8');
+          if (!/id="signupPassword"[^>]*minlength="12"/.test(accountHtml)) errors.push('account.html: signup password must require at least 12 characters');
+          if (!/id="signupConfirm"[^>]*minlength="12"/.test(accountHtml)) errors.push('account.html: password confirmation must require at least 12 characters');
+          if (!/id="recoveryPassword"[^>]*minlength="12"/.test(accountHtml)) errors.push('account.html: password reset must require at least 12 characters');
+          if (!/id="loginPassword"[^>]*minlength="8"/.test(accountHtml)) errors.push('account.html: preserve the 8-character minimum for existing logins');
+          if ((accountScript.match(/password\.length<12/g) || []).length < 2) errors.push('account.js: signup and password reset must enforce 12 characters');
+          if (!accountTranslations.includes('GMC_PASSWORD_HINTS') || !accountTranslations.includes('passwordHint')) errors.push('account translations: missing 12-character password guidance');
+          for (const code of orderedLanguages) {
+            if (!accountTranslations.includes('"' + code + '":')) errors.push('account translations: missing password guidance for ' + code);
+          }
           if (!home.includes('supabase-config.js') || !home.includes('supabase-js@2.119.2')) errors.push('index.html: missing Supabase browser client setup');
 
           try { new Function(analytics); } catch (error) { errors.push('analytics.js: syntax error: ' + error.message); }
