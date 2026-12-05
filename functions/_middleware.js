@@ -50,6 +50,52 @@ const PAGE_DESCRIPTIONS_BN = {
   "/monthly-budget-guide":"মাসিক আয়, বাসা, খাবার, যাতায়াত ও অন্যান্য খরচ সাজিয়ে বাজেট করার নিয়ম জানুন।",
   "/savings-calculator-guide":"মাসিক জমা, চক্রবৃদ্ধি বৃদ্ধির অনুমান, ফি ও সঞ্চয়ের হিসাবের সীমাবদ্ধতা বুঝুন।"
 };
+const AUXILIARY_DESCRIPTIONS = {
+  "/about": [
+    "Learn about GlobalMoneyCalc and its free currency, salary, budget and savings tools for everyday money planning.",
+    "GlobalMoneyCalc এবং দৈনন্দিন অর্থের পরিকল্পনায় মুদ্রা, বেতন, বাজেট ও সঞ্চয়ের বিনামূল্যের টুল সম্পর্কে জানুন।",
+    "تعرّف على GlobalMoneyCalc وأدواته المجانية للعملات والرواتب والميزانية والادخار للتخطيط المالي اليومي.",
+    "了解 GlobalMoneyCalc 提供的免费货币、工资、预算和储蓄工具，帮助您安排日常财务计划、查看使用说明并理解估算结果。",
+    "GlobalMoneyCalc के बारे में जानें और रोज़मर्रा की वित्तीय योजना के लिए इसके मुफ्त मुद्रा, वेतन, बजट और बचत टूल समझें।",
+    "Conoce GlobalMoneyCalc y sus herramientas gratuitas de divisas, salario, presupuesto y ahorro para planificar tus finanzas diarias.",
+    "Découvrez GlobalMoneyCalc et ses outils gratuits de devises, salaire, budget et épargne pour organiser vos finances au quotidien.",
+    "Conheça o GlobalMoneyCalc e as ferramentas gratuitas de câmbio, salário, orçamento e poupança para o planeamento financeiro diário.",
+    "Узнайте о GlobalMoneyCalc и его бесплатных инструментах для валют, зарплаты, бюджета и накоплений для повседневного планирования.",
+    "GlobalMoneyCalc اور روزمرہ مالی منصوبہ بندی کے لیے اس کے مفت کرنسی، تنخواہ، بجٹ اور بچت کے ٹولز کے بارے میں جانیں۔",
+    "Kenali GlobalMoneyCalc dan alat gratis untuk mata uang, gaji, anggaran, serta tabungan guna membantu perencanaan keuangan harian.",
+    "Erfahren Sie mehr über GlobalMoneyCalc und kostenlose Rechner für Währungen, Gehalt, Budget und Sparziele im Alltag.",
+    "GlobalMoneyCalcの無料通貨・給与・予算・貯蓄ツールが、日々のお金の計画にどう役立つかをご紹介します。各ツールの使い方と計算の前提も確認できます。",
+    "GlobalMoneyCalc의 무료 환율, 급여, 예산 및 저축 도구가 일상적인 자금 계획에 어떻게 도움이 되는지 알아보세요.",
+    "GlobalMoneyCalc'in ücretsiz döviz, maaş, bütçe ve tasarruf araçlarının günlük para planlamasına nasıl yardımcı olduğunu öğrenin.",
+    "Tìm hiểu GlobalMoneyCalc và các công cụ miễn phí về tiền tệ, lương, ngân sách, tiết kiệm cho kế hoạch tài chính hằng ngày.",
+    "با GlobalMoneyCalc و ابزارهای رایگان ارز، حقوق، بودجه و پس‌انداز آن برای برنامه‌ریزی مالی روزمره آشنا شوید.",
+    "Fahamu GlobalMoneyCalc na zana zake za bure za sarafu, mshahara, bajeti na akiba kwa mipango ya fedha ya kila siku.",
+    "รู้จัก GlobalMoneyCalc และเครื่องมือฟรีด้านสกุลเงิน เงินเดือน งบประมาณ และเงินออม สำหรับการวางแผนการเงินประจำวัน",
+    "Scopri GlobalMoneyCalc e gli strumenti gratuiti per valute, stipendio, budget e risparmio nella pianificazione quotidiana."
+  ],
+  "/contact": [
+    "Contact GlobalMoneyCalc with calculator questions, error reports, privacy requests or advertising and sponsorship proposals.",
+    "ক্যালকুলেটর বিষয়ে প্রশ্ন, ভুলের প্রতিবেদন, গোপনীয়তার অনুরোধ অথবা বিজ্ঞাপন ও স্পনসরশিপের প্রস্তাব পাঠাতে যোগাযোগ করুন।",
+    "تواصل مع GlobalMoneyCalc لطرح أسئلة عن الحاسبات أو الإبلاغ عن الأخطاء أو طلبات الخصوصية أو مقترحات الإعلان والرعاية.",
+    "如有计算器问题、错误反馈、隐私请求或广告与赞助合作建议，请联系 GlobalMoneyCalc。请提供相关页面信息，我们会查看您的需求。",
+    "कैलकुलेटर संबंधी प्रश्नों, त्रुटि रिपोर्ट, गोपनीयता अनुरोध या विज्ञापन और प्रायोजन प्रस्तावों के लिए GlobalMoneyCalc से संपर्क करें।",
+    "Contacta con GlobalMoneyCalc para dudas sobre calculadoras, errores, privacidad o propuestas de publicidad y patrocinio.",
+    "Contactez GlobalMoneyCalc pour toute question sur les calculateurs, un signalement d’erreur, une demande de confidentialité ou un partenariat.",
+    "Contacte o GlobalMoneyCalc para dúvidas sobre calculadoras, erros, privacidade ou propostas de publicidade e patrocínio.",
+    "Свяжитесь с GlobalMoneyCalc по вопросам калькуляторов, сообщениям об ошибках, конфиденциальности, рекламе или спонсорству.",
+    "کیلکولیٹر کے سوالات، غلطیوں کی اطلاع، رازداری کی درخواستوں یا اشتہارات اور اسپانسرشپ کی تجاویز کے لیے GlobalMoneyCalc سے رابطہ کریں۔",
+    "Hubungi GlobalMoneyCalc untuk pertanyaan kalkulator, laporan kesalahan, permintaan privasi, atau usulan iklan dan sponsor.",
+    "Kontaktieren Sie GlobalMoneyCalc bei Fragen zu Rechnern, Fehlermeldungen, Datenschutzanfragen sowie Werbe- und Sponsoringvorschlägen.",
+    "計算ツールへの質問、エラー報告、プライバシーに関する依頼、広告やスポンサーの提案はGlobalMoneyCalcへご連絡ください。お問い合わせ内容を具体的にお知らせください。",
+    "계산기 문의, 오류 신고, 개인정보 요청 또는 광고 및 후원 제안은 GlobalMoneyCalc에 문의하세요. 문의 내용을 자세히 보내주시면 확인에 도움이 됩니다.",
+    "Hesaplayıcı soruları, hata bildirimleri, gizlilik talepleri veya reklam ve sponsorluk önerileri için GlobalMoneyCalc ile iletişime geçin.",
+    "Contactez GlobalMoneyCalc pour vos questions sur les outils, les erreurs, la confidentialité ou les propositions publicitaires et de sponsoring.",
+    "برای پرسش درباره ماشین‌حساب‌ها، گزارش خطا، درخواست‌های حریم خصوصی یا پیشنهاد تبلیغات و حمایت مالی با GlobalMoneyCalc تماس بگیرید.",
+    "Wasiliana na GlobalMoneyCalc kuhusu maswali ya vikokotoo, taarifa za hitilafu, faragha au mapendekezo ya matangazo na udhamini.",
+    "ติดต่อ GlobalMoneyCalc หากมีคำถามเกี่ยวกับเครื่องคำนวณ แจ้งข้อผิดพลาด ขอข้อมูลความเป็นส่วนตัว หรือเสนอความร่วมมือด้านโฆษณาและผู้สนับสนุน",
+    "Contatta GlobalMoneyCalc per domande sui calcolatori, segnalazioni di errori, richieste sulla privacy o proposte pubblicitarie e di sponsorizzazione."
+  ]
+};
 function titleForPage(pagePath, language, labelIndex) {
   if (labelIndex !== undefined) return (PAGE_LABELS[language] || PAGE_LABELS.en)[labelIndex];
   const titles = AUXILIARY_TITLES[pagePath];
@@ -57,6 +103,8 @@ function titleForPage(pagePath, language, labelIndex) {
 }
 function descriptionForPage(pagePath, language) {
   if (pagePath === "/") return DESCRIPTIONS[language] || DESCRIPTIONS.en;
+  const localized = AUXILIARY_DESCRIPTIONS[pagePath];
+  if (localized) return localized[Array.from(LANGUAGES).indexOf(language)] || localized[0];
   if (language === "bn" && PAGE_DESCRIPTIONS_BN[pagePath]) return PAGE_DESCRIPTIONS_BN[pagePath];
   return PAGE_DESCRIPTIONS_EN[pagePath] || DESCRIPTIONS[language] || DESCRIPTIONS.en;
 }
