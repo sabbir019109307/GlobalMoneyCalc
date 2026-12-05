@@ -84,10 +84,10 @@ Production Workers AI binding `AI` ইতিমধ্যে যুক্ত এ�
 
 ## 5. বিজ্ঞাপন ও sponsor — অ্যাকাউন্ট মালিকের কাজ বাকি
 
-- [x] Google AdSense loader script publisher `pub-3067558202989023`-সহ সাইটের পেজে যুক্ত; `ads.txt` publisher record-ও আছে। Google dashboard-এ সাইট Under review। কোড থাকা মানেই অনুমোদন বা বিজ্ঞাপন পরিবেশন শুরু নয়।
+- [x] Google AdSense loader script publisher `pub-3067558202989023`-সহ সাইটের পেজে যুক্ত; `ads.txt` publisher record-ও আছে। কোড থাকা মানেই অনুমোদন বা বিজ্ঞাপন পরিবেশন শুরু নয়; বর্তমান status AdSense Dashboard-এ যাচাই করতে হবে।
 - [x] AdSense account ও publisher ID সেট করা হয়েছে; সাইট Google-এর review-এ আছে। চূড়ান্ত approval Google-এর সিদ্ধান্ত।
-- [ ] AdSense sign-up URL-এ path দেওয়া যায় না; standard domain প্রয়োজন। Cloudflare Pages-এর `pages.dev` shared subdomain ব্যবহার করা হচ্ছে; বিজ্ঞাপন সেবার eligibility আলাদা করে যাচাই করতে হবে। Google-এর URL rules দেখুন: https://support.google.com/adsense/answer/2784438
-- [ ] ফ্রি Cloudflare Pages ঠিকানা একটি shared `pages.dev` subdomain। AdSense-এর বর্তমান site/domain eligibility নিয়মে এটি গ্রহণযোগ্য কি না Google-এর account থেকে যাচাই করতে হবে; অনুমোদন নিশ্চিত নয় এবং এখনো কোনো domain কেনা হয়নি।
+- [ ] Google AdSense-এর URL নিয়মে সাধারণ subdomain কেবল Blogger-এর মতো host partner-এর ক্ষেত্রে গ্রহণ করা হয়। `globalmoneycalc.pages.dev` Cloudflare-এর shared subdomain, Google-এর তালিকাভুক্ত host-partner address নয়; তাই এই ঠিকানায় AdSense eligibility নিয়ে ঝুঁকি আছে। AdSense চালাতে চাইলে নিজের registered domain প্রয়োজন হতে পারে। Google-এর নিয়ম: https://support.google.com/adsense/answer/2784438
+- [ ] AdSense Dashboard → Sites-এ GlobalMoneyCalc-এর বর্তমান status দেখুন। `Ready` না হওয়া পর্যন্ত বিজ্ঞাপন পরিবেশন শুরু হয়েছে ধরে নেবেন না: https://support.google.com/adsense/answer/12170222
 - [ ] Site ownership verification ও Google policy review শেষে Ready status না পাওয়া পর্যন্ত বিজ্ঞাপন দেখানো যাবে না: https://support.google.com/adsense/answer/12169212
 - [x] About Us (`about.html`) ও Contact Us (`contact.html`) পেজ তৈরি এবং হোমপেজের footer-এ লিংক যোগ করা হয়েছে।
 - [x] Sponsor যোগাযোগের জন্য `globalmoneycalc@gmail.com` এবং mailto inquiry form আছে; form ইমেইল অ্যাপ খোলে, visitor-কে Send চাপতে হয়; ওয়েবসাইটে বার্তা সংরক্ষণ হয় না। [ ] Sponsor-দের কাছে বাস্তব outreach করা বাকি।
@@ -105,7 +105,7 @@ Production Workers AI binding `AI` ইতিমধ্যে যুক্ত এ�
 - [ ] `supabase_admin` creator role-এর default privilege আলাদা; এই সংযোগে role membership না থাকায় তা পরিবর্তন করা যায়নি। ওই role দিয়ে নতুন public object তৈরির আগে owner-level permission দিয়ে আলাদা যাচাই প্রয়োজন।
 - [x] Supabase Auth password পরিচালনা করে; public source-এ service_role/secret key নেই।
 - [x] API key বা private secret public JavaScript-এ রাখা হয়নি।
-- [ ] Supabase Auth-এর leaked-password protection চালু করুন; Security Advisor-এ এটি এখনো disabled warning হিসেবে আছে: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection
+- [ ] Supabase Auth leaked-password protection বন্ধ। এই project Free plan-এ; Supabase-এর বর্তমান নিয়মে HaveIBeenPwned password checking শুধু Pro ও তার উপরের plan-এ পাওয়া যায়। তাই upgrade ছাড়া এই warning দূর করা যাবে না। Free plan-এ Auth → Sign In / Providers → Email থেকে minimum password length কমপক্ষে 12 এবং uppercase, lowercase, digit ও symbol requirement সেট করুন। Docs: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection
 - [x] GA4 consent flow ও Privacy Policy disclosure প্রস্তুত; Measurement ID configured এবং visitor consent ছাড়া Analytics চালু হয় না।
 - [x] Google Analytics Property/Web stream তৈরি এবং Measurement ID `G-EG7C8SGNNW` যুক্ত আছে; Realtime test বাকি।
 - [x] Google Search Console ownership verified এবং `sitemap.xml` জমা দেওয়া হয়েছে; নতুন guide page indexing request বাকি।
@@ -115,7 +115,7 @@ Production Workers AI binding `AI` ইতিমধ্যে যুক্ত এ�
 ## 7. মালিকের সিদ্ধান্ত ছাড়া করা হয়নি
 
 - Custom domain কেনা বা DNS পরিবর্তন (মালিকের সিদ্ধান্ত)
-- AdSense approval/Ready status Google-এর সিদ্ধান্ত; account ও publisher code ইতিমধ্যে configured
+- AdSense-এর `Ready` approval Google-এর সিদ্ধান্ত; AdSense code ও publisher ID যুক্ত। `pages.dev`-এর বদলে নিজের domain লাগতে পারে.
 - নিজের ইমেইলে end-to-end sign-up, confirmation, password reset এবং custom SMTP test
 - Sponsor outreach শুরু করা এবং প্রস্তাবিত বিজ্ঞাপনের মূল্য/সময় নির্ধারণ
 - GA4 Realtime test করা এবং প্রয়োজনীয় নতুন guide পেজের indexing request করা
