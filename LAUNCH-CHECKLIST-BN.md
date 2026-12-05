@@ -23,6 +23,7 @@
 - [x] হোমপেজ ও চার্ট একই browser cache ভাগ করে, তাই পেজ বদলালে অপ্রয়োজনীয় duplicate API call কমে
 - [x] রেট পর্যবেক্ষণের সময়, market session এবং provider attribution link
 - [x] Rate methodology, Guides, Privacy Policy, Terms, Advertise এবং ১০ ভাষার 404 পেজ
+- [x] পাঁচটি প্রধান guide article-এ মৌলিক ব্যবহারিক নির্দেশনা, worked example, limitations, FAQ; Article structured data-তে dateModified এবং sitemap lastmod ৫ ডিসেম্বর ২০২৬
 - [x] সব public page-এ ২০ ভাষার selector, পছন্দ সংরক্ষণ ও RTL support
 - [x] account.html-এ Supabase email Auth এবং cloud personal finance dashboard
 - [x] প্রতিটি পেজের একেবারে উপরে চলমান স্থানীয় তারিখ/সময়; নিচে SABBIR AHMED TAHIR credit
@@ -86,12 +87,15 @@ Production Workers AI binding `AI` ইতিমধ্যে যুক্ত এ�
 ## 5. বিজ্ঞাপন ও sponsor — অ্যাকাউন্ট মালিকের কাজ বাকি
 
 - [x] Google AdSense loader script publisher `pub-3067558202989023`-সহ সাইটের পেজে যুক্ত; `ads.txt` publisher record-ও আছে। কোড থাকা মানেই অনুমোদন বা বিজ্ঞাপন পরিবেশন শুরু নয়; বর্তমান status AdSense Dashboard-এ যাচাই করতে হবে।
-- [x] AdSense account ও publisher ID সেট করা হয়েছে; সাইট Google-এর review-এ আছে। চূড়ান্ত approval Google-এর সিদ্ধান্ত।
+- [x] AdSense আবেদন ২৯ নভেম্বর ২০২৬-এ review-তে জমা দেওয়া হয়েছিল; ৪ ডিসেম্বর ২০২৬-এ Google-এর “Action needed” ইমেইল এসেছে। ইমেইলে নির্দিষ্ট কারণ নেই—Dashboard-এর Review your application অংশে সুনির্দিষ্ট সংশোধন দেখতে হবে।
 - [ ] Google AdSense-এর URL নিয়মে সাধারণ subdomain কেবল Blogger-এর মতো host partner-এর ক্ষেত্রে গ্রহণ করা হয়। `globalmoneycalc.pages.dev` Cloudflare-এর shared subdomain, Google-এর তালিকাভুক্ত host-partner address নয়; তাই এই ঠিকানায় AdSense eligibility নিয়ে ঝুঁকি আছে। AdSense চালাতে চাইলে নিজের registered domain প্রয়োজন হতে পারে। Google-এর নিয়ম: https://support.google.com/adsense/answer/2784438
-- [ ] AdSense Dashboard → Sites-এ GlobalMoneyCalc-এর বর্তমান status দেখুন। `Ready` না হওয়া পর্যন্ত বিজ্ঞাপন পরিবেশন শুরু হয়েছে ধরে নেবেন না: https://support.google.com/adsense/answer/12170222
-- [ ] Site ownership verification ও Google policy review শেষে Ready status না পাওয়া পর্যন্ত বিজ্ঞাপন দেখানো যাবে না: https://support.google.com/adsense/answer/12169212
+- [ ] AdSense Dashboard → Sites / Review your application-এ GlobalMoneyCalc-এর `Needs attention` নির্দেশনা খুলে সুনির্দিষ্ট সংশোধন সম্পন্ন করুন। `Ready` না হওয়া পর্যন্ত বিজ্ঞাপন চলছে ধরে নেবেন না: https://adsense.google.com/adsense/
+- [ ] Google-এর review শেষ করে AdSense status `Ready` হওয়া বাকি; code বা `ads.txt` থাকা মানেই approval নয়: https://support.google.com/adsense/answer/12169212
 - [x] About Us (`about.html`) ও Contact Us (`contact.html`) পেজ তৈরি এবং হোমপেজের footer-এ লিংক যোগ করা হয়েছে।
-- [x] Sponsor যোগাযোগের জন্য `globalmoneycalc@gmail.com` এবং mailto inquiry form আছে; form ইমেইল অ্যাপ খোলে, visitor-কে Send চাপতে হয়; ওয়েবসাইটে বার্তা সংরক্ষণ হয় না। [ ] Sponsor-দের কাছে বাস্তব outreach করা বাকি।
+- [x] Sponsor যোগাযোগের জন্য `globalmoneycalc@gmail.com` এবং mailto inquiry form আছে; form ইমেইল অ্যাপ খোলে, visitor-কে Send চাপতে হয়; ওয়েবসাইটে বার্তা সংরক্ষণ হয় না।
+- [x] প্রথম দফার publisher/partnership outreach ইমেইল পাঠানো হয়েছে; উত্তর, eligibility ও advertiser approval এখনো অপেক্ষমাণ।
+- [ ] Awin জানিয়েছে Bangladesh/Kuwait-এর local programme নেই, তবে ROW (Rest of World) global advertiser programme-এ আবেদন করা যায়; Primary Region নিজের প্রধান audience/activity অনুযায়ী সঠিকভাবে বেছে নিতে হবে।
+- [ ] TradeDoubler site verification এবং CJ publisher account/email confirmation-এর চূড়ান্ত অবস্থা নিজ নিজ dashboard-এ যাচাই করুন; স্বয়ংক্রিয় ইমেইল বা account-change notice approval-এর প্রমাণ নয়।
 - [ ] বাস্তব analytics ছাড়া visitor, traffic বা earnings-এর সংখ্যা sponsor-কে জানাবেন না।
 
 ## 6. Privacy ও security
@@ -116,10 +120,10 @@ Production Workers AI binding `AI` ইতিমধ্যে যুক্ত এ�
 ## 7. মালিকের সিদ্ধান্ত ছাড়া করা হয়নি
 
 - Custom domain কেনা বা DNS পরিবর্তন (মালিকের সিদ্ধান্ত)
-- AdSense-এর `Ready` approval Google-এর সিদ্ধান্ত; AdSense code ও publisher ID যুক্ত। `pages.dev`-এর বদলে নিজের domain লাগতে পারে.
+- AdSense dashboard-এর ৪ ডিসেম্বরের action-needed নির্দেশনা সংশোধন এবং `Ready` approval-এর জন্য Google-এর সিদ্ধান্ত অপেক্ষা; own domain কেনা মালিকের সিদ্ধান্ত
 - নিজের ইমেইলে end-to-end sign-up, confirmation, password reset এবং custom SMTP test
-- Sponsor outreach শুরু করা এবং প্রস্তাবিত বিজ্ঞাপনের মূল্য/সময় নির্ধারণ
-- GA4 Realtime test করা এবং প্রয়োজনীয় নতুন guide পেজের indexing request করা
+- Awin-এ ROW advertiser-এ আবেদন, TradeDoubler/CJ account status যাচাই, sponsor replies follow-up এবং কোনো rate/price বা contract গ্রহণের আগে নিজে অনুমোদন
+- GA4 Realtime test করা এবং পাঁচটি আপডেট হওয়া guide page-এর indexing request করা
 
 এসবের জন্য আপনার নিজের account, অনুমোদন বা সিদ্ধান্ত প্রয়োজন।
 
