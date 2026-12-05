@@ -333,7 +333,7 @@ jobs:
           }
           for (const file of ['about.html', 'contact.html']) {
             const html = fs.readFileSync(file, 'utf8');
-            const h1Count = [...html.matchAll(/<h1\\b/gi)].length;
+            const h1Count = [...html.matchAll(/<h1\b/gi)].length;
             if (h1Count !== 1) errors.push(file + ': expected exactly one H1 heading, found ' + h1Count);
           }
           for (const file of required.filter((name) => name.endsWith('.html'))) {
