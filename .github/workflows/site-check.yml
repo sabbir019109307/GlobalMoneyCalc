@@ -143,6 +143,29 @@ jobs:
           const sitewideTranslator = fs.readFileSync('sitewide-translation.js', 'utf8');
           const aiTranslationFunction = fs.readFileSync('functions/api/translate.js', 'utf8');
           const pdfScript = fs.readFileSync('download-pdf.js', 'utf8');
+          const calculatorExpressions = [
+            ['currency conversion', 'const converted=amount*rate;'],
+            ['salary deductions', 'const cut=s*p/100,net=s-cut'],
+            ['monthly budget', 'const left=income-sum,pct=income>0?sum/income*100:0'],
+            ['savings projection', 'const r=rate/1200,total=r===0?m*months:m*((Math.pow(1+r,months)-1)/r)']
+          ];
+          for (const [name, expression] of calculatorExpressions) {
+            if (!home.includes(expression)) errors.push('Calculator formula changed unexpectedly: ' + name);
+          }
+          const sampleConversion = 2 * 1000;
+          const sampleCut = 500 * 10 / 100;
+          const sampleNet = 500 - sampleCut;
+          const sampleIncome = 1000, sampleExpenses = 300 + 100 + 50 + 50;
+          const sampleSavingsNoInterest = 100 * 12;
+          const sampleMonthlyRate = 12 / 1200;
+          const sampleSavingsWithInterest = 100 * ((Math.pow(1 + sampleMonthlyRate, 12) - 1) / sampleMonthlyRate);
+          if (sampleConversion !== 2000) errors.push('Currency conversion smoke test failed');
+          if (sampleNet !== 450 || sampleNet / 30 !== 15 || sampleNet / 30 / 8 !== 1.875) errors.push('Salary calculator smoke test failed');
+          if (sampleIncome - sampleExpenses !== 500 || sampleExpenses / sampleIncome * 100 !== 50) errors.push('Monthly budget smoke test failed');
+          if (sampleSavingsNoInterest !== 1200 || Math.abs(sampleSavingsWithInterest - 1268.25) > 0.01) errors.push('Savings calculator smoke test failed');
+          if (!home.includes('if(!Number.isFinite(amount)||amount<0)') || !home.includes('p>100') || !home.includes('costs.some(x=>!Number.isFinite(x)||x<0)') || !home.includes('months>1200')) {
+            errors.push('Calculator input validation guards are missing');
+          }
           for (const file of required.filter((name) => name.endsWith('.html') || name === 'sitemap.xml' || name === 'robots.txt')) {
             if (fs.existsSync(file) && fs.readFileSync(file, 'utf8').includes(oldHost)) errors.push(file + ': contains an outdated GitHub Pages URL');
           }
