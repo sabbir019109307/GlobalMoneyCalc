@@ -22,6 +22,14 @@ const today = () => { const d=new Date(); return [d.getFullYear(),String(d.getMo
 const monthNow = () => today().slice(0,7);
 const monthStart = (month) => month + "-01";
 const nextMonth = (month) => { const [y,m]=month.split("-").map(Number); const d=new Date(y,m,1); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01"; };
+function meetsPasswordPolicy(value){
+  return typeof value === "string" &&
+    value.length >= 12 &&
+    /[A-Z]/.test(value) &&
+    /[a-z]/.test(value) &&
+    /[0-9]/.test(value) &&
+    /[^A-Za-z0-9\\s]/.test(value);
+}
 const number = (value) => Number(String(value ?? "").trim());
 const money = (value,currency) => new Intl.NumberFormat(LOCALES[lang]||"en-US",{maximumFractionDigits:2}).format(Number(value)||0)+" "+currency;
 const safeText = (node,value) => { node.textContent = value == null ? "" : String(value); };
@@ -353,7 +361,7 @@ async function signUp(event){
   event.preventDefault();clearStatus();const form=$("signupForm");setBusy(form,true);
   try{
     const name=$("signupName").value.trim(),email=$("signupEmail").value.trim(),password=$("signupPassword").value,confirm=$("signupConfirm").value;
-    if(password.length<8)throw new Error(t("passTooShort")||"Password must be at least 8 characters.");
+    if(!meetsPasswordPolicy(password))throw new Error(t("passTooShort")||"Use at least 12 characters with uppercase and lowercase letters, a number, and a symbol.");
     if(password!==confirm)throw new Error(t("passwordMismatch")||"Passwords do not match.");
     const redirectTo=new URL("account.html",window.location.href).toString();
     const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:redirectTo}});
@@ -383,7 +391,7 @@ async function sendReset(){
 }
 async function updatePassword(event){
   event.preventDefault();const password=$("recoveryPassword").value;
-  if(password.length<8){showStatus(t("passTooShort"),"error");return;}
+  if(!meetsPasswordPolicy(password)){showStatus(t("passTooShort"),"error");return;}
   try{
     const {error}=await supabase.auth.updateUser({password});
     if(error)throw error;
