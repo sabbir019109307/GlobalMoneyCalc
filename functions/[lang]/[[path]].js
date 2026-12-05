@@ -11,7 +11,12 @@ function sourcePath(parts) {
 
 export async function onRequest(context) {
   const language = context.params.lang;
-  if (!SUPPORTED.has(language)) return new Response("Not found", { status: 404 });
+  if (!SUPPORTED.has(language)) {
+    if (!context.env || !context.env.ASSETS || typeof context.env.ASSETS.fetch !== "function") {
+      return new Response("The static asset binding is not available.", { status: 503 });
+    }
+    return context.env.ASSETS.fetch(context.request);
+  }
   const requestUrl = new URL(context.request.url);
   const path = sourcePath(context.params.path);
   if (language === "en") {

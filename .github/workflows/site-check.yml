@@ -313,6 +313,10 @@ jobs:
           try { new Function(localeMiddleware.replaceAll('export async function', 'async function')); } catch (error) { errors.push('functions/_middleware.js: syntax error: ' + error.message); }
           try { new Function(localeIndexRoute.replaceAll('export async function', 'async function')); } catch (error) { errors.push('functions/[lang]/index.js: syntax error: ' + error.message); }
           try { new Function(localePathRoute.replaceAll('export async function', 'async function')); } catch (error) { errors.push('functions/[lang]/[[path]].js: syntax error: ' + error.message); }
+          for (const [name, source] of [['locale index', localeIndexRoute], ['locale path', localePathRoute]]) {
+            if (!source.includes('if (!SUPPORTED.has(language))')) errors.push(name + ': missing unsupported locale guard');
+            if (!source.includes('return context.env.ASSETS.fetch(context.request)')) errors.push(name + ': non-locale root paths must fall back to the static asset binding');
+          }
           for (const token of ['hreflang', 'x-default', 'GMC_ROUTE_LANGUAGE', 'localStorage.setItem', 'ASSETS']) {
             if (!localeMiddleware.includes(token) && !localeIndexRoute.includes(token) && !localePathRoute.includes(token)) {
               errors.push('Localized routing: missing required implementation token ' + token);
