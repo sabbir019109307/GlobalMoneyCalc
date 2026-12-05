@@ -50,15 +50,15 @@ function navigationScript(language) {
   const languages = JSON.stringify(Array.from(LANGUAGES));
   const lang = JSON.stringify(language);
   return "<script>(function(){var supported=" + languages + ";var routeLanguage=" + lang + ";window.GMC_ROUTE_LANGUAGE=routeLanguage;" +
-    "if(routeLanguage!==\\"en\\"){try{localStorage.setItem(\\"gmc_language\\",routeLanguage);}catch(_){}}" +
-    "document.addEventListener(\\"change\\",function(event){var selector=event.target;if(!selector||selector.id!==\\"languageSelect\\")return;" +
-    "var next=selector.value;if(supported.indexOf(next)<0)return;var parts=location.pathname.split(\\"/\\").filter(Boolean);" +
-    "if(parts.length&&supported.indexOf(parts[0])>=0)parts.shift();var page=\\"/\\"+parts.join(\\"/\\");" +
-    "page=page.replace(/\\/index\\.html$/,\\"\\").replace(/\\.html$/,\\"\\");if(page===\\"/index\\"||page===\\"\\")page=\\"/\\";" +
-    "var target=next===\\"en\\"?page:\\"/\\"+next+(page===\\"/\\"?\\"/\\":page);" +
-    "var current=location.pathname.replace(/\\/+$/,\\"\\")||\\"/\\";var normalized=target.replace(/\\/+$/,\\"\\")||\\"/\\";" +
+    "if(routeLanguage!==\"en\"){try{localStorage.setItem(\"gmc_language\",routeLanguage);}catch(_){}}" +
+    "document.addEventListener(\"change\",function(event){var selector=event.target;if(!selector||selector.id!==\"languageSelect\")return;" +
+    "var next=selector.value;if(supported.indexOf(next)<0)return;var parts=location.pathname.split(\"/\").filter(Boolean);" +
+    "if(parts.length&&supported.indexOf(parts[0])>=0)parts.shift();var page=\"/\"+parts.join(\"/\");" +
+    "page=page.replace(/\\/index\\.html$/,\"\").replace(/\\.html$/,\"\");if(page===\"/index\"||page===\"\")page=\"/\";" +
+    "var target=next===\"en\"?page:\"/\"+next+(page===\"/\"?\"/\":page);" +
+    "var current=location.pathname.replace(/\\/+$/,\"\")||\"/\";var normalized=target.replace(/\\/+$/,\"\")||\"/\";" +
     "if(current===normalized)return;event.preventDefault();event.stopImmediatePropagation();" +
-    "try{localStorage.setItem(\\"gmc_language\\",next);}catch(_){}location.assign(target+location.search+location.hash);" +
+    "try{localStorage.setItem(\"gmc_language\",next);}catch(_){}location.assign(target+location.search+location.hash);" +
     "},true);})();</script>";
 }
 
