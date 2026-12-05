@@ -29,7 +29,7 @@
 - [x] প্রতিটি পেজের একেবারে উপরে চলমান স্থানীয় তারিখ/সময়; নিচে SABBIR AHMED TAHIR credit
 - [x] robots.txt, sitemap.xml (currency-rates page-সহ), favicon
 - [x] GA4 Measurement ID সেট করা আছে; visitor অনুমতি দিলে তবেই Analytics লোড হয়
-- [x] GA4 চালু হলে Allow/Reject consent banner; Reject করলে Google tag লোড হয় না
+- [x] GA4 consent banner-এ Allow/Reject বিকল্প; visitor অনুমতি না দিলে Google tag লোড হয় না এবং privacy consent copy সব ২০টি ভাষায় আছে
 - [x] Privacy Policy পেজে analytics preference পরিবর্তনের ব্যবস্থা
 - [x] GitHub Actions-এ প্রয়োজনীয় পেজ, local links, metadata, JavaScript syntax ও sitemap validation
 - [x] CI-তে currency conversion, salary, monthly budget ও savings-এর নমুনা অঙ্কের smoke test এবং input validation guard পরীক্ষা
