@@ -26,6 +26,7 @@
 - [x] পাঁচটি প্রধান গাইড পেজে ৫০০–৬০০ শব্দের মৌলিক ব্যবহারিক নির্দেশনা, উদাহরণ, সীমাবদ্ধতা ও FAQ; Article structured data এবং dateModified হালনাগাদ
 - [x] সব public page-এ ২০ ভাষার selector, পছন্দ সংরক্ষণ ও RTL support
 - [x] account.html-এ Supabase email Auth এবং cloud personal finance dashboard
+- [x] Account signup ও password recovery ফর্মে ১২ অক্ষরের ন্যূনতম নিয়ম এবং বড়/ছোট হাতের অক্ষর, সংখ্যা ও Supabase-সমর্থিত symbol validation যোগ করা হয়েছে; বিদ্যমান ব্যবহারকারীর login-এ নতুন নিয়ম বাধ্যতামূলক করা হয়নি
 - [x] প্রতিটি পেজের একেবারে উপরে চলমান স্থানীয় তারিখ/সময়; নিচে SABBIR AHMED TAHIR credit
 - [x] robots.txt, sitemap.xml (currency-rates page-সহ), favicon
 - [x] GA4 Measurement ID সেট করা আছে; visitor অনুমতি দিলে তবেই Analytics লোড হয়
@@ -129,11 +130,11 @@ Production Workers AI binding `AI` ইতিমধ্যে যুক্ত এ�
 
 
 ## 8. Analytics ও Search Console সেটআপ
-বাংলা নির্দেশনা:
+বাংলা নির্দেশনা: [ANALYTICS-SETUP-BN.md](ANALYTICS-SETUP-BN.md)। GA4 Measurement ID `G-EG7C8SGNNW` যুক্ত এবং Search Console ownership verified; GA4 Realtime test ও পাঁচটি guide page-এর indexing request বাকি।
 
 ## 9. Supabase Account — শেষ owner setup
 
-কোড ও ডাটাবেসের সংযোগ তৈরি করা হয়েছে। Saved calculations cloud sync
+কোড ও ডাটাবেসের সংযোগ তৈরি করা হয়েছে। Saved calculations cloud sync, account dashboard display এবং per-user RLS policy যোগ করা হয়েছে। Supabase Auth-এর Site URL ও Redirect URL ইতিমধ্যে configured; এখন custom SMTP এবং email confirmation/password recovery-এর end-to-end পরীক্ষা বাকি।
 
 Site URL হিসেবে `https://globalmoneycalc.pages.dev/` এবং Redirect URLs হিসেবে `https://globalmoneycalc.pages.dev/account.html` ও `https://globalmoneycalc.pages.dev/account.html?reset=1` আগেই যোগ করা হয়েছে। [Supabase URL Configuration খুলুন](https://supabase.com/dashboard/project/zppdlookfubyhezgwrjf/auth/url-configuration) — প্রয়োজন হলে বর্তমান মান দেখে নিন.
 
