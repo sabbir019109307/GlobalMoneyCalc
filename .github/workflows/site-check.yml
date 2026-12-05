@@ -338,6 +338,18 @@ jobs:
               }
             } catch (error) { errors.push('functions/seo-translations.js: invalid dictionary JSON: ' + error.message); }
           }
+          if (!home.includes('if(!window.GMC_ROUTE_PAGE_TITLE)document.title=')) {
+            errors.push('index.html: preserve the localized route title after calculator language initialization');
+          }
+          for (const file of ['about.html', 'contact.html']) {
+            const html = fs.readFileSync(file, 'utf8');
+            if (!html.includes('const contentLanguage=document.querySelector')) {
+              errors.push(file + ': missing English fallback when the requested language has no reviewed static section');
+            }
+            if (!html.includes('document.title=window.GMC_ROUTE_PAGE_TITLE')) {
+              errors.push(file + ': do not overwrite the localized title supplied by Pages middleware');
+            }
+          }
           if (!localeMiddleware.includes('.on("[data-i18n]"') || !localeMiddleware.includes('HOME_WORDS[contentLanguage]')) {
             errors.push('functions/_middleware.js: missing server-rendered homepage localization');
           }
