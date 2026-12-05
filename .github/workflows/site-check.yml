@@ -171,6 +171,20 @@ jobs:
           if (!accountScript.includes('from("saved_calculations")') || !accountScript.includes('function renderSavedCalculations')) errors.push('Account dashboard: missing cloud saved calculation list');
           if (!fs.readFileSync('account.html', 'utf8').includes('id="savedCalculationsList"')) errors.push('account.html: missing saved calculation list');
           if (!accountTranslations.includes('savedCalculations')) errors.push('account translations: missing saved calculations label');
+          const accountHtml = fs.readFileSync('account.html', 'utf8');
+          if (!accountScript.includes('function meetsPasswordPolicy(password)') || !accountScript.includes('password.length>=12') || !accountScript.includes('allowedSymbols.includes(character)')) {
+            errors.push('account.js: missing 12-character mixed-case, numeric, symbol password policy');
+          }
+          for (const field of ['signupPassword', 'signupConfirm', 'recoveryPassword']) {
+            const input = accountHtml.match(new RegExp('<input[^>]*id="' + field + '"[^>]*>'));
+            if (!input || !/minlength="12"/.test(input[0])) errors.push('account.html: ' + field + ' must require at least 12 characters');
+          }
+          if (!accountHtml.includes('account-translations.js?v=4') || !accountHtml.includes('account.js?v=10')) {
+            errors.push('account.html: account script cache versions must be refreshed after password policy changes');
+          }
+          if (!accountTranslations.includes('Use at least 12 characters') || !accountTranslations.includes('কমপক্ষে ১২ অক্ষরের')) {
+            errors.push('account translations: missing localized strong-password guidance');
+          }
           if (!home.includes('supabase-config.js') || !home.includes('supabase-js@2.119.2')) errors.push('index.html: missing Supabase browser client setup');
 
           try { new Function(analytics); } catch (error) { errors.push('analytics.js: syntax error: ' + error.message); }

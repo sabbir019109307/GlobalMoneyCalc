@@ -349,11 +349,19 @@ async function loadDashboard(){
   }catch(error){showStatus(error.message||t("networkError"),"error");}
   finally{isLoading=false;}
 }
+function meetsPasswordPolicy(password){
+  const allowedSymbols = "!@#$%^&*()_+-=[]{};'\\:\"|<>?,./`~";
+  return password.length>=12 &&
+    /[a-z]/.test(password) &&
+    /[A-Z]/.test(password) &&
+    /[0-9]/.test(password) &&
+    [...password].some(character => allowedSymbols.includes(character));
+}
 async function signUp(event){
   event.preventDefault();clearStatus();const form=$("signupForm");setBusy(form,true);
   try{
     const name=$("signupName").value.trim(),email=$("signupEmail").value.trim(),password=$("signupPassword").value,confirm=$("signupConfirm").value;
-    if(password.length<8)throw new Error(t("passTooShort")||"Password must be at least 8 characters.");
+    if(!meetsPasswordPolicy(password))throw new Error(t("passTooShort")||"Use at least 12 characters and include uppercase and lowercase letters, a number, and a symbol.");
     if(password!==confirm)throw new Error(t("passwordMismatch")||"Passwords do not match.");
     const redirectTo=new URL("account.html",window.location.href).toString();
     const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:redirectTo}});
@@ -383,7 +391,7 @@ async function sendReset(){
 }
 async function updatePassword(event){
   event.preventDefault();const password=$("recoveryPassword").value;
-  if(password.length<8){showStatus(t("passTooShort"),"error");return;}
+  if(!meetsPasswordPolicy(password)){showStatus(t("passTooShort"),"error");return;}
   try{
     const {error}=await supabase.auth.updateUser({password});
     if(error)throw error;
