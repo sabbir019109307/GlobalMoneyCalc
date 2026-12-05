@@ -86,3 +86,31 @@ Object.assign(window.GMC_ACCOUNT_WORDS.id,{"networkError":"Terjadi kesalahan jar
 /* Localized labels for previously saved calculator result strings. */
 const GMC_SAVED_RESULT_LABELS = {"en":{"savedNetSalary":"Net monthly salary","savedDailyEstimate":"Daily estimate","savedHourlyEstimate":"Hourly estimate","savedDeductions":"Deductions","savedConvertedAmount":"Converted amount","savedRateUsed":"Rate used","savedRemaining":"Remaining","savedTotalExpenses":"Total expenses","savedEstimatedSavings":"Estimated savings total","savedDeposited":"Total amount saved","savedGrowth":"Estimated growth","savedSpent":"of income spent"},"bn":{"savedNetSalary":"কর্তনের পর মাসিক বেতন","savedDailyEstimate":"দৈনিক আনুমানিক","savedHourlyEstimate":"ঘণ্টাপ্রতি আনুমানিক","savedDeductions":"কর্তন","savedConvertedAmount":"রূপান্তরিত পরিমাণ","savedRateUsed":"ব্যবহৃত রেট","savedRemaining":"অবশিষ্ট","savedTotalExpenses":"মোট খরচ","savedEstimatedSavings":"আনুমানিক মোট সঞ্চয়","savedDeposited":"মোট জমা","savedGrowth":"আনুমানিক বৃদ্ধি","savedSpent":"আয়ের মধ্যে খরচ"},"zh":{"savedNetSalary":"月净工资","savedDailyEstimate":"每日估算","savedHourlyEstimate":"每小时估算","savedDeductions":"扣款","savedConvertedAmount":"换算金额","savedRateUsed":"使用汇率","savedRemaining":"剩余金额","savedTotalExpenses":"总支出","savedEstimatedSavings":"预计储蓄总额","savedDeposited":"累计存入金额","savedGrowth":"预计增长","savedSpent":"收入支出比例"},"hi":{"savedNetSalary":"शुद्ध मासिक वेतन","savedDailyEstimate":"दैनिक अनुमान","savedHourlyEstimate":"प्रति घंटे का अनुमान","savedDeductions":"कटौती","savedConvertedAmount":"बदली गई राशि","savedRateUsed":"इस्तेमाल की गई दर","savedRemaining":"बाकी राशि","savedTotalExpenses":"कुल खर्च","savedEstimatedSavings":"अनुमानित कुल बचत","savedDeposited":"कुल जमा राशि","savedGrowth":"अनुमानित वृद्धि","savedSpent":"आय का खर्च"},"es":{"savedNetSalary":"Salario mensual neto","savedDailyEstimate":"Estimación diaria","savedHourlyEstimate":"Estimación por hora","savedDeductions":"Deducciones","savedConvertedAmount":"Importe convertido","savedRateUsed":"Tipo utilizado","savedRemaining":"Restante","savedTotalExpenses":"Gastos totales","savedEstimatedSavings":"Ahorro total estimado","savedDeposited":"Importe total ahorrado","savedGrowth":"Crecimiento estimado","savedSpent":"de ingresos gastados"},"ar":{"savedNetSalary":"صافي الراتب الشهري","savedDailyEstimate":"التقدير اليومي","savedHourlyEstimate":"التقدير بالساعة","savedDeductions":"الاستقطاعات","savedConvertedAmount":"المبلغ المحوّل","savedRateUsed":"سعر الصرف المستخدم","savedRemaining":"المتبقي","savedTotalExpenses":"إجمالي المصروفات","savedEstimatedSavings":"إجمالي المدخرات المقدّر","savedDeposited":"إجمالي المبلغ المودع","savedGrowth":"النمو المقدّر","savedSpent":"من الدخل تم إنفاقه"},"fr":{"savedNetSalary":"Salaire mensuel net","savedDailyEstimate":"Estimation quotidienne","savedHourlyEstimate":"Estimation horaire","savedDeductions":"Déductions","savedConvertedAmount":"Montant converti","savedRateUsed":"Taux utilisé","savedRemaining":"Restant","savedTotalExpenses":"Dépenses totales","savedEstimatedSavings":"Épargne totale estimée","savedDeposited":"Montant total épargné","savedGrowth":"Croissance estimée","savedSpent":"du revenu dépensé"},"pt":{"savedNetSalary":"Salário mensal líquido","savedDailyEstimate":"Estimativa diária","savedHourlyEstimate":"Estimativa por hora","savedDeductions":"Descontos","savedConvertedAmount":"Valor convertido","savedRateUsed":"Taxa utilizada","savedRemaining":"Restante","savedTotalExpenses":"Despesas totais","savedEstimatedSavings":"Poupança total estimada","savedDeposited":"Valor total poupado","savedGrowth":"Crescimento estimado","savedSpent":"da renda gasta"},"ru":{"savedNetSalary":"Чистая месячная зарплата","savedDailyEstimate":"Расчёт за день","savedHourlyEstimate":"Расчёт за час","savedDeductions":"Удержания","savedConvertedAmount":"Конвертированная сумма","savedRateUsed":"Использованный курс","savedRemaining":"Остаток","savedTotalExpenses":"Общие расходы","savedEstimatedSavings":"Ожидаемая сумма накоплений","savedDeposited":"Всего внесено","savedGrowth":"Ожидаемый прирост","savedSpent":"дохода потрачено"},"id":{"savedNetSalary":"Gaji bulanan bersih","savedDailyEstimate":"Perkiraan harian","savedHourlyEstimate":"Perkiraan per jam","savedDeductions":"Potongan","savedConvertedAmount":"Jumlah hasil konversi","savedRateUsed":"Kurs yang digunakan","savedRemaining":"Sisa","savedTotalExpenses":"Total pengeluaran","savedEstimatedSavings":"Total tabungan perkiraan","savedDeposited":"Total jumlah yang ditabung","savedGrowth":"Perkiraan pertumbuhan","savedSpent":"pendapatan yang dibelanjakan"}};
 Object.keys(GMC_SAVED_RESULT_LABELS).forEach(code => Object.assign(window.GMC_ACCOUNT_WORDS[code], GMC_SAVED_RESULT_LABELS[code]));
+
+/* Password guidance and client-side validation copy for all twenty languages. */
+const GMC_PASSWORD_HINTS = {
+  "en": "Use at least 12 characters.",
+  "bn": "পাসওয়ার্ড কমপক্ষে ১২ অক্ষরের রাখুন।",
+  "ar": "استخدم كلمة مرور تتكون من 12 حرفًا على الأقل.",
+  "zh": "密码至少需要 12 个字符。",
+  "hi": "पासवर्ड कम से कम 12 अक्षरों का रखें।",
+  "es": "Usa una contraseña de al menos 12 caracteres.",
+  "fr": "Utilisez un mot de passe d’au moins 12 caractères.",
+  "pt": "Use uma senha com pelo menos 12 caracteres.",
+  "ru": "Используйте пароль длиной не менее 12 символов.",
+  "ur": "کم از کم 12 حروف پر مشتمل پاس ورڈ استعمال کریں۔",
+  "id": "Gunakan kata sandi minimal 12 karakter.",
+  "de": "Verwenden Sie ein Passwort mit mindestens 12 Zeichen.",
+  "ja": "パスワードは12文字以上にしてください。",
+  "ko": "비밀번호는 12자 이상이어야 합니다.",
+  "tr": "En az 12 karakterden oluşan bir parola kullanın.",
+  "vi": "Sử dụng mật khẩu có ít nhất 12 ký tự.",
+  "fa": "از گذرواژه‌ای با حداقل ۱۲ نویسه استفاده کنید.",
+  "sw": "Tumia nenosiri lenye angalau herufi 12.",
+  "th": "ตั้งรหัสผ่านอย่างน้อย 12 ตัวอักษร",
+  "it": "Usa una password di almeno 12 caratteri."
+};
+Object.entries(GMC_PASSWORD_HINTS).forEach(([code,message]) => {
+  if (!window.GMC_ACCOUNT_WORDS[code]) window.GMC_ACCOUNT_WORDS[code] = {};
+  Object.assign(window.GMC_ACCOUNT_WORDS[code], { passTooShort: message, passwordHint: message });
+});
