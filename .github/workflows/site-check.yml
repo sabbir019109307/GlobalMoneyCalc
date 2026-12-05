@@ -232,9 +232,22 @@ jobs:
           if (!/src="save-calculations\.js(?:\?[^"]*)?"/.test(home)) errors.push('index.html: missing saved calculations feature');
           if (!/const MEASUREMENT_ID = "G-[A-Z0-9]+";/.test(analytics)) errors.push('analytics.js: missing valid configured GA4 Measurement ID');
           if (!analytics.includes('gmc_ga4_consent_v1') || !analytics.includes('Allow analytics')) errors.push('analytics.js: missing explicit visitor consent flow');
-          for (const file of required.filter((name) => name.endsWith('.html'))) {
-            if (fs.existsSync(file) && !fs.readFileSync(file, 'utf8').includes('src="analytics.js')) errors.push(file + ': missing optional analytics loader');
+          const analyticsLanguages = ['en','bn','ar','zh','hi','es','fr','pt','ru','ur','id','de','ja','ko','tr','vi','fa','sw','th','it'];
+          for (const code of analyticsLanguages) {
+            if (!new RegExp('\\\\b' + code + '\\\\s*:\\\\s*\\\\{').test(analytics)) {
+              errors.push('analytics.js: consent text is missing language ' + code);
+            }
           }
+          const analyticsVersions = new Set();
+          for (const file of required.filter((name) => name.endsWith('.html'))) {
+            if (!fs.existsSync(file)) continue;
+            const html = fs.readFileSync(file, 'utf8');
+            if (!html.includes('src="analytics.js')) errors.push(file + ': missing optional analytics loader');
+            const version = html.match(/src="analytics\\.js\\?v=(\\d+)"/);
+            if (!version) errors.push(file + ': missing versioned analytics loader');
+            else analyticsVersions.add(version[1]);
+          }
+          if (analyticsVersions.size > 1) errors.push('HTML pages use different analytics script cache versions');
           if (!home.includes('currency-rates.html')) errors.push('index.html: missing currency-rate chart link');
           if (!home.includes('href="account.html"')) errors.push('index.html: missing account page link');
           if (!home.includes('Rates by Exchangerate.dev') || !home.includes('https://exchangerate.dev')) {
