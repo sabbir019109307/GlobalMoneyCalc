@@ -353,7 +353,7 @@ async function signUp(event){
   event.preventDefault();clearStatus();const form=$("signupForm");setBusy(form,true);
   try{
     const name=$("signupName").value.trim(),email=$("signupEmail").value.trim(),password=$("signupPassword").value,confirm=$("signupConfirm").value;
-    if(password.length<8)throw new Error(t("passTooShort")||"Password must be at least 8 characters.");
+    if(password.length<12)throw new Error(t("passTooShort")||"Password must be at least 12 characters.");
     if(password!==confirm)throw new Error(t("passwordMismatch")||"Passwords do not match.");
     const redirectTo=new URL("account.html",window.location.href).toString();
     const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:redirectTo}});
@@ -383,7 +383,7 @@ async function sendReset(){
 }
 async function updatePassword(event){
   event.preventDefault();const password=$("recoveryPassword").value;
-  if(password.length<8){showStatus(t("passTooShort"),"error");return;}
+  if(password.length<12){showStatus(t("passTooShort"),"error");return;}
   try{
     const {error}=await supabase.auth.updateUser({password});
     if(error)throw error;
