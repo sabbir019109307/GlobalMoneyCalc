@@ -28,7 +28,7 @@ function meetsPasswordPolicy(value){
     /[A-Z]/.test(value) &&
     /[a-z]/.test(value) &&
     /[0-9]/.test(value) &&
-    /[^A-Za-z0-9\\s]/.test(value);
+    /[^A-Za-z0-9\s]/.test(value);
 }
 const number = (value) => Number(String(value ?? "").trim());
 const money = (value,currency) => new Intl.NumberFormat(LOCALES[lang]||"en-US",{maximumFractionDigits:2}).format(Number(value)||0)+" "+currency;
