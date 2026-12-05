@@ -32,6 +32,8 @@
 - [x] Privacy Policy পেজে analytics preference পরিবর্তনের ব্যবস্থা
 - [x] GitHub Actions-এ প্রয়োজনীয় পেজ, local links, metadata, JavaScript syntax ও sitemap validation
 - [x] CI-তে currency conversion, salary, monthly budget ও savings-এর নমুনা অঙ্কের smoke test এবং input validation guard পরীক্ষা
+- [x] নতুন account signup ও password reset-এ কমপক্ষে ১২ অক্ষর, বড়/ছোট হাতের অক্ষর, সংখ্যা ও allowed symbol বাধ্যতামূলক; পুরোনো account login নিয়ম অপরিবর্তিত
+- [x] এই strong-password guidance ২০টি ভাষায় অনুবাদ ও CI দিয়ে যাচাই
 
 ## 2. প্রকাশনা
 
@@ -158,4 +160,4 @@ Supabase-এ প্রয়োগ করা migration SQL GitHub-এও রাখ�
 - [ ] Income, expense, debt, partial payment এবং budget save/edit/delete পরীক্ষা
 - [ ] একই account অন্য browser/device-এ login করলে একই data দেখা যায় কি না
 - [ ] আলাদা account দিয়ে অন্যের তথ্য দেখা যায় না—RLS isolation পরীক্ষা
-- [ ] ১০ ভাষায় account form এবং Arabic RTL layout পরীক্ষা
+- [ ] ২০ ভাষায় account form ও password guidance পরীক্ষা করুন; Arabic, Urdu ও Persian RTL layout যাচাই করুন।
