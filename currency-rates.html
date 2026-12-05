@@ -189,7 +189,7 @@ function setText(){
  $("note").innerHTML=w.noteLead+'<a href="https://exchangerate.dev" target="_blank" rel="noopener">Rates by Exchangerate.dev</a> · <a href="https://exchangerate.dev/docs" target="_blank" rel="noopener">'+w.apiDocs+'</a> · <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>.';
  $("rightsText").textContent=w.rights;$("privacyLink").textContent=w.privacy;$("termsLink").textContent=w.terms;$("advertiseLink").textContent=w.advertise;$("rateDetailsLink").textContent=w.rateDetails;
  $("languageSelect").value=lang;
- document.title=w.title+" | GlobalMoneyCalc";
+ if(!window.GMC_ROUTE_PAGE_TITLE)document.title=w.title+" | GlobalMoneyCalc";
  const explicitRateLanguages=["en","bn","ar","zh","hi","es","fr","pt","ru","id"];const contentLanguage=explicitRateLanguages.includes(lang)?lang:"en";
  document.querySelectorAll("[data-rate-content]").forEach(node=>{node.hidden=node.getAttribute("data-rate-content")!==contentLanguage;});
  try{localStorage.setItem("gmc_language",lang)}catch(e){}

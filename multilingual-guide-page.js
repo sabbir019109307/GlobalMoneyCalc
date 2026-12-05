@@ -19,7 +19,7 @@
   });
   if(select){select.value=lang;select.setAttribute("aria-label",({en:"English",bn:"বাংলা",ar:"العربية",zh:"中文",hi:"हिन्दी",es:"Español",fr:"Français",pt:"Português",ru:"Русский",ur:"اردو",id:"Bahasa Indonesia",de:"Deutsch",ja:"日本語",ko:"한국어",tr:"Türkçe",vi:"Tiếng Việt",fa:"فارسی",sw:"Kiswahili",th:"ไทย",it:"Italiano"})[lang]||"Choose language");}
   const titleKey=document.body.getAttribute("data-guide-title-key");
-  if(titleKey&&words[titleKey])document.title=words[titleKey]+" | GlobalMoneyCalc";
+  if(titleKey&&words[titleKey]&&!window.GMC_ROUTE_PAGE_TITLE)document.title=words[titleKey]+" | GlobalMoneyCalc";
   if(save){try{localStorage.setItem("gmc_language",lang);}catch{}}
  }
  if(select)select.addEventListener("change",()=>apply(select.value));
