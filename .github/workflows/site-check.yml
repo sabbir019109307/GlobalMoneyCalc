@@ -178,7 +178,7 @@ jobs:
           if (!/id="loginPassword"[^>]*minlength="8"/.test(accountHtml)) errors.push('account.html: preserve the 8-character minimum for existing logins');
           if ((accountScript.match(/password\.length<12/g) || []).length < 2) errors.push('account.js: signup and password reset must enforce 12 characters');
           if (!accountTranslations.includes('GMC_PASSWORD_HINTS') || !accountTranslations.includes('passwordHint')) errors.push('account translations: missing 12-character password guidance');
-          for (const code of orderedLanguages) {
+          for (const code of ['en','bn','ar','zh','hi','es','fr','pt','ru','ur','id','de','ja','ko','tr','vi','fa','sw','th','it']) {
             if (!accountTranslations.includes('"' + code + '":')) errors.push('account translations: missing password guidance for ' + code);
           }
           if (!home.includes('supabase-config.js') || !home.includes('supabase-js@2.119.2')) errors.push('index.html: missing Supabase browser client setup');
