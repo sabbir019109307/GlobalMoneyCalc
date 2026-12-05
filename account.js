@@ -350,11 +350,12 @@ async function loadDashboard(){
   finally{isLoading=false;}
 }
 function meetsPasswordPolicy(password){
+  const allowedSymbols = "!@#$%^&*()_+-=[]{};':\"|<>?,./`~";
   return password.length>=12 &&
     /[a-z]/.test(password) &&
     /[A-Z]/.test(password) &&
     /[0-9]/.test(password) &&
-    /[^A-Za-z0-9]/.test(password);
+    [...password].some(character => allowedSymbols.includes(character));
 }
 async function signUp(event){
   event.preventDefault();clearStatus();const form=$("signupForm");setBusy(form,true);
