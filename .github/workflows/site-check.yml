@@ -171,6 +171,18 @@ jobs:
           if (!accountScript.includes('from("saved_calculations")') || !accountScript.includes('function renderSavedCalculations')) errors.push('Account dashboard: missing cloud saved calculation list');
           if (!fs.readFileSync('account.html', 'utf8').includes('id="savedCalculationsList"')) errors.push('account.html: missing saved calculation list');
           if (!accountTranslations.includes('savedCalculations')) errors.push('account translations: missing saved calculations label');
+          if (!accountScript.includes('function meetsPasswordPolicy') || !accountScript.includes('value.length >= 12') || !accountScript.includes('/[A-Z]/') || !accountScript.includes('/[a-z]/') || !accountScript.includes('/[0-9]/')) {
+            errors.push('Account password validation must require 12 characters, upper/lowercase letters, and a digit.');
+          }
+          if (accountScript.includes('password.length<8')) errors.push('Account signup/recovery must not retain the legacy 8-character-only validation.');
+          const accountPageHtml = fs.readFileSync('account.html', 'utf8');
+          for (const id of ['signupPassword', 'signupConfirm', 'recoveryPassword']) {
+            const input = accountPageHtml.match(new RegExp('<input[^>]*id="' + id + '"[^>]*>'));
+            if (!input || !/minlength="12"/.test(input[0])) errors.push('account.html: ' + id + ' must have a 12-character browser minimum');
+          }
+          if (!accountTranslations.includes('at least 12 characters') || !accountTranslations.includes('১২ অক্ষরের')) {
+            errors.push('Account translations must explain the strengthened password policy.');
+          }
           if (!home.includes('supabase-config.js') || !home.includes('supabase-js@2.119.2')) errors.push('index.html: missing Supabase browser client setup');
 
           try { new Function(analytics); } catch (error) { errors.push('analytics.js: syntax error: ' + error.message); }
