@@ -202,11 +202,17 @@ jobs:
             const input = accountHtml.match(new RegExp('<input[^>]*id="' + field + '"[^>]*>'));
             if (!input || !/minlength="12"/.test(input[0])) errors.push('account.html: ' + field + ' must require at least 12 characters');
           }
-          if (!accountHtml.includes('account-translations.js?v=4') || !accountHtml.includes('account.js?v=10')) {
+          if (!accountHtml.includes('account-translations.js?v=5') || !accountHtml.includes('account.js?v=10')) {
             errors.push('account.html: account script cache versions must be refreshed after password policy changes');
           }
-          if (!accountTranslations.includes('Use at least 12 characters') || !accountTranslations.includes('কমপক্ষে ১২ অক্ষরের')) {
-            errors.push('account translations: missing localized strong-password guidance');
+          const passwordHints = (accountTranslations.split('const GMC_PASSWORD_HINTS = ')[1] || '');
+          if (!passwordHints.includes('Use at least 12 characters') ||
+              !passwordHints.includes('uppercase and lowercase letters, a number, and a symbol') ||
+              !passwordHints.includes('বড় হাতের ও ছোট হাতের অক্ষর')) {
+            errors.push('account translations: missing complete strong-password guidance');
+          }
+          for (const code of ['en','bn','ar','zh','hi','es','fr','pt','ru','ur','id','de','ja','ko','tr','vi','fa','sw','th','it']) {
+            if (!passwordHints.includes('"' + code + '"')) errors.push('account translations: missing strong-password guidance for ' + code);
           }
           if (!home.includes('supabase-config.js') || !home.includes('supabase-js@2.119.2')) errors.push('index.html: missing Supabase browser client setup');
 
