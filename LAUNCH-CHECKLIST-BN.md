@@ -31,6 +31,7 @@
 - [x] GA4 চালু হলে Allow/Reject consent banner; Reject করলে Google tag লোড হয় না
 - [x] Privacy Policy পেজে analytics preference পরিবর্তনের ব্যবস্থা
 - [x] GitHub Actions-এ প্রয়োজনীয় পেজ, local links, metadata, JavaScript syntax ও sitemap validation
+- [x] CI-তে currency conversion, salary, monthly budget ও savings-এর নমুনা অঙ্কের smoke test এবং input validation guard পরীক্ষা
 
 ## 2. প্রকাশনা
 
