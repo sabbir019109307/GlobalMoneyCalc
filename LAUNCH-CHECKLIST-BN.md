@@ -30,6 +30,7 @@
 - [x] robots.txt, sitemap.xml (currency-rates page-সহ), favicon
 - [x] GA4 Measurement ID সেট করা আছে; visitor অনুমতি দিলে তবেই Analytics লোড হয়
 - [x] GA4 চালু হলে Allow/Reject consent banner; Reject করলে Google tag লোড হয় না
+- [x] Analytics consent, Reject ও preference text ২০টি ভাষায়; সব ১৬টি HTML পেজে `analytics.js?v=3` ব্যবহার এবং CI regression check আছে
 - [x] Privacy Policy পেজে analytics preference পরিবর্তনের ব্যবস্থা
 - [x] GitHub Actions-এ প্রয়োজনীয় পেজ, local links, metadata, JavaScript syntax ও sitemap validation
 - [x] CI-তে currency conversion, salary, monthly budget ও savings-এর নমুনা অঙ্কের smoke test এবং input validation guard পরীক্ষা
