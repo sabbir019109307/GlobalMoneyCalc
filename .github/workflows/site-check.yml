@@ -308,8 +308,33 @@ jobs:
           if (!chart.includes('id="search"') || !chart.includes('id="bars"') || !chart.includes('id="visitorLocalTime"')) {
             errors.push('currency-rates.html: missing search, chart, or local clock element');
           }
-          if (!sitemap.includes('https://globalmoneycalc.pages.dev/currency-rates.html')) {
-            errors.push('sitemap.xml: missing currency-rates.html');
+          if (!sitemap.includes('https://globalmoneycalc.pages.dev/currency-rates</loc>')) {
+            errors.push('sitemap.xml: missing canonical currency-rates route');
+          }
+          if (/<loc>https:\/\/globalmoneycalc\.pages\.dev\/[^<]+\.html<\/loc>/.test(sitemap)) {
+            errors.push('sitemap.xml: contains a .html URL that redirects to a clean route');
+          }
+          for (const file of [
+            'about.html', 'advertise.html', 'contact.html', 'currency-converter-guide.html',
+            'currency-rates.html', 'guides.html', 'kwd-to-bdt.html', 'monthly-budget-guide.html',
+            'privacy.html', 'rates.html', 'salary-calculator-guide.html', 'savings-calculator-guide.html',
+            'terms.html'
+          ]) {
+            const html = fs.readFileSync(file, 'utf8');
+            const cleanPath = file.replace(/\.html$/, '');
+            const expectedCanonical = 'https://globalmoneycalc.pages.dev/' + cleanPath;
+            const canonical = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i);
+            if (!canonical || canonical[1] !== expectedCanonical) {
+              errors.push(file + ': canonical must point to its clean URL');
+            }
+            if (!sitemap.includes('<loc>' + expectedCanonical + '</loc>')) {
+              errors.push('sitemap.xml: missing clean URL for ' + file);
+            }
+          }
+          for (const file of ['about.html', 'contact.html']) {
+            const html = fs.readFileSync(file, 'utf8');
+            const h1Count = [...html.matchAll(/<h1\b/gi)].length;
+            if (h1Count !== 1) errors.push(file + ': expected exactly one H1 heading, found ' + h1Count);
           }
           for (const file of required.filter((name) => name.endsWith('.html'))) {
             if (fs.existsSync(file) && !fs.readFileSync(file, 'utf8').includes('SABBIR AHMED TAHIR')) {
