@@ -257,6 +257,20 @@ jobs:
             errors.push('index.html: missing required visible provider credit link');
           }
           if (!chart.includes('function setText()')) errors.push('currency-rates.html: missing language text function');
+          const rateContentLanguages = [...chart.matchAll(/data-rate-content=["']([^"']+)["']/g)].map((match) => match[1]);
+          for (const code of ['en','bn','zh','hi','es','ar','fr','pt','ru','id']) {
+            if (!rateContentLanguages.includes(code)) errors.push('currency-rates.html: missing localized editorial content for ' + code);
+          }
+          const rateGuideStart = chart.indexOf('<section class="rateGuide" id="rate-guide">');
+          const rateGuideEnd = chart.indexOf('</section>', rateGuideStart);
+          const rateGuide = rateGuideStart >= 0 && rateGuideEnd > rateGuideStart
+            ? chart.slice(rateGuideStart, rateGuideEnd)
+            : '';
+          const rateGuideText = rateGuide.replace(/<[^>]+>/g, ' ').trim();
+          if (rateGuideText.split(' ').filter(Boolean).length < 150) errors.push('currency-rates.html: rate board guidance needs at least 150 static words');
+          if (!chart.includes('const explicitRateLanguages=["en","bn","ar","zh","hi","es","fr","pt","ru","id"]')) {
+            errors.push('currency-rates.html: localized rate guide visibility must follow the selected language');
+          }
           if (!chart.includes('globalmoneycalc_shared_rates_')) errors.push('currency-rates.html: missing shared browser cache');
           if (!chart.includes('rel="canonical"')) errors.push('currency-rates.html: missing canonical URL');
           if (!home.includes('globalmoneycalc_shared_rates_USD')) errors.push('index.html: missing shared browser cache key');
