@@ -22,7 +22,7 @@ const today = () => { const d=new Date(); return [d.getFullYear(),String(d.getMo
 const monthNow = () => today().slice(0,7);
 const monthStart = (month) => month + "-01";
 const nextMonth = (month) => { const [y,m]=month.split("-").map(Number); const d=new Date(y,m,1); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01"; };
-const PASSWORD_SYMBOLS = "!@#$%^&*()_+-=[]{};':\"\\|<>?,./\`~";
+const PASSWORD_SYMBOLS = "!@#$%^&*()_+-=[]{};':\"\\|<>?,./`~";
 function meetsPasswordPolicy(value){
   return typeof value === "string" &&
     value.length >= 12 &&
