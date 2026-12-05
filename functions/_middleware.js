@@ -46,10 +46,11 @@ function localizedHref(href, requestUrl, language) {
   return result.pathname + result.search + result.hash;
 }
 
-function navigationScript(language) {
+function navigationScript(language, pageTitle) {
   const languages = JSON.stringify(Array.from(LANGUAGES));
   const lang = JSON.stringify(language);
-  return "<script>(function(){var supported=" + languages + ";var routeLanguage=" + lang + ";window.GMC_ROUTE_LANGUAGE=routeLanguage;" +
+  const title = JSON.stringify(pageTitle ? pageTitle + " | GlobalMoneyCalc" : "");
+  return "<script>(function(){var supported=" + languages + ";var routeLanguage=" + lang + ";window.GMC_ROUTE_LANGUAGE=routeLanguage;window.GMC_ROUTE_PAGE_TITLE=" + title + ";" +
     "if(routeLanguage!==\"en\"){try{localStorage.setItem(\"gmc_language\",routeLanguage);}catch(_){}}" +
     "document.addEventListener(\"change\",function(event){var selector=event.target;if(!selector||selector.id!==\"languageSelect\")return;" +
     "var next=selector.value;if(supported.indexOf(next)<0)return;var parts=location.pathname.split(\"/\").filter(Boolean);" +
@@ -81,7 +82,7 @@ export async function onRequest(context) {
   const labelIndex = PAGE_INDEX[pagePath];
   const pageTitle = labelIndex === undefined ? null : (PAGE_LABELS[language] || PAGE_LABELS.en)[labelIndex];
   const description = DESCRIPTIONS[language] || DESCRIPTIONS.en;
-  const routeScript = navigationScript(language);
+  const routeScript = navigationScript(language, pageTitle);
   const alternates = privatePage ? "" : Array.from(LANGUAGES).map(code =>
     '<link rel="alternate" hreflang="' + code + '" href="' + localeUrl(url.origin, pagePath, code) + '">'
   ).join("") + '<link rel="alternate" hreflang="x-default" href="' + localeUrl(url.origin, pagePath, "en") + '">';
