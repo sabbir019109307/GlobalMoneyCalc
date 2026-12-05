@@ -42,6 +42,7 @@ jobs:
             'terms.html',
             '404.html',
             '_headers',
+            '_routes.json',
             'favicon.svg',
             'robots.txt',
             'sitemap.xml',
@@ -346,7 +347,17 @@ jobs:
               }
             }
           }
-          const sitemapLocations = [...sitemap.matchAll(/<loc>(.*?)<\\/loc>/g)].map((match) => match[1]);
+          const sitemapLocations = [...sitemap.matchAll(new RegExp('<loc>(.*?)</loc>', 'g'))].map((match) => match[1]);
+          const localeRouteConfig = JSON.parse(fs.readFileSync('_routes.json', 'utf8'));
+          const allSiteLanguages = ['en','bn','ar','zh','hi','es','fr','pt','ru','ur','id','de','ja','ko','tr','vi','fa','sw','th','it'];
+          for (const language of allSiteLanguages) {
+            if (!localeMiddleware.includes('"' + language + '"')) errors.push('Locale middleware: missing language ' + language);
+            if (language !== 'en' && (!localeRouteConfig.include.includes('/' + language) || !localeRouteConfig.include.includes('/' + language + '/*'))) {
+              errors.push('_routes.json: missing locale route patterns for ' + language);
+            }
+          }
+          if (!localeRouteConfig.include.includes('/api/translate')) errors.push('_routes.json: missing Workers AI translation API route');
+          if (sitemapLocations.length !== 280) errors.push('sitemap.xml: expected 280 root and localized URLs, found ' + sitemapLocations.length);
           if (new Set(sitemapLocations).size !== sitemapLocations.length) errors.push('sitemap.xml: contains duplicate URLs');
           if (!sitemap.includes('https://globalmoneycalc.pages.dev/currency-rates</loc>')) {
             errors.push('sitemap.xml: missing canonical currency-rates route');
