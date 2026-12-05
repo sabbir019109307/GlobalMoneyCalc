@@ -219,7 +219,7 @@ function setLang(){
  try{localStorage.setItem("gmc_language",lang)}catch(e){}
  // Keep the descriptive SEO title and meta description from the initial HTML head.
  if(typeof refreshRateStatus==="function")refreshRateStatus();
- document.title=(t("heroTitle").replace(/<br\s*\/?\s*>/gi," ")||"GlobalMoneyCalc")+" | GlobalMoneyCalc";
+ if(!window.GMC_ROUTE_PAGE_TITLE)document.title=(t("heroTitle").replace(/<br\s*\/?\s*>/gi," ")||"GlobalMoneyCalc")+" | GlobalMoneyCalc";
 }
 window.gmcSetLanguage=function(code){
  if(!supportedLanguages.includes(code))return false;
