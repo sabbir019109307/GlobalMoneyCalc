@@ -96,7 +96,7 @@ jobs:
               if (!selectorLanguages.includes(language)) errors.push(file + ': language selector is missing ' + language);
               if (!contentLanguages.includes(language)) errors.push(file + ': translated page content is missing ' + language);
             }
-            if (!html.includes('lang==="ar"?"rtl":"ltr"')) errors.push(file + ': missing Arabic right-to-left layout handling');
+            if (!html.includes('["ar","ur","fa"].includes(lang)?"rtl":"ltr"')) errors.push(file + ': missing Arabic, Urdu and Persian right-to-left layout handling');
           }
 
           for (const file of required.filter((name) => name.endsWith('.html'))) {
@@ -324,9 +324,10 @@ jobs:
           try { new Function(seoTranslationsSource); } catch (error) { errors.push('functions/seo-translations.js: syntax error: ' + error.message); }
           const dictionaryPrefix = 'export const HOME_WORDS = ';
           const dictionaryStart = seoTranslations.indexOf(dictionaryPrefix);
-          const dictionaryJson = dictionaryStart >= 0
-            ? seoTranslations.slice(dictionaryStart + dictionaryPrefix.length).trim().replace(/;\\s*$/, '')
-            : null;
+          const dictionaryRaw = dictionaryStart >= 0
+            ? seoTranslations.slice(dictionaryStart + dictionaryPrefix.length).trim()
+            : '';
+          const dictionaryJson = dictionaryRaw.endsWith(';') ? dictionaryRaw.slice(0, -1) : dictionaryRaw || null;
           if (!dictionaryJson) errors.push('functions/seo-translations.js: missing HOME_WORDS export');
           else {
             try {
