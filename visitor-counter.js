@@ -4,7 +4,7 @@
   const config = window.GMC_SUPABASE_CONFIG || {};
   if (!config.url || !config.publishableKey || !window.supabase?.createClient) return;
 
-  const OWNER_EMAIL = "globalmoneycalc@gmail.com";
+  const OWNER_EMAIL = "wwwsabbir401@gmail.com";
   const key = "gmc_visitor_id_v1";
   let visitorId;
   try {
@@ -73,8 +73,9 @@
         return;
       }
       mount();
-      const token = data.session.access_token;
-      const stats = await rpc("gmc_get_visitor_stats", {}, token);
+      const {data:statsData,error:statsError} = await client.rpc("gmc_get_visitor_stats");
+      if (statsError) throw statsError;
+      const stats = statsData;
       const countries = stats.historicalCountries || {};
       const countryNames = Object.keys(countries);
       card.querySelector(".gmc-visitor-countries").innerHTML = countryNames.length
