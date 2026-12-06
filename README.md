@@ -87,3 +87,10 @@ Two follow-up migrations tighten default privileges for new objects created by t
 - Saved inputs and results stay in the visitor's own browser local storage on that device; there is no account, server upload, or cross-device sync.
 - Visitors can restore inputs or delete individual/all saved entries. Browser storage clearing may erase them.
 - Implementation: `save-calculations.js`.
+
+
+## Public visitor statistics
+- The homepage shows approximate unique browser counts: all-time browsers, browsers active today, browsers active in the last seven days, and browser tabs active within the last five minutes.
+- A random browser identifier is stored in local storage; no raw IP address, calculator amount, name, or email is stored by this counter.
+- Online count is an estimate based on a five-minute heartbeat window. The counter is not a count of verified individual people.
+- Country breakdown is not enabled; avoid inferring visitor countries from browser language or time zone.
