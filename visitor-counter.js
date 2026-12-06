@@ -28,11 +28,15 @@
   card.setAttribute("aria-live", "polite");
   card.innerHTML = '<div class="gmc-visitor-heading"></div><div class="gmc-visitor-grid"><div><strong data-stat="total">—</strong><span data-label="total"></span></div><div><strong data-stat="today">—</strong><span data-label="today"></span></div><div><strong data-stat="online">—</strong><span data-label="online"></span></div><div><strong data-stat="last7">—</strong><span data-label="week"></span></div></div><div class="gmc-visitor-countries"></div><p class="gmc-visitor-note"></p>';
   const style = document.createElement("style");
-  style.textContent = '.gmc-visitor-card{margin:14px 0 0;padding:18px;background:#fff;border:1px solid #e5e9f2;border-radius:17px;box-shadow:0 8px 25px rgba(26,35,72,.06);color:#172039}.gmc-visitor-heading{font-weight:800;font-size:16px;margin-bottom:12px}.gmc-visitor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.gmc-visitor-grid>div{background:#f4f6fb;border-radius:12px;padding:12px;min-width:0}.gmc-visitor-grid strong{display:block;font-size:24px;line-height:1.3;font-variant-numeric:tabular-nums}.gmc-visitor-grid span{display:block;font-size:12px;color:#65708a;margin-top:3px}.gmc-visitor-countries{margin-top:12px;padding:11px 12px;background:#f4f6fb;border-radius:12px;font-size:12px;color:#53607a}.gmc-visitor-countries strong{display:block;margin-bottom:4px;color:#172039}.gmc-visitor-note{font-size:11px;color:#65708a;margin:12px 0 0}@media(max-width:560px){.gmc-visitor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}';
+  style.textContent = '.gmc-visitor-card{box-sizing:border-box;width:calc(100% - 28px);max-width:1100px;margin:14px auto 22px;padding:18px;background:#fff;border:1px solid #e5e9f2;border-radius:17px;box-shadow:0 8px 25px rgba(26,35,72,.06);color:#172039}.gmc-visitor-heading{font-weight:800;font-size:16px;margin-bottom:12px}.gmc-visitor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.gmc-visitor-grid>div{background:#f4f6fb;border-radius:12px;padding:12px;min-width:0}.gmc-visitor-grid strong{display:block;font-size:24px;line-height:1.3;font-variant-numeric:tabular-nums}.gmc-visitor-grid span{display:block;font-size:12px;color:#65708a;margin-top:3px}.gmc-visitor-countries{margin-top:12px;padding:11px 12px;background:#f4f6fb;border-radius:12px;font-size:12px;color:#53607a}.gmc-visitor-countries strong{display:block;margin-bottom:4px;color:#172039}.gmc-visitor-note{font-size:11px;color:#65708a;margin:12px 0 0}@media(max-width:560px){.gmc-visitor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}';
   document.head.appendChild(style);
   const mount = () => {
     const proofs = document.querySelector(".proofs");
-    if (proofs && !card.isConnected) proofs.appendChild(card);
+    const main = document.querySelector("main#main-content");
+    if (!card.isConnected) {
+      if (proofs) proofs.insertAdjacentElement("afterend", card);
+      else if (main) main.insertAdjacentElement("beforebegin", card);
+    }
     updateLanguage();
   };
   function updateLanguage() {
@@ -65,6 +69,7 @@
       });
     } catch (_) {
       card.querySelectorAll("[data-stat]").forEach(node => node.textContent = "—");
+      card.querySelector(".gmc-visitor-note").textContent = "Visitor statistics are temporarily unavailable. Please refresh the page.";
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, {once:true});
