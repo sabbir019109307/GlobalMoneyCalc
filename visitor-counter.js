@@ -54,6 +54,7 @@
       body: JSON.stringify(body || {})
     });
     if (!response.ok) throw new Error("Visitor statistics unavailable");
+    if (response.status === 204) return null; // The record RPC returns void with no response body.
     return response.json();
   }
   async function refresh() {
