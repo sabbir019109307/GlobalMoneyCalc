@@ -46,7 +46,7 @@
   async function rpc(name, body) {
     const response = await fetch(endpoint + name, {
       method: "POST",
-      headers: {"apikey": config.publishableKey, "Authorization": "Bearer " + config.publishableKey, "Content-Type":"application/json"},
+      headers: {"apikey": config.publishableKey, "Content-Type":"application/json"},
       body: JSON.stringify(body || {})
     });
     if (!response.ok) throw new Error("Visitor statistics unavailable");
