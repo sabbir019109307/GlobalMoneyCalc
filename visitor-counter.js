@@ -1,0 +1,71 @@
+/* Public, privacy-minimised visitor counter for the homepage. */
+(() => {
+  "use strict";
+  const config = window.GMC_SUPABASE_CONFIG || {};
+  if (!config.url || !config.publishableKey) return;
+  const key = "gmc_visitor_id_v1";
+  let visitorId;
+  try {
+    visitorId = localStorage.getItem(key);
+    if (!visitorId) {
+      visitorId = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+            const r = Math.random() * 16 | 0;
+            return (c === "x" ? r : (r & 3 | 8)).toString(16);
+          });
+      localStorage.setItem(key, visitorId);
+    }
+  } catch (_) { return; }
+
+  const endpoint = config.url.replace(/\/$/, "") + "/rest/v1/rpc/";
+  const words = {
+    en: {title:"Global visitor statistics",total:"Total visitors",today:"Today",online:"Online now",week:"Last 7 days",note:"Approximate unique browsers. One browser on one device counts once."},
+    bn: {title:"ওয়েবসাইটের ভিজিটর পরিসংখ্যান",total:"মোট ভিজিটর",today:"আজকের ভিজিটর",online:"এখন অনলাইনে",week:"গত ৭ দিন",note:"আনুমানিক ইউনিক ব্রাউজার। একই ডিভাইসের একই ব্রাউজার একবার গণনা হয়।"}
+  };
+  const card = document.createElement("section");
+  card.className = "gmc-visitor-card";
+  card.setAttribute("aria-live", "polite");
+  card.innerHTML = '<div class="gmc-visitor-heading"></div><div class="gmc-visitor-grid"><div><strong data-stat="total">—</strong><span data-label="total"></span></div><div><strong data-stat="today">—</strong><span data-label="today"></span></div><div><strong data-stat="online">—</strong><span data-label="online"></span></div><div><strong data-stat="last7">—</strong><span data-label="week"></span></div></div><p class="gmc-visitor-note"></p>';
+  const style = document.createElement("style");
+  style.textContent = '.gmc-visitor-card{margin:14px 0 0;padding:18px;background:#fff;border:1px solid #e5e9f2;border-radius:17px;box-shadow:0 8px 25px rgba(26,35,72,.06);color:#172039}.gmc-visitor-heading{font-weight:800;font-size:16px;margin-bottom:12px}.gmc-visitor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.gmc-visitor-grid>div{background:#f4f6fb;border-radius:12px;padding:12px;min-width:0}.gmc-visitor-grid strong{display:block;font-size:24px;line-height:1.3;font-variant-numeric:tabular-nums}.gmc-visitor-grid span{display:block;font-size:12px;color:#65708a;margin-top:3px}.gmc-visitor-note{font-size:11px;color:#65708a;margin:12px 0 0}@media(max-width:560px){.gmc-visitor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}';
+  document.head.appendChild(style);
+  const mount = () => {
+    const proofs = document.querySelector(".proofs");
+    if (proofs && !card.isConnected) proofs.appendChild(card);
+    updateLanguage();
+  };
+  function updateLanguage() {
+    const lang = (document.documentElement.lang || "en").toLowerCase().split("-")[0];
+    const w = words[lang] || words.en;
+    card.querySelector(".gmc-visitor-heading").textContent = w.title;
+    card.querySelector(".gmc-visitor-note").textContent = w.note;
+    card.querySelectorAll("[data-label]").forEach(node => node.textContent = w[node.dataset.label]);
+  }
+  async function rpc(name, body) {
+    const response = await fetch(endpoint + name, {
+      method: "POST",
+      headers: {"apikey": config.publishableKey, "Authorization": "Bearer " + config.publishableKey, "Content-Type":"application/json"},
+      body: JSON.stringify(body || {})
+    });
+    if (!response.ok) throw new Error("Visitor statistics unavailable");
+    return response.json();
+  }
+  async function refresh() {
+    try {
+      await rpc("gmc_record_visitor", {p_visitor_id: visitorId});
+      const stats = await rpc("gmc_get_visitor_stats");
+      Object.entries({total:stats.total,today:stats.today,online:stats.online,last7:stats.last7}).forEach(([name,value]) => {
+        const node = card.querySelector('[data-stat="' + name + '"]');
+        if (node && Number.isFinite(Number(value))) node.textContent = new Intl.NumberFormat().format(Number(value));
+      });
+    } catch (_) {
+      card.querySelectorAll("[data-stat]").forEach(node => node.textContent = "—");
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, {once:true});
+  else mount();
+  new MutationObserver(updateLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  refresh();
+  window.setInterval(refresh, 60000);
+})();
