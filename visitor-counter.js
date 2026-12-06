@@ -20,8 +20,8 @@
 
   const endpoint = config.url.replace(/\/$/, "") + "/rest/v1/rpc/";
   const words = {
-    en: {title:"Global visitor statistics",total:"Total visitors",today:"Today",online:"Online now",week:"Last 7 days",note:"Approximate total: historical GA4 users plus browsers counted since the new counter started. A returning person may be counted again.",countriesTitle:"Historical countries (GA4, Nov 24–Dec 6)"},
-    bn: {title:"ওয়েবসাইটের ভিজিটর পরিসংখ্যান",total:"মোট ভিজিটর",today:"আজকের ভিজিটর",online:"এখন অনলাইনে",week:"গত ৭ দিন",note:"আনুমানিক মোট: আগের GA4 ভিজিটর ও নতুন কাউন্টারের ব্রাউজার যোগ করা হয়েছে। পুরোনো কেউ আবার এলে দ্বিতীয়বার গণনা হতে পারে।",countriesTitle:"আগের দেশভিত্তিক তথ্য (GA4, ২৪ নভেম্বর–৬ ডিসেম্বর)"}
+    en: {title:"Global visitor statistics",total:"Total visitors",today:"Today",online:"Online now",week:"Last 7 days",note:"Approximate total: historical GA4 users who accepted analytics plus browsers counted since the new counter started. A returning person may be counted again.",countriesTitle:"Historical countries (GA4, Nov 24–Dec 6)"},
+    bn: {title:"ওয়েবসাইটের ভিজিটর পরিসংখ্যান",total:"মোট ভিজিটর",today:"আজকের ভিজিটর",online:"এখন অনলাইনে",week:"গত ৭ দিন",note:"আনুমানিক মোট: আগের GA4-এ অ্যানালিটিক্স অনুমতি দেওয়া ভিজিটর ও নতুন কাউন্টারের ব্রাউজার যোগ করা হয়েছে। পুরোনো কেউ আবার এলে দ্বিতীয়বার গণনা হতে পারে।",countriesTitle:"আগের দেশভিত্তিক তথ্য (GA4, ২৪ নভেম্বর–৬ ডিসেম্বর)"}
   };
   const card = document.createElement("section");
   card.className = "gmc-visitor-card";
