@@ -44,6 +44,7 @@ jobs:
             '_headers',
             '_routes.json',
             'favicon.svg',
+            'global-colors.css',
             'robots.txt',
             'sitemap.xml',
             'analytics.js',
@@ -103,6 +104,7 @@ jobs:
             if (!fs.existsSync(file)) continue;
             const html = fs.readFileSync(file, 'utf8');
 
+            if (!html.includes('href="/global-colors.css?v=1"')) errors.push(file + ': missing shared global color stylesheet');
             if (!/<title>[^<]+<\/title>/i.test(html)) {
               errors.push(file + ': missing page title');
             }
@@ -117,7 +119,7 @@ jobs:
               
               const clean = decodeURIComponent(ref.split(/[?#]/, 1)[0]);
               if (!clean) continue;
-              const target = path.resolve(path.dirname(file), clean);
+              const target = clean.startsWith('/') ? path.resolve(clean.slice(1)) : path.resolve(path.dirname(file), clean);
               const candidates = [target, path.join(target, 'index.html')];
               if (!candidates.some((candidate) => fs.existsSync(candidate))) {
                 errors.push(file + ': broken local link or asset: ' + ref);
@@ -225,6 +227,10 @@ jobs:
           try { new Function(analytics); } catch (error) { errors.push('analytics.js: syntax error: ' + error.message); }
           try { new Function(countryDollar); } catch (error) { errors.push('country-dollar.js: syntax error: ' + error.message); }
           if (!home.includes('country-dollar.js?v=9')) errors.push('index.html: currency chart script cache version must be refreshed');
+          const globalColors = fs.readFileSync('global-colors.css', 'utf8');
+          for (const token of ['--gmc-indigo:#5142b8','--gmc-teal:#087f83','--gmc-green:#087f5b','--gmc-amber:#a85b13']) {
+            if (!globalColors.includes(token)) errors.push('global-colors.css: missing required text color token ' + token);
+          }
           if (!countryDollar.includes('/v2/rates?base=USD&quotes=')) errors.push('country-dollar.js: missing historical Frankfurter v2 rate request');
           try { new Function(savedCalculations); } catch (error) { errors.push('save-calculations.js: syntax error: ' + error.message); }
           try { new Function(accountScript); } catch (error) { errors.push('account.js: syntax error: ' + error.message); }
