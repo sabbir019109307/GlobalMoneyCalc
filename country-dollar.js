@@ -4,7 +4,7 @@
   const status=document.getElementById("countryDollarStatus");
   if(!select||!result||!status)return;
   const countryCurrency={KW:"KWD",BD:"BDT",SA:"SAR",AE:"AED",IN:"INR",PK:"PKR",PH:"PHP",GB:"GBP",US:"USD",CA:"CAD",AU:"AUD",JP:"JPY",CN:"CNY",MY:"MYR",SG:"SGD",QA:"QAR",OM:"OMR",BH:"BHD",TR:"TRY",ZA:"ZAR",NG:"NGN",KE:"KES",VN:"VND",TH:"THB",ID:"IDR",CH:"CHF",NZ:"NZD",LK:"LKR",NP:"NPR",DE:"EUR",FR:"EUR",IT:"EUR",ES:"EUR",NL:"EUR",BE:"EUR",PT:"EUR",IE:"EUR",AT:"EUR",FI:"EUR",GR:"EUR"};
-  let rates=null,updated=null,history=[],rangeDays=7,historyCurrency="",requestId=0;
+  let rates=null,updated=null,history=[],rangeDays=7,historyCurrency="",historyLoading=false,requestId=0;
   const labels={KWD:"Kuwaiti dinar",BDT:"Bangladeshi taka",SAR:"Saudi riyal",AED:"UAE dirham",INR:"Indian rupee",PKR:"Pakistani rupee",PHP:"Philippine peso",EUR:"Euro",GBP:"Pound sterling",USD:"US dollar",CAD:"Canadian dollar",AUD:"Australian dollar",JPY:"Japanese yen",CNY:"Chinese yuan",MYR:"Malaysian ringgit",SGD:"Singapore dollar",QAR:"Qatari riyal",OMR:"Omani rial",BHD:"Bahraini dinar",TRY:"Turkish lira",ZAR:"South African rand",NGN:"Nigerian naira",KES:"Kenyan shilling",VND:"Vietnamese dong",THB:"Thai baht",IDR:"Indonesian rupiah",CHF:"Swiss franc",NZD:"New Zealand dollar",LKR:"Sri Lankan rupee",NPR:"Nepalese rupee"};
   const t=(en,bn)=>((document.documentElement.lang||"en").toLowerCase()==="bn"?bn:en);
   function fmt(n,code){return new Intl.NumberFormat(document.documentElement.lang||"en",{maximumFractionDigits:code==="IDR"||code==="VND"?0:5}).format(n);}
@@ -34,11 +34,11 @@
     let box=document.getElementById("countryDollarChart");
     if(box)return box;
     box=document.createElement("div");box.id="countryDollarChart";box.className="gmc-dollar-chart";
-    box.innerHTML='<div class="gmc-chart-head"><strong>'+t("Rate movement","রেটের ওঠানামা")+'</strong><div class="gmc-range"><button type="button" data-days="7" class="active">7D</button><button type="button" data-days="30">30D</button></div></div><div id="gmcTrend" class="gmc-trend"></div><div id="gmcChartStats" class="gmc-chart-stats"><div><small>'+t("LATEST","সর্বশেষ")+'</small><strong id="gmcLatestStat">—</strong></div><div><small>'+t("AVERAGE","গড়")+'</small><strong id="gmcAverageStat">—</strong></div><div><small>'+t("HIGH","সর্বোচ্চ")+'</small><strong id="gmcHighStat">—</strong></div><div><small>'+t("LOW","সর্বনিম্ন")+'</small><strong id="gmcLowStat">—</strong></div></div><div class="gmc-focus-value" aria-live="polite"><div><small id="gmcFocusDate">'+t("Select a point on the chart","চার্টের একটি বিন্দু নির্বাচন করুন")+'</small><strong id="gmcFocusRate">—</strong></div><small id="gmcFocusDelta"></small></div><svg id="gmcDollarSvg" viewBox="0 0 600 190" role="img" tabindex="0" aria-label="Interactive historical exchange rate chart. Use left and right arrow keys to inspect dates." preserveAspectRatio="none"><g stroke="#e9edf4" stroke-width="1"><line x1="76" y1="18" x2="588" y2="18"/><line x1="76" y1="60" x2="588" y2="60"/><line x1="76" y1="103" x2="588" y2="103"/><line x1="76" y1="146" x2="588" y2="146"/></g><g id="gmcYAxis" fill="#8791a5" font-size="10" text-anchor="end"></g><path id="gmcDollarArea" d="" fill="#16a085" opacity=".13"></path><path id="gmcDollarPath" d="" fill="none" stroke="#16a085" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path><line id="gmcCrosshair" x1="0" x2="0" y1="18" y2="146" stroke="#8390a8" stroke-width="1.2" stroke-dasharray="4 4" style="display:none"/><circle id="gmcSelectedDot" cx="0" cy="0" r="6" fill="#16a085" stroke="#fff" stroke-width="2.5" style="display:none"/></svg><div class="gmc-chart-dates"><span id="gmcChartStart"></span><span id="gmcChartEnd"></span></div><small id="gmcChartNote"></small>';
+    box.innerHTML='<div class="gmc-chart-head"><strong>'+t("Rate movement","রেটের ওঠানামা")+'</strong><div class="gmc-range"><button type="button" data-days="7" class="active" aria-pressed="true">7D</button><button type="button" data-days="30" aria-pressed="false">30D</button></div></div><div id="gmcTrend" class="gmc-trend"></div><div id="gmcChartStats" class="gmc-chart-stats"><div><small>'+t("LATEST","সর্বশেষ")+'</small><strong id="gmcLatestStat">—</strong></div><div><small>'+t("AVERAGE","গড়")+'</small><strong id="gmcAverageStat">—</strong></div><div><small>'+t("HIGH","সর্বোচ্চ")+'</small><strong id="gmcHighStat">—</strong></div><div><small>'+t("LOW","সর্বনিম্ন")+'</small><strong id="gmcLowStat">—</strong></div></div><div class="gmc-focus-value" aria-live="polite"><div><small id="gmcFocusDate">'+t("Select a point on the chart","চার্টের একটি বিন্দু নির্বাচন করুন")+'</small><strong id="gmcFocusRate">—</strong></div><small id="gmcFocusDelta"></small></div><svg id="gmcDollarSvg" viewBox="0 0 600 190" role="img" tabindex="0" aria-label="Interactive historical exchange rate chart. Use left and right arrow keys to inspect dates." preserveAspectRatio="none"><g stroke="#e9edf4" stroke-width="1"><line x1="76" y1="18" x2="588" y2="18"/><line x1="76" y1="60" x2="588" y2="60"/><line x1="76" y1="103" x2="588" y2="103"/><line x1="76" y1="146" x2="588" y2="146"/></g><g id="gmcYAxis" fill="#8791a5" font-size="10" text-anchor="end"></g><path id="gmcDollarArea" d="" fill="#16a085" opacity=".13"></path><path id="gmcDollarPath" d="" fill="none" stroke="#16a085" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path><line id="gmcCrosshair" x1="0" x2="0" y1="18" y2="146" stroke="#8390a8" stroke-width="1.2" stroke-dasharray="4 4" style="display:none"/><circle id="gmcSelectedDot" cx="0" cy="0" r="6" fill="#16a085" stroke="#fff" stroke-width="2.5" style="display:none"/></svg><div class="gmc-chart-dates"><span id="gmcChartStart"></span><span id="gmcChartEnd"></span></div><small id="gmcChartNote"></small>';
     const style=document.createElement("style");
-    style.textContent='.gmc-dollar-chart{margin-top:14px;padding:14px;border:1px solid #e8eaf2;border-radius:14px;background:#fff}.gmc-chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.gmc-chart-head strong{font-size:14px}.gmc-range{display:flex;gap:5px}.gmc-range button{border:1px solid #dce2ee;background:#fff;color:#53607a;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer}.gmc-range button.active{background:#eeeaff;border-color:#a99cff;color:#5742cf}.gmc-trend{font-size:13px;font-weight:800;margin:9px 0 0}.gmc-chart-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0 8px}.gmc-chart-stats>div{background:#f6f8fc;border:1px solid #edf0f6;border-radius:10px;padding:8px 7px;min-width:0}.gmc-chart-stats small{display:block;color:#778198;font-size:9px;font-weight:800;letter-spacing:.35px}.gmc-chart-stats strong{display:block;color:#26334b;font-size:11px;margin-top:4px;overflow-wrap:anywhere}.gmc-focus-value{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;margin:8px 0 0;border-radius:10px;background:#f7f8fc;min-height:48px}.gmc-focus-value>div{min-width:0}.gmc-focus-value small{display:block;color:#78839a;font-size:10px;line-height:1.5}.gmc-focus-value strong{display:block;color:#26334b;font-size:14px;margin-top:2px}.gmc-focus-value>small{text-align:right;font-weight:700}.gmc-dollar-chart svg{display:block;width:100%;height:160px;margin-top:6px;overflow:visible;touch-action:pan-y}.gmc-dollar-chart svg circle[tabindex]{cursor:pointer}.gmc-chart-dates{display:flex;justify-content:space-between;color:#758099;font-size:10px}.gmc-dollar-chart>small{display:block;color:#758099;font-size:10px;margin-top:8px;line-height:1.5}@media(max-width:380px){.gmc-chart-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gmc-chart-stats strong{font-size:12px}}';
+    style.textContent='.gmc-dollar-chart{margin-top:14px;padding:14px;border:1px solid #e8eaf2;border-radius:14px;background:#fff}.gmc-chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.gmc-chart-head strong{font-size:14px}.gmc-range{display:flex;gap:5px}.gmc-range button{border:1px solid #dce2ee;background:#fff;color:#53607a;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer}.gmc-range button.active{background:#eeeaff;border-color:#a99cff;color:#5742cf}.gmc-trend{font-size:13px;font-weight:800;margin:9px 0 0}.gmc-chart-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0 8px}.gmc-chart-stats>div{background:#f6f8fc;border:1px solid #edf0f6;border-radius:10px;padding:8px 7px;min-width:0}.gmc-chart-stats small{display:block;color:#778198;font-size:9px;font-weight:800;letter-spacing:.35px}.gmc-chart-stats strong{display:block;color:#26334b;font-size:11px;margin-top:4px;overflow-wrap:anywhere}.gmc-focus-value{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;margin:8px 0 0;border-radius:10px;background:#f7f8fc;min-height:48px}.gmc-focus-value>div{min-width:0}.gmc-focus-value small{display:block;color:#78839a;font-size:10px;line-height:1.5}.gmc-focus-value strong{display:block;color:#26334b;font-size:14px;margin-top:2px}.gmc-focus-value>small{text-align:right;font-weight:700}.gmc-dollar-chart svg{display:block;width:100%;height:160px;margin-top:6px;overflow:visible;touch-action:pan-y}.gmc-dollar-chart svg circle[tabindex]{cursor:pointer}.gmc-dollar-chart svg:focus-visible{outline:3px solid #93b4ff;outline-offset:4px;border-radius:8px}.gmc-dollar-chart svg circle[tabindex]:focus{stroke:#172033;stroke-width:3}.gmc-chart-dates{display:flex;justify-content:space-between;color:#758099;font-size:10px}.gmc-dollar-chart>small{display:block;color:#758099;font-size:10px;margin-top:8px;line-height:1.5}@media(max-width:380px){.gmc-chart-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gmc-chart-stats strong{font-size:12px}}';
     document.head.appendChild(style);result.insertAdjacentElement("afterend",box);
-    box.querySelectorAll("[data-days]").forEach(btn=>btn.addEventListener("click",()=>{rangeDays=Number(btn.dataset.days);box.querySelectorAll("[data-days]").forEach(b=>b.classList.toggle("active",b===btn));drawHistory();}));
+    box.querySelectorAll("[data-days]").forEach(btn=>btn.addEventListener("click",()=>{rangeDays=Number(btn.dataset.days);box.querySelectorAll("[data-days]").forEach(b=>{b.classList.toggle("active",b===btn);b.setAttribute("aria-pressed",String(b===btn));});drawHistory();}));
     const svg=document.getElementById("gmcDollarSvg");
     function pointAtEvent(event){
       if(!activeChartCoords.length)return;
@@ -50,6 +50,16 @@
     svg.addEventListener("pointermove",pointAtEvent);
     svg.addEventListener("pointerdown",pointAtEvent);
     svg.addEventListener("pointerleave",()=>{const guide=document.getElementById("gmcCrosshair");if(guide)guide.style.display="none";});
+    svg.addEventListener("keydown",event=>{
+      if(!activeChartData.length)return;
+      let next=activeChartIndex;
+      if(event.key==="ArrowLeft")next=Math.max(0,activeChartIndex-1);
+      else if(event.key==="ArrowRight")next=Math.min(activeChartData.length-1,activeChartIndex+1);
+      else if(event.key==="Home")next=0;
+      else if(event.key==="End")next=activeChartData.length-1;
+      else return;
+      event.preventDefault();selectChartPoint(next,true);
+    });
     return box;
   }
   function drawHistory(){
@@ -67,7 +77,8 @@
       ["gmcCrosshair","gmcSelectedDot"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});
       const focus=document.getElementById("gmcFocusRate");if(focus)focus.textContent="—";
       const focusDelta=document.getElementById("gmcFocusDelta");if(focusDelta)focusDelta.textContent="";
-      trend.textContent=t("Historical chart is unavailable right now.","ঐতিহাসিক চার্টের তথ্য এখন পাওয়া যাচ্ছে না।");
+      trend.textContent=historyLoading?t("Loading daily reference history…","দৈনিক পুরোনো রেট লোড হচ্ছে…"):t("Historical chart is unavailable right now.","ঐতিহাসিক চার্টের তথ্য এখন পাওয়া যাচ্ছে না।");
+      note.textContent=historyLoading?t("Loading published daily observations…","প্রকাশিত দৈনিক রেট লোড হচ্ছে…"):"";
       return;
     }
     const vals=points.map(p=>p.value),min=Math.min(...vals),max=Math.max(...vals),first=vals[0],last=vals[vals.length-1];
@@ -127,7 +138,7 @@
     }).filter(p=>/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&Number.isFinite(p.value)&&p.value>0).sort((a,b)=>a.date.localeCompare(b.date));
   }
   async function loadHistory(code,id){
-    history=[];historyCurrency=code;drawHistory();
+    history=[];historyCurrency=code;historyLoading=true;drawHistory();
     const end=new Date(),start=new Date(end);start.setUTCDate(start.getUTCDate()-29);
     const iso=d=>d.toISOString().slice(0,10);
     const url="https://api.frankfurter.dev/v2/rates?base=USD&quotes="+encodeURIComponent(code)+"&from="+iso(start)+"&to="+iso(end);
@@ -137,14 +148,14 @@
       const data=await response.json();if(id!==requestId)return;
       history=normalizeHistory(data,code);
       if(!history.length)throw Error("No daily history returned");
-      drawHistory();
+      historyLoading=false;drawHistory();
     }catch(error){
       if(id!==requestId)return;
-      history=[];drawHistory();
+      historyLoading=false;history=[];drawHistory();
       document.getElementById("gmcChartNote").textContent=t("Historical data is temporarily unavailable for this currency. Please try again later.","এই মুদ্রার পুরোনো রেট এখন পাওয়া যাচ্ছে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন।");
     }
   }
-  select.addEventListener("change",()=>{show();const id=++requestId;loadHistory(select.value,id);});
+  select.addEventListener("change",()=>{const id=++requestId;history=[];historyLoading=true;show();loadHistory(select.value,id);});
   async function init(){
     const id=++requestId;
     try{
@@ -160,7 +171,7 @@
     try{
       const data=await getJson("https://api.exchangerate.dev/v1/latest/USD");
       if(id!==requestId)return;
-      rates=data.rates;updated=data.data_updated_at||data.timestamp||Date.now();show();
+      rates=data.rates;updated=data.data_updated_at||data.timestamp||Date.now();historyLoading=true;show();
       status.textContent="Reference rates · Updated "+new Date(updated).toLocaleString()+". Rates may differ from banks and exchange offices.";
       await loadHistory(select.value,id);
     }catch(e){result.innerHTML="<small>Exchange rates are temporarily unavailable. Please try again later.</small>";status.textContent="Unable to load reference rates right now.";}
