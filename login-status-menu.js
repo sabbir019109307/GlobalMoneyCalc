@@ -7,6 +7,7 @@
   const statsLink=document.getElementById("gmcVisitorStatsLink");
   const signOutButton=document.getElementById("gmcSignOutButton");
   const ownerHeading=panel?.querySelector(".gmc-owner-menu-heading");
+  const ownerGroup=panel?.querySelector(".gmc-owner-menu-group");
   if(!button||!panel||!status)return;
   const OWNER_EMAIL="wwwsabbir401@gmail.com";
   const lang=()=> (document.documentElement.lang||"en").toLowerCase().split("-")[0];
@@ -23,11 +24,19 @@
     Object.entries(ids).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=w[key];});
     const isOwner=(user?.email||"").toLowerCase()===OWNER_EMAIL;
     if(statsLink)statsLink.hidden=!isOwner;
-    if(ownerHeading)ownerHeading.hidden=!isOwner;
-    panel.querySelectorAll(".gmc-menu-heading:not(.gmc-owner-menu-heading)").forEach((heading,index)=>{if(w.groups?.[index])heading.textContent=w.groups[index];});
-    if(ownerHeading&&w.groups?.[6])ownerHeading.textContent=w.groups[6];
+    if(ownerGroup)ownerGroup.hidden=!isOwner;
+    panel.querySelectorAll(".gmc-menu-heading:not(.gmc-owner-menu-heading)").forEach((heading,index)=>{if(w.groups?.[index]&&heading.firstChild)heading.firstChild.nodeValue=w.groups[index]+" ";});
+    if(ownerHeading&&w.groups?.[6]&&ownerHeading.firstChild)ownerHeading.firstChild.nodeValue=w.groups[6]+" ";
     if(signOutButton)signOutButton.hidden=!user;
   }
+  panel.querySelectorAll(".gmc-menu-heading").forEach(heading=>heading.addEventListener("click",()=>{
+    const target=document.getElementById(heading.getAttribute("aria-controls"));
+    if(!target)return;
+    const willOpen=target.hidden;
+    panel.querySelectorAll(".gmc-menu-items").forEach(items=>{items.hidden=true;});
+    panel.querySelectorAll(".gmc-menu-heading").forEach(item=>{item.setAttribute("aria-expanded","false");const icon=item.querySelector("span");if(icon)icon.textContent="＋";});
+    if(willOpen){target.hidden=false;heading.setAttribute("aria-expanded","true");const icon=heading.querySelector("span");if(icon)icon.textContent="−";}
+  }));
   button.addEventListener("click",()=>{panel.hidden=!panel.hidden;button.setAttribute("aria-expanded",String(!panel.hidden));});
   document.addEventListener("click",event=>{if(!event.target.closest(".gmc-account-menu")){panel.hidden=true;button.setAttribute("aria-expanded","false");}});
   panel.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener("click",()=>{panel.hidden=true;button.setAttribute("aria-expanded","false");}));
