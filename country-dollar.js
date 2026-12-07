@@ -58,9 +58,13 @@
     const path=document.getElementById("gmcDollarPath"),area=document.getElementById("gmcDollarArea"),trend=document.getElementById("gmcTrend");
     const note=document.getElementById("gmcChartNote"),svg=document.getElementById("gmcDollarSvg");
     if(!points.length){
+      activeChartData=[];activeChartCoords=[];
       path.setAttribute("d","");area.setAttribute("d","");
       ["gmcLatestStat","gmcAverageStat","gmcHighStat","gmcLowStat"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent="—";});
       const layer=svg.querySelector("#gmcPointLayer");if(layer)layer.innerHTML="";
+      ["gmcCrosshair","gmcSelectedDot"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});
+      const focus=document.getElementById("gmcFocusRate");if(focus)focus.textContent="—";
+      const focusDelta=document.getElementById("gmcFocusDelta");if(focusDelta)focusDelta.textContent="";
       trend.textContent=t("Historical chart is unavailable right now.","ঐতিহাসিক চার্টের তথ্য এখন পাওয়া যাচ্ছে না।");
       return;
     }
@@ -112,7 +116,15 @@
   }
   function normalizeHistory(data,code){
     let rows=Array.isArray(data.data)?data.data:Array.isArray(data.rates)?data.rates:[];
-    return rows.map(row=>({date:row.date||row.timestamp||row.effective_at,value:Number((row.rates&&row.rates[code])??row[code]??row.rate)})).filter(p=>p.date&&Number.isFinite(p.value)&&p.value>0).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    return rows.map(row=>{
+      const rawDate=row.date||row.timestamp||row.effective_at;
+      let date="";
+      if(typeof rawDate==="number"||(typeof rawDate==="string"&&/^\\d{10,13}$/.test(rawDate))){
+        const stamp=Number(rawDate),milliseconds=stamp>1e12?stamp:stamp*1000;
+        date=new Date(milliseconds).toISOString().slice(0,10);
+      }else if(rawDate)date=String(rawDate).slice(0,10);
+      return {date,value:Number((row.rates&&row.rates[code])??row[code]??row.rate)};
+    }).filter(p=>/^\\d{4}-\\d{2}-\\d{2}$/.test(p.date)&&Number.isFinite(p.value)&&p.value>0).sort((a,b)=>a.date.localeCompare(b.date));
   }
   async function loadHistory(code,id){
     history=[];historyCurrency=code;drawHistory();
