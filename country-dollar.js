@@ -8,55 +8,96 @@
   const labels={KWD:"Kuwaiti dinar",BDT:"Bangladeshi taka",SAR:"Saudi riyal",AED:"UAE dirham",INR:"Indian rupee",PKR:"Pakistani rupee",PHP:"Philippine peso",EUR:"Euro",GBP:"Pound sterling",USD:"US dollar",CAD:"Canadian dollar",AUD:"Australian dollar",JPY:"Japanese yen",CNY:"Chinese yuan",MYR:"Malaysian ringgit",SGD:"Singapore dollar",QAR:"Qatari riyal",OMR:"Omani rial",BHD:"Bahraini dinar",TRY:"Turkish lira",ZAR:"South African rand",NGN:"Nigerian naira",KES:"Kenyan shilling",VND:"Vietnamese dong",THB:"Thai baht",IDR:"Indonesian rupiah",CHF:"Swiss franc",NZD:"New Zealand dollar",LKR:"Sri Lankan rupee",NPR:"Nepalese rupee"};
   const t=(en,bn)=>((document.documentElement.lang||"en").toLowerCase()==="bn"?bn:en);
   function fmt(n,code){return new Intl.NumberFormat(document.documentElement.lang||"en",{maximumFractionDigits:code==="IDR"||code==="VND"?0:5}).format(n);}
+  let activeChartData=[],activeChartCoords=[],activeChartCode="",activeChartColor="#12a879";
+  function selectChartPoint(index,showGuide){
+    if(!activeChartData.length||!activeChartCoords[index])return;
+    const p=activeChartData[index],prev=activeChartData[Math.max(0,index-1)];
+    const delta=p.value-prev.value,pct=prev.value?(delta/prev.value)*100:0;
+    const dateEl=document.getElementById("gmcFocusDate"),rateEl=document.getElementById("gmcFocusRate"),deltaEl=document.getElementById("gmcFocusDelta");
+    if(dateEl)dateEl.textContent=p.date;
+    if(rateEl)rateEl.textContent=fmt(p.value,activeChartCode)+" "+activeChartCode;
+    if(deltaEl){
+      if(index===0)deltaEl.textContent=t("First available observation","প্রথম পাওয়া রেট");
+      else deltaEl.textContent=(delta>=0?"▲ ":"▼ ")+fmt(Math.abs(delta),activeChartCode)+" ("+(delta>=0?"+":"")+pct.toFixed(3)+"%) "+t("vs previous observation","আগের রেটের তুলনায়");
+      deltaEl.style.color=index===0?"#748096":(delta>=0?"#d94b55":"#12a879");
+    }
+    const guide=document.getElementById("gmcCrosshair"),dot=document.getElementById("gmcSelectedDot");
+    if(guide&&dot){
+      guide.setAttribute("x1",activeChartCoords[index][0]);guide.setAttribute("x2",activeChartCoords[index][0]);
+      guide.setAttribute("y1","18");guide.setAttribute("y2","146");
+      guide.style.display=showGuide?"block":"none";
+      dot.setAttribute("cx",activeChartCoords[index][0]);dot.setAttribute("cy",activeChartCoords[index][1]);
+      dot.style.display="block";
+    }
+  }
   function ensureChart(){
     let box=document.getElementById("countryDollarChart");
     if(box)return box;
     box=document.createElement("div");box.id="countryDollarChart";box.className="gmc-dollar-chart";
-    box.innerHTML='<div class="gmc-chart-head"><strong>'+t("Rate movement","রেটের ওঠানামা")+'</strong><div class="gmc-range"><button type="button" data-days="7" class="active">7D</button><button type="button" data-days="30">30D</button></div></div><div id="gmcTrend" class="gmc-trend"></div><div id="gmcChartStats" class="gmc-chart-stats"></div><svg id="gmcDollarSvg" viewBox="0 0 600 190" role="img" aria-label="Interactive historical exchange rate chart" preserveAspectRatio="none"><defs><linearGradient id="gmcChartFade" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#16a085" stop-opacity=".22"/><stop offset="100%" stop-color="#16a085" stop-opacity="0"/></linearGradient></defs><g stroke="#e9edf4" stroke-width="1"><line x1="54" y1="18" x2="588" y2="18"/><line x1="54" y1="60" x2="588" y2="60"/><line x1="54" y1="103" x2="588" y2="103"/><line x1="54" y1="146" x2="588" y2="146"/></g><path id="gmcDollarArea" d="" fill="#16a085" opacity=".13"></path><path id="gmcDollarPath" d="" fill="none" stroke="#16a085" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><div class="gmc-chart-dates"><span id="gmcChartStart"></span><span id="gmcChartEnd"></span></div><small id="gmcChartNote"></small>';
-    const style=document.createElement("style");style.textContent='.gmc-dollar-chart{margin-top:14px;padding:14px;border:1px solid #e8eaf2;border-radius:14px;background:#fff}.gmc-chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.gmc-chart-head strong{font-size:14px}.gmc-range{display:flex;gap:5px}.gmc-range button{border:1px solid #dce2ee;background:#fff;color:#53607a;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer}.gmc-range button.active{background:#eeeaff;border-color:#a99cff;color:#5742cf}.gmc-trend{font-size:13px;font-weight:800;margin:9px 0 0}.gmc-chart-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 2px}.gmc-chart-stats>div{background:#f6f8fc;border:1px solid #edf0f6;border-radius:10px;padding:8px;min-width:0}.gmc-chart-stats small{display:block;color:#778198;font-size:9px;font-weight:800;letter-spacing:.4px}.gmc-chart-stats strong{display:block;color:#26334b;font-size:12px;margin-top:4px;overflow-wrap:anywhere}.gmc-dollar-chart svg{touch-action:pan-y}.gmc-dollar-chart svg circle:hover{r:6}.gmc-dollar-chart svg{display:block;width:100%;height:155px;margin-top:7px;overflow:visible}.gmc-chart-dates{display:flex;justify-content:space-between;color:#758099;font-size:10px}.gmc-dollar-chart>small{display:block;color:#758099;font-size:10px;margin-top:8px;line-height:1.5}';
+    box.innerHTML='<div class="gmc-chart-head"><strong>'+t("Rate movement","রেটের ওঠানামা")+'</strong><div class="gmc-range"><button type="button" data-days="7" class="active">7D</button><button type="button" data-days="30">30D</button></div></div><div id="gmcTrend" class="gmc-trend"></div><div id="gmcChartStats" class="gmc-chart-stats"><div><small>'+t("LATEST","সর্বশেষ")+'</small><strong id="gmcLatestStat">—</strong></div><div><small>'+t("AVERAGE","গড়")+'</small><strong id="gmcAverageStat">—</strong></div><div><small>'+t("HIGH","সর্বোচ্চ")+'</small><strong id="gmcHighStat">—</strong></div><div><small>'+t("LOW","সর্বনিম্ন")+'</small><strong id="gmcLowStat">—</strong></div></div><div class="gmc-focus-value"><div><small id="gmcFocusDate">'+t("Select a point on the chart","চার্টের একটি বিন্দু নির্বাচন করুন")+'</small><strong id="gmcFocusRate">—</strong></div><small id="gmcFocusDelta"></small></div><svg id="gmcDollarSvg" viewBox="0 0 600 190" role="img" aria-label="Interactive historical exchange rate chart" preserveAspectRatio="none"><g stroke="#e9edf4" stroke-width="1"><line x1="76" y1="18" x2="588" y2="18"/><line x1="76" y1="60" x2="588" y2="60"/><line x1="76" y1="103" x2="588" y2="103"/><line x1="76" y1="146" x2="588" y2="146"/></g><g id="gmcYAxis" fill="#8791a5" font-size="10" text-anchor="end"></g><path id="gmcDollarArea" d="" fill="#16a085" opacity=".13"></path><path id="gmcDollarPath" d="" fill="none" stroke="#16a085" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path><line id="gmcCrosshair" x1="0" x2="0" y1="18" y2="146" stroke="#8390a8" stroke-width="1.2" stroke-dasharray="4 4" style="display:none"/><circle id="gmcSelectedDot" cx="0" cy="0" r="6" fill="#16a085" stroke="#fff" stroke-width="2.5" style="display:none"/></svg><div class="gmc-chart-dates"><span id="gmcChartStart"></span><span id="gmcChartEnd"></span></div><small id="gmcChartNote"></small>';
+    const style=document.createElement("style");
+    style.textContent='.gmc-dollar-chart{margin-top:14px;padding:14px;border:1px solid #e8eaf2;border-radius:14px;background:#fff}.gmc-chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.gmc-chart-head strong{font-size:14px}.gmc-range{display:flex;gap:5px}.gmc-range button{border:1px solid #dce2ee;background:#fff;color:#53607a;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer}.gmc-range button.active{background:#eeeaff;border-color:#a99cff;color:#5742cf}.gmc-trend{font-size:13px;font-weight:800;margin:9px 0 0}.gmc-chart-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0 8px}.gmc-chart-stats>div{background:#f6f8fc;border:1px solid #edf0f6;border-radius:10px;padding:8px 7px;min-width:0}.gmc-chart-stats small{display:block;color:#778198;font-size:9px;font-weight:800;letter-spacing:.35px}.gmc-chart-stats strong{display:block;color:#26334b;font-size:11px;margin-top:4px;overflow-wrap:anywhere}.gmc-focus-value{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;margin:8px 0 0;border-radius:10px;background:#f7f8fc;min-height:48px}.gmc-focus-value>div{min-width:0}.gmc-focus-value small{display:block;color:#78839a;font-size:10px;line-height:1.5}.gmc-focus-value strong{display:block;color:#26334b;font-size:14px;margin-top:2px}.gmc-focus-value>small{text-align:right;font-weight:700}.gmc-dollar-chart svg{display:block;width:100%;height:160px;margin-top:6px;overflow:visible;touch-action:pan-y}.gmc-dollar-chart svg circle[tabindex]{cursor:pointer}.gmc-chart-dates{display:flex;justify-content:space-between;color:#758099;font-size:10px}.gmc-dollar-chart>small{display:block;color:#758099;font-size:10px;margin-top:8px;line-height:1.5}@media(max-width:380px){.gmc-chart-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gmc-chart-stats strong{font-size:12px}}';
     document.head.appendChild(style);result.insertAdjacentElement("afterend",box);
     box.querySelectorAll("[data-days]").forEach(btn=>btn.addEventListener("click",()=>{rangeDays=Number(btn.dataset.days);box.querySelectorAll("[data-days]").forEach(b=>b.classList.toggle("active",b===btn));drawHistory();}));
+    const svg=document.getElementById("gmcDollarSvg");
+    function pointAtEvent(event){
+      if(!activeChartCoords.length)return;
+      const rect=svg.getBoundingClientRect(),x=((event.clientX-rect.left)/Math.max(1,rect.width))*600;
+      let nearest=0,distance=Infinity;
+      activeChartCoords.forEach((p,i)=>{const d=Math.abs(p[0]-x);if(d<distance){distance=d;nearest=i;}});
+      selectChartPoint(nearest,true);
+    }
+    svg.addEventListener("pointermove",pointAtEvent);
+    svg.addEventListener("pointerdown",pointAtEvent);
+    svg.addEventListener("pointerleave",()=>{const guide=document.getElementById("gmcCrosshair");if(guide)guide.style.display="none";});
     return box;
   }
   function drawHistory(){
-    const box=ensureChart(),code=select.value,points=history.slice(-rangeDays);
+    ensureChart();
+    const code=select.value,points=history.slice(-rangeDays);
     const path=document.getElementById("gmcDollarPath"),area=document.getElementById("gmcDollarArea"),trend=document.getElementById("gmcTrend");
-    const note=document.getElementById("gmcChartNote");
+    const note=document.getElementById("gmcChartNote"),svg=document.getElementById("gmcDollarSvg");
     if(!points.length){
       path.setAttribute("d","");area.setAttribute("d","");
-      const stats=document.getElementById("gmcChartStats");if(stats)stats.innerHTML="";
+      ["gmcLatestStat","gmcAverageStat","gmcHighStat","gmcLowStat"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent="—";});
+      const layer=svg.querySelector("#gmcPointLayer");if(layer)layer.innerHTML="";
       trend.textContent=t("Historical chart is unavailable right now.","ঐতিহাসিক চার্টের তথ্য এখন পাওয়া যাচ্ছে না।");
       return;
     }
     const vals=points.map(p=>p.value),min=Math.min(...vals),max=Math.max(...vals),first=vals[0],last=vals[vals.length-1];
-    const span=max-min||Math.max(Math.abs(max)*.001,1e-8),left=54,right=588,top=18,bottom=146;
+    const average=vals.reduce((sum,value)=>sum+value,0)/vals.length;
+    const span=max-min||Math.max(Math.abs(max)*.001,1e-8),left=76,right=588,top=18,bottom=146;
     const coords=vals.map((v,i)=>[left+i*((right-left)/Math.max(1,vals.length-1)),bottom-((v-min)/span)*(bottom-top)]);
+    activeChartData=points;activeChartCoords=coords;activeChartCode=code;
     const smooth=coords.map((p,i)=>{if(!i)return "M"+p[0].toFixed(1)+" "+p[1].toFixed(1);const prev=coords[i-1],cx=(prev[0]+p[0])/2;return " C"+cx.toFixed(1)+" "+prev[1].toFixed(1)+", "+cx.toFixed(1)+" "+p[1].toFixed(1)+", "+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join("");
-    const rising=last>=first,color=rising?"#e05260":"#12a879";
+    const rising=last>=first,color=rising?"#e05260":"#12a879";activeChartColor=color;
     path.setAttribute("d",smooth);path.setAttribute("stroke",color);
     area.setAttribute("d",smooth+" L "+right+" "+bottom+" L "+left+" "+bottom+" Z");area.setAttribute("fill",color);
-    area.setAttribute("opacity",".13");
     const change=(last/first-1)*100;
     trend.style.color=color;
-    trend.textContent=(rising?"▲ ":"▼ ")+Math.abs(change).toFixed(3)+"% "+(rising?t("up from start","শুরুর তুলনায় বেড়েছে"):t("down from start","শুরুর তুলনায় কমেছে"));
-    const stats=document.getElementById("gmcChartStats");
-    if(stats)stats.innerHTML='<div><small>'+t("CURRENT","বর্তমান")+'</small><strong>'+fmt(last,code)+' '+code+'</strong></div><div><small>'+t("HIGH","সর্বোচ্চ")+'</small><strong>'+fmt(max,code)+'</strong></div><div><small>'+t("LOW","সর্বনিম্ন")+'</small><strong>'+fmt(min,code)+'</strong></div>';
+    trend.textContent=(change>=0?"▲ ":"▼ ")+Math.abs(change).toFixed(3)+"% "+(rising?t("higher over this period","এই সময়ে বেড়েছে"):t("lower over this period","এই সময়ে কমেছে"));
+    document.getElementById("gmcLatestStat").textContent=fmt(last,code);
+    document.getElementById("gmcAverageStat").textContent=fmt(average,code);
+    document.getElementById("gmcHighStat").textContent=fmt(max,code);
+    document.getElementById("gmcLowStat").textContent=fmt(min,code);
     document.getElementById("gmcChartStart").textContent=points[0].date;
     document.getElementById("gmcChartEnd").textContent=points[points.length-1].date;
-    const svg=document.getElementById("gmcDollarSvg");
+    const yAxis=document.getElementById("gmcYAxis");yAxis.innerHTML="";
+    [max,(max+min)/2,min].forEach((value,i)=>{const label=document.createElementNS("http://www.w3.org/2000/svg","text");label.setAttribute("x","68");label.setAttribute("y",String([22,82,149][i]));label.textContent=fmt(value,code);yAxis.appendChild(label);});
     let layer=svg.querySelector("#gmcPointLayer");if(!layer){layer=document.createElementNS("http://www.w3.org/2000/svg","g");layer.id="gmcPointLayer";svg.appendChild(layer);}
     layer.innerHTML="";
     coords.forEach((p,i)=>{
       const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
-      c.setAttribute("cx",p[0]);c.setAttribute("cy",p[1]);c.setAttribute("r",points.length>15?"3.2":"4.3");
-      c.setAttribute("fill",color);c.setAttribute("stroke","#fff");c.setAttribute("stroke-width","2");
-      c.style.cursor="pointer";
-      const title=document.createElementNS("http://www.w3.org/2000/svg","title");
-      title.textContent=points[i].date+" · "+fmt(points[i].value,code)+" "+code;c.appendChild(title);
-      c.addEventListener("click",()=>{trend.textContent=points[i].date+" · "+fmt(points[i].value,code)+" "+code;});
+      c.setAttribute("cx",p[0]);c.setAttribute("cy",p[1]);c.setAttribute("r",points.length>15?"3.4":"4.5");
+      c.setAttribute("fill",color);c.setAttribute("stroke","#fff");c.setAttribute("stroke-width","2");c.setAttribute("tabindex","0");c.setAttribute("role","button");
+      c.setAttribute("aria-label",points[i].date+" "+fmt(points[i].value,code)+" "+code);
+      c.addEventListener("click",()=>selectChartPoint(i,true));
+      c.addEventListener("focus",()=>selectChartPoint(i,true));
+      c.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();selectChartPoint(i,true);}});
       layer.appendChild(c);
     });
-    note.textContent=t("Tap any dot to see that day's rate. Daily reference observations, not live trading prices.","যেকোনো বিন্দুতে চাপ দিলে সেই দিনের রেট দেখাবে। এটি দৈনিক রেফারেন্স রেট, লাইভ ট্রেডিং মূল্য নয়।");
+    selectChartPoint(points.length-1,false);
+    note.textContent=t("Move your finger or pointer over the chart, or tap a dot, to inspect a day's rate. Daily reference observations, not live trading prices.","আঙুল বা মাউস চার্টের ওপর নিন, অথবা কোনো বিন্দুতে চাপ দিন—সেই দিনের রেট দেখাবে। এটি দৈনিক রেফারেন্স রেট, লাইভ ট্রেডিং মূল্য নয়।");
   }
   function show(){
     const code=select.value,rate=rates&&Number(rates[code]);
