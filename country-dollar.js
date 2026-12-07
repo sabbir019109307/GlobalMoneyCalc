@@ -54,7 +54,9 @@
   }
   function drawHistory(){
     ensureChart();
-    const code=select.value,points=history.slice(-rangeDays);
+    const code=select.value,latestDate=history.length?new Date(history[history.length-1].date+"T00:00:00Z"):new Date(),cutoff=new Date(latestDate);
+    cutoff.setUTCDate(cutoff.getUTCDate()-(rangeDays-1));
+    const points=history.filter(p=>{const date=new Date(p.date+"T00:00:00Z");return date>=cutoff&&date<=latestDate;});
     const path=document.getElementById("gmcDollarPath"),area=document.getElementById("gmcDollarArea"),trend=document.getElementById("gmcTrend");
     const note=document.getElementById("gmcChartNote"),svg=document.getElementById("gmcDollarSvg");
     if(!points.length){
