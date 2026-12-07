@@ -4,7 +4,7 @@
   const status=document.getElementById("countryDollarStatus");
   if(!select||!result||!status)return;
   const countryCurrency={KW:"KWD",BD:"BDT",SA:"SAR",AE:"AED",IN:"INR",PK:"PKR",PH:"PHP",GB:"GBP",US:"USD",CA:"CAD",AU:"AUD",JP:"JPY",CN:"CNY",MY:"MYR",SG:"SGD",QA:"QAR",OM:"OMR",BH:"BHD",TR:"TRY",ZA:"ZAR",NG:"NGN",KE:"KES",VN:"VND",TH:"THB",ID:"IDR",CH:"CHF",NZ:"NZD",LK:"LKR",NP:"NPR",DE:"EUR",FR:"EUR",IT:"EUR",ES:"EUR",NL:"EUR",BE:"EUR",PT:"EUR",IE:"EUR",AT:"EUR",FI:"EUR",GR:"EUR"};
-  let rates=null,updated=null,history=[],rangeDays=7,historyCurrency="",historyLoading=false,requestId=0;
+  let rates=null,updated=null,rateProvider="Exchangerate.dev",history=[],rangeDays=7,historyCurrency="",historyLoading=false,requestId=0;
   const labels={KWD:"Kuwaiti dinar",BDT:"Bangladeshi taka",SAR:"Saudi riyal",AED:"UAE dirham",INR:"Indian rupee",PKR:"Pakistani rupee",PHP:"Philippine peso",EUR:"Euro",GBP:"Pound sterling",USD:"US dollar",CAD:"Canadian dollar",AUD:"Australian dollar",JPY:"Japanese yen",CNY:"Chinese yuan",MYR:"Malaysian ringgit",SGD:"Singapore dollar",QAR:"Qatari riyal",OMR:"Omani rial",BHD:"Bahraini dinar",TRY:"Turkish lira",ZAR:"South African rand",NGN:"Nigerian naira",KES:"Kenyan shilling",VND:"Vietnamese dong",THB:"Thai baht",IDR:"Indonesian rupiah",CHF:"Swiss franc",NZD:"New Zealand dollar",LKR:"Sri Lankan rupee",NPR:"Nepalese rupee"};
   const t=(en,bn)=>((document.documentElement.lang||"en").toLowerCase()==="bn"?bn:en);
   function fmt(n,code){return new Intl.NumberFormat(document.documentElement.lang||"en",{maximumFractionDigits:code==="IDR"||code==="VND"?0:5}).format(n);}
@@ -119,13 +119,30 @@
   function show(){
     const code=select.value,rate=rates&&Number(rates[code]);
     if(!Number.isFinite(rate)||rate<=0){result.innerHTML="<small>Rate unavailable for "+code+". Choose another currency.</small>";return;}
-    result.innerHTML="<small>1 USD =</small><strong>"+fmt(rate,code)+" "+code+"</strong><small>1 "+code+" = "+fmt(1/rate,code)+" USD</small><small>"+(labels[code]||code)+" · Reference rate updated "+new Date(updated).toLocaleString()+"</small>";
+    result.innerHTML="<small>1 USD =</small><strong>"+fmt(rate,code)+" "+code+"</strong><small>1 "+code+" = "+fmt(1/rate,code)+" USD</small><small>"+(labels[code]||code)+" · "+rateProvider+" reference rate · "+new Date(updated).toLocaleString()+"</small>";
     ensureChart();drawHistory();
   }
   async function getJson(url){
     const res=await fetch(url,{cache:"no-store"});
-    if(!res.ok)throw Error("Rate service returned "+res.status);
-    const data=await res.json();if(data.result!=="success")throw Error(data.message||data.code||"Invalid rate data");return data;
+    if(!res.ok)throw Error("Exchangerate.dev returned HTTP "+res.status);
+    const data=await res.json();
+    if(data.result!=="success"||!data.rates||typeof data.rates!=="object")throw Error(data.message||data.code||"Invalid Exchangerate.dev response");
+    return data;
+  }
+  async function getFrankfurterLatest(){
+    const response=await fetch("https://api.frankfurter.dev/v2/rates?base=USD",{cache:"no-store"});
+    if(!response.ok)throw Error("Frankfurter returned HTTP "+response.status);
+    const rows=await response.json();
+    if(!Array.isArray(rows)||!rows.length)throw Error("Frankfurter returned no rates");
+    const fallbackRates={};
+    let latestDate="";
+    rows.forEach(row=>{
+      const quote=String(row.quote||"").toUpperCase(),value=Number(row.rate);
+      if(quote&&Number.isFinite(value)&&value>0)fallbackRates[quote]=value;
+      if(row.date&&String(row.date)>latestDate)latestDate=String(row.date);
+    });
+    if(!Object.keys(fallbackRates).length)throw Error("Frankfurter response did not contain usable rates");
+    return {rates:fallbackRates,updated:latestDate?latestDate+"T12:00:00Z":Date.now()};
   }
   function normalizeHistory(data,code){
     const rows=Array.isArray(data)?data:Array.isArray(data.data)?data.data:[];
@@ -169,12 +186,25 @@
       status.textContent="Could not detect your country automatically. Please select your currency.";
     }
     try{
-      const data=await getJson("https://api.exchangerate.dev/v1/latest/USD");
-      if(id!==requestId)return;
-      rates=data.rates;updated=data.data_updated_at||data.timestamp||Date.now();historyLoading=true;show();
-      status.textContent="Reference rates · Updated "+new Date(updated).toLocaleString()+". Rates may differ from banks and exchange offices.";
+      try{
+        const data=await getJson("https://api.exchangerate.dev/v1/latest/USD");
+        if(id!==requestId)return;
+        rates=data.rates;updated=data.data_updated_at||data.timestamp||Date.now();rateProvider="Exchangerate.dev";
+      }catch(primaryError){
+        const fallback=await getFrankfurterLatest();
+        if(id!==requestId)return;
+        rates=fallback.rates;updated=fallback.updated;rateProvider="Frankfurter";
+      }
+      historyLoading=true;show();
+      status.textContent=rateProvider+" reference rates · Updated "+new Date(updated).toLocaleString()+". Indicative rates only; banks and exchange offices may differ.";
       await loadHistory(select.value,id);
-    }catch(e){result.innerHTML="<small>Exchange rates are temporarily unavailable. Please try again later.</small>";status.textContent="Unable to load reference rates right now.";}
+    }catch(e){
+      if(id!==requestId)return;
+      result.innerHTML="<small>Both reference-rate services are temporarily unavailable. Please try again later.</small> <button type='button' id='gmcRetryRates'>Try again</button>";
+      const retry=document.getElementById("gmcRetryRates");
+      if(retry)retry.addEventListener("click",init);
+      status.textContent="Could not load reference rates from either provider.";
+    }
   }
   init();
 })();
