@@ -101,7 +101,7 @@
       layer.appendChild(c);
     });
     selectChartPoint(points.length-1,false);
-    note.textContent=t("Move your finger or pointer over the chart, or tap a dot, to inspect a day's rate. Daily reference observations, not live trading prices.","আঙুল বা মাউস চার্টের ওপর নিন, অথবা কোনো বিন্দুতে চাপ দিন—সেই দিনের রেট দেখাবে। এটি দৈনিক রেফারেন্স রেট, লাইভ ট্রেডিং মূল্য নয়।");
+    note.textContent=t("Daily blended reference history from Frankfurter, based on central-bank and other official sources; not live trading prices.","Frankfurter-এর কেন্দ্রীয় ব্যাংক ও অন্যান্য সরকারি উৎসভিত্তিক দৈনিক রেফারেন্স রেট; এটি লাইভ ট্রেডিং মূল্য নয়।");
   }
   function show(){
     const code=select.value,rate=rates&&Number(rates[code]);
@@ -115,31 +115,31 @@
     const data=await res.json();if(data.result!=="success")throw Error(data.message||data.code||"Invalid rate data");return data;
   }
   function normalizeHistory(data,code){
-    let rows=Array.isArray(data.data)?data.data:Array.isArray(data.rates)?data.rates:[];
+    const rows=Array.isArray(data)?data:Array.isArray(data.data)?data.data:[];
     return rows.map(row=>{
       const rawDate=row.date||row.timestamp||row.effective_at;
-      let date="";
-      if(typeof rawDate==="number"||(typeof rawDate==="string"&&/^\\d{10,13}$/.test(rawDate))){
-        const stamp=Number(rawDate),milliseconds=stamp>1e12?stamp:stamp*1000;
-        date=new Date(milliseconds).toISOString().slice(0,10);
-      }else if(rawDate)date=String(rawDate).slice(0,10);
-      return {date,value:Number((row.rates&&row.rates[code])??row[code]??row.rate)};
+      const date=rawDate?String(rawDate).slice(0,10):"";
+      const quote=row.quote?String(row.quote).toUpperCase():code;
+      const value=quote===code?Number(row.rate??(row.rates&&row.rates[code])??row[code]):NaN;
+      return {date,value};
     }).filter(p=>/^\\d{4}-\\d{2}-\\d{2}$/.test(p.date)&&Number.isFinite(p.value)&&p.value>0).sort((a,b)=>a.date.localeCompare(b.date));
   }
   async function loadHistory(code,id){
     history=[];historyCurrency=code;drawHistory();
     const end=new Date(),start=new Date(end);start.setUTCDate(start.getUTCDate()-29);
     const iso=d=>d.toISOString().slice(0,10);
-    const url="https://api.exchangerate.dev/v1/range?base=USD&symbols="+encodeURIComponent(code)+"&start_date="+iso(start)+"&end_date="+iso(end);
+    const url="https://api.frankfurter.dev/v2/rates?base=USD&quotes="+encodeURIComponent(code)+"&from="+iso(start)+"&to="+iso(end);
     try{
-      const data=await getJson(url);if(id!==requestId)return;
+      const response=await fetch(url,{cache:"default"});
+      if(!response.ok)throw Error("Historical rate service returned "+response.status);
+      const data=await response.json();if(id!==requestId)return;
       history=normalizeHistory(data,code);
       if(!history.length)throw Error("No daily history returned");
       drawHistory();
     }catch(error){
       if(id!==requestId)return;
       history=[];drawHistory();
-      document.getElementById("gmcChartNote").textContent=t("The free history feed may not provide this currency or range. Try again later.","ফ্রি ঐতিহাসিক ফিডে এই মুদ্রার তথ্য নাও থাকতে পারে। পরে আবার চেষ্টা করুন।");
+      document.getElementById("gmcChartNote").textContent=t("Historical data is temporarily unavailable for this currency. Please try again later.","এই মুদ্রার পুরোনো রেট এখন পাওয়া যাচ্ছে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন।");
     }
   }
   select.addEventListener("change",()=>{show();const id=++requestId;loadHistory(select.value,id);});
