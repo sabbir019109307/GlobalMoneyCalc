@@ -455,7 +455,7 @@ jobs:
 
           // AdSense is limited to public utility and editorial pages; keep it off private, legal, contact and error screens.
           const adLoader = 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
-          const noAdPages = ['about.html', 'contact.html', 'privacy.html', 'terms.html', 'account.html', 'advertise.html', '404.html'];
+          const noAdPages = ['about.html', 'contact.html', 'privacy.html', 'terms.html', 'account.html', 'advertise.html', '404.html', 'visitor-stats.html'];
           for (const file of noAdPages) {
             const html = fs.readFileSync(file, 'utf8');
             if (html.includes(adLoader)) errors.push(file + ': AdSense loader must not appear on this non-monetized or private page');
