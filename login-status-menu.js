@@ -1,23 +1,31 @@
-/* Homepage three-dot menu: clearly shows whether a site account is signed in. */
+/* Homepage account menu: login state, private statistics, and sign-out. */
 (() => {
   "use strict";
   const button = document.getElementById("gmcAccountMenuButton");
   const panel = document.getElementById("gmcAccountMenu");
   const status = document.getElementById("gmcLoginStatus");
+  const statsLink = document.getElementById("gmcVisitorStatsLink");
+  const signOutButton = document.getElementById("gmcSignOutButton");
+  const accountLink = document.getElementById("gmcAccountLink");
   if (!button || !panel || !status) return;
 
+  const OWNER_EMAIL = "wwwsabbir401@gmail.com";
   const lang = () => (document.documentElement.lang || "en").toLowerCase().split("-")[0];
   const labels = {
-    bn: {checking:"লগইন অবস্থা দেখা হচ্ছে…", signed:"আপনি লগইন আছেন", out:"আপনি লগইন করেননি", account:"আমার অ্যাকাউন্ট"},
-    en: {checking:"Checking login status…", signed:"You are logged in", out:"You are not logged in", account:"My Money Account"}
+    bn: {checking:"লগইন অবস্থা দেখা হচ্ছে…", signed:"আপনি লগইন আছেন", out:"আপনি লগইন করেননি", account:"আমার অ্যাকাউন্ট", stats:"ভিজিটর পরিসংখ্যান", signOut:"লগআউট"},
+    en: {checking:"Checking login status…", signed:"You are logged in", out:"You are not logged in", account:"My Money Account", stats:"Visitor Statistics", signOut:"Sign out"}
   };
   let currentSession = null;
   const showStatus = () => {
     const words = labels[lang()] || labels.en;
-    status.textContent = currentSession?.user
-      ? words.signed + (currentSession.user.email ? " · " + currentSession.user.email : "")
-      : words.out;
-    document.getElementById("gmcAccountLink").textContent = words.account;
+    const user = currentSession?.user;
+    status.textContent = user ? words.signed + (user.email ? " · " + user.email : "") : words.out;
+    if (accountLink) accountLink.textContent = words.account;
+    if (statsLink) {
+      statsLink.textContent = words.stats;
+      statsLink.hidden = (user?.email || "").toLowerCase() !== OWNER_EMAIL;
+    }
+    if (signOutButton) signOutButton.hidden = !user;
   };
   button.addEventListener("click", () => {
     panel.hidden = !panel.hidden;
@@ -61,6 +69,5 @@
       status.textContent = error.message || "Sign out failed";
     }
   });
-  const observer = new MutationObserver(showStatus);
-  observer.observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
+  new MutationObserver(showStatus).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
 })();
