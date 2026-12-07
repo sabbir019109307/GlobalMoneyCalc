@@ -224,7 +224,7 @@ jobs:
 
           try { new Function(analytics); } catch (error) { errors.push('analytics.js: syntax error: ' + error.message); }
           try { new Function(countryDollar); } catch (error) { errors.push('country-dollar.js: syntax error: ' + error.message); }
-          if (!home.includes('country-dollar.js?v=8')) errors.push('index.html: currency chart script cache version must be refreshed');
+          if (!home.includes('country-dollar.js?v=9')) errors.push('index.html: currency chart script cache version must be refreshed');
           if (!countryDollar.includes('/v2/rates?base=USD&quotes=')) errors.push('country-dollar.js: missing historical Frankfurter v2 rate request');
           try { new Function(savedCalculations); } catch (error) { errors.push('save-calculations.js: syntax error: ' + error.message); }
           try { new Function(accountScript); } catch (error) { errors.push('account.js: syntax error: ' + error.message); }
