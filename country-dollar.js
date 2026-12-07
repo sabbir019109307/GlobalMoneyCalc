@@ -75,7 +75,7 @@
     const rawSpan=max-min,pad=rawSpan===0?Math.max(Math.abs(max)*.001,1e-8):rawSpan*.12,chartMin=min-pad,chartMax=max+pad,left=76,right=588,top=18,bottom=146;
     const coords=vals.map((v,i)=>[left+i*((right-left)/Math.max(1,vals.length-1)),bottom-((v-chartMin)/(chartMax-chartMin))*(bottom-top)]);
     activeChartData=points;activeChartCoords=coords;activeChartCode=code;
-    const smooth=coords.map((p,i)=>{if(!i)return "M"+p[0].toFixed(1)+" "+p[1].toFixed(1);const prev=coords[i-1],cx=(prev[0]+p[0])/2;return " C"+cx.toFixed(1)+" "+prev[1].toFixed(1)+", "+cx.toFixed(1)+" "+p[1].toFixed(1)+", "+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join("");
+    const smooth=coords.length===1?"M76 "+coords[0][1].toFixed(1)+" L588 "+coords[0][1].toFixed(1):coords.map((p,i)=>{if(!i)return "M"+p[0].toFixed(1)+" "+p[1].toFixed(1);const prev=coords[i-1],cx=(prev[0]+p[0])/2;return " C"+cx.toFixed(1)+" "+prev[1].toFixed(1)+", "+cx.toFixed(1)+" "+p[1].toFixed(1)+", "+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join("");
     const rising=last>=first,color=rising?"#e05260":"#12a879";activeChartColor=color;
     path.setAttribute("d",smooth);path.setAttribute("stroke",color);
     area.setAttribute("d",smooth+" L "+right+" "+bottom+" L "+left+" "+bottom+" Z");area.setAttribute("fill",color);
