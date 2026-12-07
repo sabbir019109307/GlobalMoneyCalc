@@ -70,8 +70,8 @@
     }
     const vals=points.map(p=>p.value),min=Math.min(...vals),max=Math.max(...vals),first=vals[0],last=vals[vals.length-1];
     const average=vals.reduce((sum,value)=>sum+value,0)/vals.length;
-    const span=max-min||Math.max(Math.abs(max)*.001,1e-8),left=76,right=588,top=18,bottom=146;
-    const coords=vals.map((v,i)=>[left+i*((right-left)/Math.max(1,vals.length-1)),bottom-((v-min)/span)*(bottom-top)]);
+    const rawSpan=max-min,pad=rawSpan===0?Math.max(Math.abs(max)*.001,1e-8):rawSpan*.12,chartMin=min-pad,chartMax=max+pad,left=76,right=588,top=18,bottom=146;
+    const coords=vals.map((v,i)=>[left+i*((right-left)/Math.max(1,vals.length-1)),bottom-((v-chartMin)/(chartMax-chartMin))*(bottom-top)]);
     activeChartData=points;activeChartCoords=coords;activeChartCode=code;
     const smooth=coords.map((p,i)=>{if(!i)return "M"+p[0].toFixed(1)+" "+p[1].toFixed(1);const prev=coords[i-1],cx=(prev[0]+p[0])/2;return " C"+cx.toFixed(1)+" "+prev[1].toFixed(1)+", "+cx.toFixed(1)+" "+p[1].toFixed(1)+", "+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join("");
     const rising=last>=first,color=rising?"#e05260":"#12a879";activeChartColor=color;
@@ -122,7 +122,7 @@
       const quote=row.quote?String(row.quote).toUpperCase():code;
       const value=quote===code?Number(row.rate??(row.rates&&row.rates[code])??row[code]):NaN;
       return {date,value};
-    }).filter(p=>/^\\d{4}-\\d{2}-\\d{2}$/.test(p.date)&&Number.isFinite(p.value)&&p.value>0).sort((a,b)=>a.date.localeCompare(b.date));
+    }).filter(p=>/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&Number.isFinite(p.value)&&p.value>0).sort((a,b)=>a.date.localeCompare(b.date))((a,b)=>a.date.localeCompare(b.date));
   }
   async function loadHistory(code,id){
     history=[];historyCurrency=code;drawHistory();
