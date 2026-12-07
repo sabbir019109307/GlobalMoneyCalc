@@ -48,6 +48,19 @@
     currentSession = session;
     showStatus();
   });
+  if (signOutButton) signOutButton.addEventListener("click", async () => {
+    signOutButton.disabled = true;
+    const {error} = await client.auth.signOut();
+    signOutButton.disabled = false;
+    if (!error) {
+      currentSession = null;
+      showStatus();
+      panel.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+    } else {
+      status.textContent = error.message || "Sign out failed";
+    }
+  });
   const observer = new MutationObserver(showStatus);
   observer.observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
 })();
