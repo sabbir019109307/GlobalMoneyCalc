@@ -6,12 +6,13 @@
   const status=document.getElementById("gmcLoginStatus");
   const statsLink=document.getElementById("gmcVisitorStatsLink");
   const signOutButton=document.getElementById("gmcSignOutButton");
+  const ownerHeading=panel?.querySelector(".gmc-owner-menu-heading");
   if(!button||!panel||!status)return;
   const OWNER_EMAIL="wwwsabbir401@gmail.com";
   const lang=()=> (document.documentElement.lang||"en").toLowerCase().split("-")[0];
   const labels={
-    bn:{checking:"লগইন অবস্থা দেখা হচ্ছে…",signed:"আপনি লগইন আছেন",out:"আপনি লগইন করেননি",home:"হোম",currency:"কারেন্সি কনভার্টার",salary:"বেতন ক্যালকুলেটর",budget:"মাসিক বাজেট",savings:"সঞ্চয় ক্যালকুলেটর",rates:"বিনিময় হার",guides:"অর্থ বিষয়ক গাইড",about:"আমাদের সম্পর্কে",contact:"যোগাযোগ",advertise:"বিজ্ঞাপন ও স্পনসর",privacy:"গোপনীয়তা নীতি",terms:"ব্যবহারের শর্ত",stats:"ভিজিটর পরিসংখ্যান",account:"আমার অ্যাকাউন্ট",signOut:"লগআউট"},
-    en:{checking:"Checking login status…",signed:"You are logged in",out:"You are not logged in",home:"Home",currency:"Currency Converter",salary:"Salary Calculator",budget:"Monthly Budget",savings:"Savings Calculator",rates:"Exchange Rates",guides:"Money Guides",about:"About Us",contact:"Contact Us",advertise:"Advertise & Sponsor",privacy:"Privacy Policy",terms:"Terms of Use",stats:"Visitor Statistics",account:"My Money Account",signOut:"Sign out"}
+    bn:{groups:["হিসাব-নিকাশ","মুদ্রার রেট","নিয়ম-কানুন ও গাইড","ওয়েবসাইট সম্পর্কে","নীতিমালা","ব্যক্তিগত অ্যাকাউন্ট","শুধু মালিকের জন্য"],checking:"লগইন অবস্থা দেখা হচ্ছে…",signed:"আপনি লগইন আছেন",out:"আপনি লগইন করেননি",home:"হোম",currency:"কারেন্সি কনভার্টার",salary:"বেতন ক্যালকুলেটর",budget:"মাসিক বাজেট",savings:"সঞ্চয় ক্যালকুলেটর",rates:"বিনিময় হার",guides:"অর্থ বিষয়ক গাইড",about:"আমাদের সম্পর্কে",contact:"যোগাযোগ",advertise:"বিজ্ঞাপন ও স্পনসর",privacy:"গোপনীয়তা নীতি",terms:"ব্যবহারের শর্ত",stats:"ভিজিটর পরিসংখ্যান",account:"আমার অ্যাকাউন্ট",signOut:"লগআউট"},
+    en:{groups:["Calculators","Exchange Rates","Rules & Guides","About the Website","Policies","Personal Account","Owner Only"],checking:"Checking login status…",signed:"You are logged in",out:"You are not logged in",home:"Home",currency:"Currency Converter",salary:"Salary Calculator",budget:"Monthly Budget",savings:"Savings Calculator",rates:"Exchange Rates",guides:"Money Guides",about:"About Us",contact:"Contact Us",advertise:"Advertise & Sponsor",privacy:"Privacy Policy",terms:"Terms of Use",stats:"Visitor Statistics",account:"My Money Account",signOut:"Sign out"}
   };
   const ids={gmcHomeLink:"home",gmcCurrencyLink:"currency",gmcSalaryLink:"salary",gmcBudgetLink:"budget",gmcSavingsLink:"savings",gmcRatesLink:"rates",gmcGuidesLink:"guides",gmcAboutLink:"about",gmcContactLink:"contact",gmcAdvertiseLink:"advertise",gmcPrivacyLink:"privacy",gmcTermsLink:"terms",gmcAccountLink:"account",gmcVisitorStatsLink:"stats",gmcSignOutButton:"signOut"};
   let currentSession=null;
@@ -20,7 +21,11 @@
     const user=currentSession?.user;
     status.textContent=user?w.signed+(user.email?" · "+user.email:""):w.out;
     Object.entries(ids).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=w[key];});
-    if(statsLink)statsLink.hidden=(user?.email||"").toLowerCase()!==OWNER_EMAIL;
+    const isOwner=(user?.email||"").toLowerCase()===OWNER_EMAIL;
+    if(statsLink)statsLink.hidden=!isOwner;
+    if(ownerHeading)ownerHeading.hidden=!isOwner;
+    panel.querySelectorAll(".gmc-menu-heading:not(.gmc-owner-menu-heading)").forEach((heading,index)=>{if(w.groups?.[index])heading.textContent=w.groups[index];});
+    if(ownerHeading&&w.groups?.[6])ownerHeading.textContent=w.groups[6];
     if(signOutButton)signOutButton.hidden=!user;
   }
   button.addEventListener("click",()=>{panel.hidden=!panel.hidden;button.setAttribute("aria-expanded",String(!panel.hidden));});
