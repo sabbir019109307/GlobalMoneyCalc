@@ -227,12 +227,14 @@ jobs:
 
           try { new Function(analytics); } catch (error) { errors.push('analytics.js: syntax error: ' + error.message); }
           try { new Function(countryDollar); } catch (error) { errors.push('country-dollar.js: syntax error: ' + error.message); }
-          if (!home.includes('country-dollar.js?v=11')) errors.push('index.html: currency chart script cache version must be refreshed');
+          if (!home.includes('country-dollar.js?v=12')) errors.push('index.html: currency chart script cache version must be refreshed');
           const globalColors = fs.readFileSync('global-colors.css', 'utf8');
           for (const token of ['--gmc-ink:#172033','--gmc-link:#2563eb','--gmc-positive:#15945b','--gmc-negative:#dc4545']) {
             if (!globalColors.includes(token)) errors.push('global-colors.css: missing required text color token ' + token);
           }
           if (!countryDollar.includes('/v2/rates?base=USD&quotes=')) errors.push('country-dollar.js: missing historical Frankfurter v2 rate request');
+          if (!countryDollar.includes('async function getFrankfurterLatest()') || !countryDollar.includes('Frankfurter reference rate')) errors.push('country-dollar.js: latest-rate fallback to Frankfurter is missing');
+          if (!countryDollar.includes('gmcRetryRates')) errors.push('country-dollar.js: retry control is missing for dual-provider failure');
           if (!countryDollar.includes('coords.length===1?')) errors.push('country-dollar.js: chart must render a visible line with a single observation');
           if (!countryDollar.includes('cutoff.setUTCDate(cutoff.getUTCDate()-(rangeDays-1))')) errors.push('country-dollar.js: 7D and 30D ranges must use calendar days');
           if (!countryDollar.includes('event.key==="ArrowLeft"') || !countryDollar.includes('event.key==="ArrowRight"') || !countryDollar.includes('event.key==="Home"') || !countryDollar.includes('event.key==="End"')) errors.push('country-dollar.js: keyboard chart navigation is incomplete');
