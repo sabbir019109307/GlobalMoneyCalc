@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10152b"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Visitor Statistics | GlobalMoneyCalc</title>
+<script src="supabase-config.js?v=1" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2" defer></script>
+<script src="visitor-stats.js?v=1" defer></script>
+<style>
+:root{--bg:#f4f6fb;--ink:#172039;--muted:#65708a;--navy:#10152b;--line:#e5e9f2;--purple:#7157f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;padding:15px 18px}.nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{color:#fff;text-decoration:none;font-weight:850;font-size:18px}.nav a:last-child{color:#fff;background:#292f50;border:1px solid #555b78;padding:8px 12px;border-radius:10px;text-decoration:none;font-size:13px}
+main{max-width:1000px;margin:0 auto;padding:32px 16px 60px}.intro h1{font-size:clamp(27px,5vw,38px);margin:0 0 5px}.intro p{color:var(--muted);margin:0 0 22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 28px #1a23470a}.message{padding:13px 15px;border-radius:11px;background:#f0edff;color:#5140b6;font-size:14px}.message.error{background:#fff0f0;color:#9b343e}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}.stat{background:#f6f7fb;border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}.stat span{display:block;color:var(--muted);font-size:13px}.stat strong{display:block;font-size:clamp(22px,4vw,30px);font-variant-numeric:tabular-nums;margin-top:5px}.countries{margin-top:15px;background:#f6f7fb;border:1px solid var(--line);border-radius:13px;padding:15px}.countries h2{font-size:17px;margin:0 0 8px}.countries p{font-size:13px;color:#53607a;margin:0;overflow-wrap:anywhere}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.actions a,.actions button{display:inline-block;padding:10px 14px;border:0;border-radius:10px;background:var(--purple);color:white;text-decoration:none;font-weight:750;font-size:13px;cursor:pointer}.actions button{background:#a43b45}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+[hidden]{display:none!important}
+@media(max-width:620px){.stats{grid-template-columns:1fr 1fr}main{padding:25px 12px 45px}.panel{padding:14px}.nav{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><nav class="nav"><a class="brand" href="index.html">✦ GlobalMoneyCalc</a><a href="index.html" id="homeLink">Home</a></nav></header>
+<main>
+<section class="intro"><h1 id="pageTitle">Visitor Statistics</h1><p id="pageSubtitle">Private dashboard — visible only to the website owner.</p></section>
+<section class="panel">
+<div id="accessMessage" class="message" role="status" aria-live="polite">Checking your account…</div>
+<div id="statsContent" hidden>
+<div class="stats">
+<div class="stat"><span id="totalLabel">Total visitors</span><strong id="totalValue">—</strong></div>
+<div class="stat"><span id="todayLabel">Today</span><strong id="todayValue">—</strong></div>
+<div class="stat"><span id="onlineLabel">Online now</span><strong id="onlineValue">—</strong></div>
+<div class="stat"><span id="weekLabel">Last 7 days</span><strong id="weekValue">—</strong></div>
+</div>
+<div class="countries"><h2 id="countriesTitle">Historical countries (GA4)</h2><p id="countriesValue">—</p></div>
+<div class="actions"><a href="index.html" id="homeAction">Back to homepage</a><button type="button" id="refreshButton">Refresh</button><button type="button" id="signOutButton">Sign out</button></div>
+</div>
+<div id="loginActions" class="actions" hidden><a href="account.html" id="loginLink">Sign in to your account</a><a href="index.html" id="backLink">Back to homepage</a></div>
+</section>
+</main>
+<footer>GlobalMoneyCalc</footer>
+</body></html>
