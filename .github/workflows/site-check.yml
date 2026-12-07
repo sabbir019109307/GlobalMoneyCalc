@@ -233,7 +233,7 @@ jobs:
             if (!globalColors.includes(token)) errors.push('global-colors.css: missing required text color token ' + token);
           }
           if (!countryDollar.includes('/v2/rates?base=USD&quotes=')) errors.push('country-dollar.js: missing historical Frankfurter v2 rate request');
-          if (!countryDollar.includes('async function getFrankfurterLatest()') || !countryDollar.includes('Frankfurter reference rate')) errors.push('country-dollar.js: latest-rate fallback to Frankfurter is missing');
+          if (!countryDollar.includes('async function getFrankfurterLatest()') || !countryDollar.includes('rateProvider="Frankfurter"')) errors.push('country-dollar.js: latest-rate fallback to Frankfurter is missing');
           if (!countryDollar.includes('gmcRetryRates')) errors.push('country-dollar.js: retry control is missing for dual-provider failure');
           if (!countryDollar.includes('coords.length===1?')) errors.push('country-dollar.js: chart must render a visible line with a single observation');
           if (!countryDollar.includes('cutoff.setUTCDate(cutoff.getUTCDate()-(rangeDays-1))')) errors.push('country-dollar.js: 7D and 30D ranges must use calendar days');
