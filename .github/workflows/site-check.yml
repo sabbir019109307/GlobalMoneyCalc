@@ -104,7 +104,7 @@ jobs:
             if (!fs.existsSync(file)) continue;
             const html = fs.readFileSync(file, 'utf8');
 
-            if (!html.includes('href="/global-colors.css?v=1"')) errors.push(file + ': missing shared global color stylesheet');
+            if (!html.includes('href="/global-colors.css?v=2"')) errors.push(file + ': missing shared global color stylesheet');
             if (!/<title>[^<]+<\/title>/i.test(html)) {
               errors.push(file + ': missing page title');
             }
@@ -228,7 +228,7 @@ jobs:
           try { new Function(countryDollar); } catch (error) { errors.push('country-dollar.js: syntax error: ' + error.message); }
           if (!home.includes('country-dollar.js?v=10')) errors.push('index.html: currency chart script cache version must be refreshed');
           const globalColors = fs.readFileSync('global-colors.css', 'utf8');
-          for (const token of ['--gmc-indigo:#5142b8','--gmc-teal:#087f83','--gmc-green:#087f5b','--gmc-amber:#a85b13']) {
+          for (const token of ['--gmc-ink:#172033','--gmc-link:#2563eb','--gmc-positive:#15945b','--gmc-negative:#dc4545']) {
             if (!globalColors.includes(token)) errors.push('global-colors.css: missing required text color token ' + token);
           }
           if (!countryDollar.includes('/v2/rates?base=USD&quotes=')) errors.push('country-dollar.js: missing historical Frankfurter v2 rate request');
