@@ -122,7 +122,7 @@
       const quote=row.quote?String(row.quote).toUpperCase():code;
       const value=quote===code?Number(row.rate??(row.rates&&row.rates[code])??row[code]):NaN;
       return {date,value};
-    }).filter(p=>/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&Number.isFinite(p.value)&&p.value>0).sort((a,b)=>a.date.localeCompare(b.date))((a,b)=>a.date.localeCompare(b.date));
+    }).filter(p=>/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&Number.isFinite(p.value)&&p.value>0).sort((a,b)=>a.date.localeCompare(b.date));
   }
   async function loadHistory(code,id){
     history=[];historyCurrency=code;drawHistory();
