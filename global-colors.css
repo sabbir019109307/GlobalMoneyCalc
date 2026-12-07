@@ -65,3 +65,89 @@ mark{color:#854d0e;background:#fef3c7;border-radius:4px;padding:0 .18em}
 @media(prefers-reduced-motion:no-preference){
  a,button{transition:color .16s ease,background-color .16s ease,border-color .16s ease}
 }
+
+/* Consistent, readable typography across every page and supported language */
+:root{
+  --gmc-font-sans:Inter,"Segoe UI",Roboto,"Noto Sans Bengali","Noto Sans",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+}
+html{
+  font-family:var(--gmc-font-sans);
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  font-family:var(--gmc-font-sans);
+  font-size:16px;
+  line-height:1.65;
+  font-weight:400;
+  letter-spacing:normal;
+  font-kerning:normal;
+  color:var(--gmc-body);
+}
+body,button,input,select,textarea{font-family:inherit}
+h1,h2,h3,h4,h5,h6{
+  color:var(--gmc-heading);
+  font-weight:720;
+  line-height:1.23;
+  letter-spacing:-.018em;
+  text-wrap:balance;
+}
+h1{font-size:clamp(2rem,4.2vw,2.75rem)}
+h2{font-size:clamp(1.45rem,3vw,2rem)}
+h3{font-size:1.2rem}
+h4{font-size:1.08rem}
+.hero h1{
+  color:#fff;
+  font-size:clamp(38px,6vw,60px);
+  line-height:1.06;
+  letter-spacing:-.02em;
+}
+p,li,dd,dt,td,th,figcaption,summary{line-height:1.65}
+p{margin-block:.65em;text-wrap:pretty}
+li+li{margin-block-start:.28em}
+small,.muted,.sub,.rateStatus,.disclaimer,.caption{
+  font-size:.84rem;
+  line-height:1.5;
+}
+label,legend,.field label,.field>span{
+  color:var(--gmc-body);
+  font-size:.91rem;
+  font-weight:600;
+  line-height:1.45;
+}
+input,select,textarea{
+  font-size:.96rem;
+  line-height:1.45;
+  color:var(--gmc-ink);
+}
+input::placeholder,textarea::placeholder{color:#98a2b3;opacity:1}
+button,.btn,.textButton{font-size:.94rem;line-height:1.4}
+.textButton,.rateCredit a,.rateMethods a{color:var(--gmc-link)}
+.textButton:hover,.rateCredit a:hover,.rateMethods a:hover{color:var(--gmc-link-hover)}
+.gmc-menu-panel a,.gmc-menu-items a{color:var(--gmc-link)}
+.gmc-menu-heading[aria-expanded="true"]{color:var(--gmc-link)}
+table{font-variant-numeric:tabular-nums}
+.result strong,.stat-value,.gmc-chart-stats strong{font-variant-numeric:tabular-nums}
+article p{max-width:78ch}
+html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,
+html[lang="bn"] h4,html[lang="bn"] h5,html[lang="bn"] h6{
+  letter-spacing:normal;
+  line-height:1.42;
+}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,
+html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3,
+html[lang="fa"] h1,html[lang="fa"] h2,html[lang="fa"] h3{
+  letter-spacing:normal;
+  line-height:1.5;
+}
+@media(max-width:600px){
+  body{font-size:15.5px;line-height:1.68}
+  h1{font-size:clamp(1.8rem,8vw,2.3rem)}
+  h2{font-size:clamp(1.35rem,6vw,1.7rem)}
+  h3{font-size:1.13rem}
+  p{margin-block:.58em}
+}
+@media(max-width:380px){
+  body{font-size:15px}
+  .hero h1{font-size:36px}
+}
