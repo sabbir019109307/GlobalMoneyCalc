@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://globalmoneycalc.pages.dev/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://globalmoneycalc.pages.dev/bn/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+    <lastmod>2026-12-08</lastmod>
   <url><loc>https://globalmoneycalc.pages.dev/ar/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://globalmoneycalc.pages.dev/zh/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://globalmoneycalc.pages.dev/hi/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
@@ -121,25 +121,25 @@
   <url><loc>https://globalmoneycalc.pages.dev/th/guides</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://globalmoneycalc.pages.dev/it/guides</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://globalmoneycalc.pages.dev/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://globalmoneycalc.pages.dev/bn/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <lastmod>2026-12-08</lastmod>
   <url><loc>https://globalmoneycalc.pages.dev/ar/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://globalmoneycalc.pages.dev/zh/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <lastmod>2026-12-08</lastmod>
   <url><loc>https://globalmoneycalc.pages.dev/hi/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://globalmoneycalc.pages.dev/es/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <lastmod>2026-12-08</lastmod>
   <url><loc>https://globalmoneycalc.pages.dev/fr/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://globalmoneycalc.pages.dev/pt/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <lastmod>2026-12-08</lastmod>
   <url><loc>https://globalmoneycalc.pages.dev/ru/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://globalmoneycalc.pages.dev/ur/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <lastmod>2026-12-08</lastmod>
   <url><loc>https://globalmoneycalc.pages.dev/id/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://globalmoneycalc.pages.dev/de/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <lastmod>2026-12-08</lastmod>
   <url><loc>https://globalmoneycalc.pages.dev/ja/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://globalmoneycalc.pages.dev/ko/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <lastmod>2026-12-08</lastmod>
   <url><loc>https://globalmoneycalc.pages.dev/tr/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://globalmoneycalc.pages.dev/vi/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <lastmod>2026-12-08</lastmod>
   <url><loc>https://globalmoneycalc.pages.dev/fa/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://globalmoneycalc.pages.dev/sw/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <lastmod>2026-12-08</lastmod>
   <url><loc>https://globalmoneycalc.pages.dev/th/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://globalmoneycalc.pages.dev/it/advertise</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <lastmod>2026-12-08</lastmod>
   <url><loc>https://globalmoneycalc.pages.dev/rates</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://globalmoneycalc.pages.dev/bn/rates</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://globalmoneycalc.pages.dev/ar/rates</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
