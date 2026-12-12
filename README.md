@@ -72,22 +72,20 @@ Two follow-up migrations tighten default privileges for new objects created by t
 - The free Cloudflare Pages address uses a shared `pages.dev` subdomain. Advertising services may have their own site/domain eligibility requirements; check their current rules before expecting approval or buying a custom domain.
 - This website is informational and does not provide professional financial, tax, legal or investment advice.
 
-
 ## Visitor analytics (optional)
 - A consent-first Google Analytics 4 loader is included in `analytics.js` on every page.
-- Analytics is fully disabled until the owner adds a real GA4 Measurement ID (`G-...`) to `analytics.js`.
-- After configuration, visitors must choose **Allow analytics**; Reject prevents the Google tag from loading.
+- The GA4 Measurement ID `G-EG7C8SGNNW` is already configured in `analytics.js`.
+- Analytics loads only after a visitor chooses **Allow analytics**; choosing **Reject** prevents the Google tag from loading.
 - Calculator inputs are never included in analytics events.
+- Visitors can change their choice using the analytics preference control on the Privacy Policy page.
 - Setup guide: [ANALYTICS-SETUP-BN.md](ANALYTICS-SETUP-BN.md).
 - No fabricated/local-only public visitor counter is used. Real visitor metrics require a connected analytics property.
-
 
 ## Saved calculations
 - The homepage includes Save buttons for currency, salary, budget, and savings calculations.
 - Saved inputs and results stay in the visitor's own browser local storage on that device; there is no account, server upload, or cross-device sync.
 - Visitors can restore inputs or delete individual/all saved entries. Browser storage clearing may erase them.
 - Implementation: `save-calculations.js`.
-
 
 ## Public visitor statistics
 - The homepage shows approximate unique browser counts: all-time browsers, browsers active today, browsers active in the last seven days, and browser tabs active within the last five minutes.
