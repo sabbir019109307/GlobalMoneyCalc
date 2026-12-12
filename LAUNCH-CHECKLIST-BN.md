@@ -156,7 +156,19 @@ Supabase-এ প্রয়োগ করা migration SQL GitHub-এও রাখ�
 - `supabase/migrations/20261123123321_harden_future_public_default_privileges.sql`
 - `supabase/migrations/20261123123354_fully_restrict_future_public_tables_and_sequences.sql`
 
-এগুলো শুধু ভবিষ্যতে `postgres` role দ্বারা তৈরি `public` objects-এর default grants পরিবর্তন করে; বর্তমান চারটি finance table-এর grants, RLS policy বা data পরিবর্তন করে না। অন্য creator role দিয়ে public table তৈরি হলে তার default privilege আলাদাভাবে যাচাই করতে হবে।
+এগুলো শুধু ভবিষ্যতে `postgres` role দ্বারা তৈরি `public` objects-এর default grants পরিবর্তন করে; বর্তমান পাঁচটি finance table-এর grants, RLS policy বা data পরিবর্তন করে না। অন্য creator role দিয়ে public table তৈরি হলে তার default privilege আলাদাভাবে যাচাই করতে হবে।
+
+### সর্বশেষ Supabase security audit — ১২ ডিসেম্বর ২০২৬
+
+- [x] সরাসরি SQL audit-এ public schema-র পাঁচটি টেবিল—`profiles`, `money_transactions`, `debts`, `monthly_budgets`, `saved_calculations`—সবগুলোতে RLS enabled এবং authenticated ownership policy পাওয়া গেছে।
+- [x] ব্যক্তিগত টেবিলগুলোতে anonymous role-এর access নেই; authenticated policy-গুলো `auth.uid()` দিয়ে row ownership যাচাই করে।
+- [x] Visitor counter-এর private schema-র `visitor_baseline` ও `visitor_sessions` টেবিলে RLS আছে এবং Data API-তে সরাসরি policy দেওয়া হয়নি; access প্রয়োজনীয় privileged RPC-এর মাধ্যমে।
+- [x] `gmc_get_visitor_stats()`-এ owner email allowlist check আছে; এটি public visitor counter-এর data কেবল অনুমোদিত site owner-কে দেয়।
+- [ ] Security Advisor-এর SECURITY DEFINER সতর্কতাগুলো পর্যালোচনা বাকি। `gmc_record_visitor(uuid)` anonymous visitor heartbeat গ্রহণ করার জন্য SECURITY DEFINER এবং public RPC হিসেবে রাখা হয়েছে—এটি public site visitor counter-এর ইচ্ছাকৃত design; এটি ব্যক্তিগত finance table-এ access দেয় না। `gmc_get_visitor_stats()` authenticated role-এর জন্য owner-email check-সহ রাখা হয়েছে। এই function-গুলো সরিয়ে বা SECURITY INVOKER করলে visitor counter ভেঙে যেতে পারে; পরিবর্তনের আগে আলাদা staging test প্রয়োজন।
+- [ ] Private visitor table-এ RLS enabled কিন্তু policy নেই—Advisor-এর info finding; এই design-এ সরাসরি client access অনুমোদিত নয়। এটি warning হিসেবে নথিভুক্ত, public finance data exposure নয়।
+- [ ] Leaked-password protection warning বর্তমান Free plan-এ feature availability-র কারণে; Supabase docs অনুযায়ী Pro plan বা তার উপরে পাওয়া যায়। Server-side password length/character requirements Dashboard-এ মালিককে নিশ্চিত করতে হবে।
+
+Supabase Advisor-এর বর্তমান ফলাফল: SECURITY DEFINER function-সংক্রান্ত ২ ধরনের warning এবং leaked-password protection warning; private visitor tables-এর RLS-no-policy info finding। Finance table ownership policies audit-এ সঠিক পাওয়া গেছে। Docs: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection
 
 ## 11. এখনো হাতে পরীক্ষা প্রয়োজন
 
