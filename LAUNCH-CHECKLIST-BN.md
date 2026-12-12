@@ -107,7 +107,7 @@ Production Workers AI binding `AI` ইতিমধ্যে যুক্ত এ�
 - [x] AdSense loader script পেজে আছে; Google অনুমোদন না দেওয়া পর্যন্ত বিজ্ঞাপন পরিবেশন নিশ্চিত নয়। GA4 consent flow শুধু Google Analytics নিয়ন্ত্রণ করে; এটি AdSense-এর জন্য Google-certified CMP নয়।
 - [x] Public calculator input ও save করা calculation browser local storage-এ থাকে; exchange-rate API-তে টাকার পরিমাণ পাঠানো হয় না।
 - [x] অ্যাকাউন্টে ব্যবহারকারী ইচ্ছাকৃতভাবে যে profile, income/expense, debt ও budget রেকর্ড save করেন তা Supabase-এ সংরক্ষিত হয়; Privacy Policy-তে জানানো হয়েছে।
-- [x] চারটি ব্যক্তিগত টেবিলেই RLS চালু; প্রত্যেক authenticated user শুধু নিজের রেকর্ডে প্রবেশ করতে পারে।
+- [x] পাঁচটি ব্যক্তিগত finance table-এই RLS চালু; প্রত্যেক authenticated user শুধু নিজের রেকর্ডে প্রবেশ করতে পারে।
 - [x] anon role থেকে ব্যক্তিগত টেবিলের access revoke করা; authenticated role-এ প্রয়োজনীয় CRUD grant আছে।
 - [x] `postgres` role থেকে ভবিষ্যতে `public` schema-তে তৈরি table/function/sequence-এর automatic API grants বন্ধ; নতুন migration-এ প্রয়োজনীয় GRANT ও RLS স্পষ্টভাবে দিতে হবে।
 - [ ] `supabase_admin` creator role-এর default privilege আলাদা; এই সংযোগে role membership না থাকায় তা পরিবর্তন করা যায়নি। ওই role দিয়ে নতুন public object তৈরির আগে owner-level permission দিয়ে আলাদা যাচাই প্রয়োজন।
@@ -164,7 +164,7 @@ Supabase-এ প্রয়োগ করা migration SQL GitHub-এও রাখ�
 - [x] ব্যক্তিগত টেবিলগুলোতে anonymous role-এর access নেই; authenticated policy-গুলো `auth.uid()` দিয়ে row ownership যাচাই করে।
 - [x] Visitor counter-এর private schema-র `visitor_baseline` ও `visitor_sessions` টেবিলে RLS আছে এবং Data API-তে সরাসরি policy দেওয়া হয়নি; access প্রয়োজনীয় privileged RPC-এর মাধ্যমে।
 - [x] `gmc_get_visitor_stats()`-এ owner email allowlist check আছে; এটি public visitor counter-এর data কেবল অনুমোদিত site owner-কে দেয়।
-- [ ] Security Advisor-এর SECURITY DEFINER সতর্কতাগুলো পর্যালোচনা বাকি। `gmc_record_visitor(uuid)` anonymous visitor heartbeat গ্রহণ করার জন্য SECURITY DEFINER এবং public RPC হিসেবে রাখা হয়েছে—এটি public site visitor counter-এর ইচ্ছাকৃত design; এটি ব্যক্তিগত finance table-এ access দেয় না। `gmc_get_visitor_stats()` authenticated role-এর জন্য owner-email check-সহ রাখা হয়েছে। এই function-গুলো সরিয়ে বা SECURITY INVOKER করলে visitor counter ভেঙে যেতে পারে; পরিবর্তনের আগে আলাদা staging test প্রয়োজন।
+- [x] Security Advisor-এর SECURITY DEFINER সতর্কতাগুলো পর্যালোচনা করা হয়েছে। `gmc_record_visitor(uuid)` anonymous visitor heartbeat গ্রহণ করার জন্য SECURITY DEFINER এবং public RPC হিসেবে রাখা হয়েছে—এটি public site visitor counter-এর ইচ্ছাকৃত design; এটি ব্যক্তিগত finance table-এ access দেয় না। `gmc_get_visitor_stats()` authenticated role-এর জন্য owner-email check-সহ রাখা হয়েছে। এই function-গুলো সরিয়ে বা SECURITY INVOKER করলে visitor counter ভেঙে যেতে পারে; পরিবর্তনের আগে আলাদা staging test প্রয়োজন।
 - [ ] Private visitor table-এ RLS enabled কিন্তু policy নেই—Advisor-এর info finding; এই design-এ সরাসরি client access অনুমোদিত নয়। এটি warning হিসেবে নথিভুক্ত, public finance data exposure নয়।
 - [ ] Leaked-password protection warning বর্তমান Free plan-এ feature availability-র কারণে; Supabase docs অনুযায়ী Pro plan বা তার উপরে পাওয়া যায়। Server-side password length/character requirements Dashboard-এ মালিককে নিশ্চিত করতে হবে।
 
