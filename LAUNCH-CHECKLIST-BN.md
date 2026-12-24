@@ -104,7 +104,7 @@ Production Workers AI binding `AI` ইতিমধ্যে যুক্ত এ�
 ## 6. Privacy ও security
 
 - [x] Cloudflare Pages `_headers`-এ clickjacking protection, HSTS, camera/microphone/geolocation/payment restriction; account page noindex/no-store
-- [x] AdSense loader script পেজে আছে; Google অনুমোদন না দেওয়া পর্যন্ত বিজ্ঞাপন পরিবেশন নিশ্চিত নয়। GA4 consent flow শুধু Google Analytics নিয়ন্ত্রণ করে; এটি AdSense-এর জন্য Google-certified CMP নয়।
+- [x] AdSense loader শুধু ৫টি বিস্তারিত সম্পাদকীয় গাইড পেজে রাখা হয়েছে; ক্যালকুলেটর-শুধু হোমপেজ, চার্ট, গাইড-সূচি, ব্যক্তিগত অ্যাকাউন্ট ও নীতিমালা পেজে নেই। Google অনুমোদন না দেওয়া পর্যন্ত বিজ্ঞাপন পরিবেশন নিশ্চিত নয়। GA4 consent flow শুধু Google Analytics নিয়ন্ত্রণ করে; এটি AdSense-এর জন্য Google-certified CMP নয়।
 - [x] Public calculator input ও save করা calculation browser local storage-এ থাকে; exchange-rate API-তে টাকার পরিমাণ পাঠানো হয় না।
 - [x] অ্যাকাউন্টে ব্যবহারকারী ইচ্ছাকৃতভাবে যে profile, income/expense, debt ও budget রেকর্ড save করেন তা Supabase-এ সংরক্ষিত হয়; Privacy Policy-তে জানানো হয়েছে।
 - [x] পাঁচটি ব্যক্তিগত finance table-এই RLS চালু; প্রত্যেক authenticated user শুধু নিজের রেকর্ডে প্রবেশ করতে পারে।
