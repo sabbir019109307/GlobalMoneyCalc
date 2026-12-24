@@ -498,7 +498,7 @@ jobs:
               } catch (_) {}
             }
             if (!articleSchema) errors.push(file + ': missing valid Article structured data');
-            else if (!/^2026-12-05$/.test(articleSchema.dateModified || '')) errors.push(file + ': Article dateModified must match the 2026-12-05 content update');
+            else if (!/^2026-12-25$/.test(articleSchema.dateModified || '')) errors.push(file + ': Article dateModified must match the 2026-12-25 content update');
           }
 
           if (errors.length) {
