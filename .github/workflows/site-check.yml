@@ -463,13 +463,17 @@ jobs:
 
           // AdSense is limited to public utility and editorial pages; keep it off private, legal, contact and error screens.
           const adLoader = 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
-          const noAdPages = ['about.html', 'contact.html', 'privacy.html', 'terms.html', 'account.html', 'advertise.html', '404.html', 'visitor-stats.html'];
+          const noAdPages = ['index.html', 'currency-rates.html', 'rates.html', 'guides.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html', 'account.html', 'advertise.html', '404.html', 'visitor-stats.html'];
           for (const file of noAdPages) {
             const html = fs.readFileSync(file, 'utf8');
             if (html.includes(adLoader)) errors.push(file + ': AdSense loader must not appear on this non-monetized or private page');
           }
-          if (!home.includes(adLoader) || !home.includes('ca-pub-3067558202989023')) {
-            errors.push('index.html: missing the configured AdSense publisher loader');
+          const monetizedEditorialPages = ['currency-converter-guide.html', 'kwd-to-bdt.html', 'monthly-budget-guide.html', 'salary-calculator-guide.html', 'savings-calculator-guide.html'];
+          for (const file of monetizedEditorialPages) {
+            const html = fs.readFileSync(file, 'utf8');
+            if (!html.includes(adLoader) || !html.includes('ca-pub-3067558202989023')) {
+              errors.push(file + ': missing the configured AdSense publisher loader on an editorial guide');
+            }
           }
           if (!fs.readFileSync('ads.txt', 'utf8').includes('google.com, pub-3067558202989023, DIRECT, f08c47fec0942fa0')) {
             errors.push('ads.txt: missing the configured AdSense publisher record');
