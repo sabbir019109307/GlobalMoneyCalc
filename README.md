@@ -67,7 +67,7 @@ Two follow-up migrations tighten default privileges for new objects created by t
 ## Important
 - Public calculator input amounts are processed in the visitor's browser and are not sent to GlobalMoneyCalc or included in currency-rate API requests.
 - Exchange rates can differ from a bank, card provider, cash exchange or remittance service. Always check the amount actually offered after fees and spreads.
-- Google AdSense loader code for publisher `pub-3067558202989023` and an `ads.txt` publisher record are present. The site is currently under Google review; code installation does not mean approval or that ads are being served. Do not click your own ads or encourage clicks. Check the AdSense account for the review decision.
+- Google AdSense loader code for publisher `pub-3067558202989023` is limited to the five detailed editorial guide pages; calculator-only, chart, directory, private and policy pages do not load it. An `ads.txt` publisher record is present. The site is currently under Google review; code installation does not mean approval or that ads are being served. Do not click your own ads or encourage clicks. Check the AdSense account for the review decision.
 - Direct sponsorship information is in `advertise.html`; inquiries can be sent to `globalmoneycalc@gmail.com`. The contact page is `contact.html` and the project information page is `about.html`.
 - The free Cloudflare Pages address uses a shared `pages.dev` subdomain. Advertising services may have their own site/domain eligibility requirements; check their current rules before expecting approval or buying a custom domain.
 - This website is informational and does not provide professional financial, tax, legal or investment advice.
